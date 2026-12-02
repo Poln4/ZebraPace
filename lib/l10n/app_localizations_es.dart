@@ -4442,4 +4442,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get physioNoSessions => 'No hay sesiones registradas en este período.';
+
+  @override
+  String get plusPreviewCaption =>
+      'Por ahora, todas las funciones de Zebras+ son gratis. Todavía no se puede comprar nada en la app, y te avisaremos antes de que eso cambie.';
+
+  @override
+  String get plusPreviewWhere =>
+      'Dónde encontrarlas, todas en Estadísticas:\n• Rangos más largos: 6 meses, 1 año y Todo\n• Patrones → Tu patrón a lo largo de los meses\n• Resumen → Comparar períodos\n• Registros → Informe para kinesiología';
 }

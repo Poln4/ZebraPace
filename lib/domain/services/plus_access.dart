@@ -41,6 +41,14 @@ class PlusConstants {
   /// what the app can't deliver, and App Review rejects that. Debug builds
   /// always show it.
   static const consumablesInRelease = false;
+
+  /// Testing preview: every Zebras+ view is unlocked and nothing can be
+  /// bought (RevenueCat isn't even configured), so testers can try the
+  /// paid features before the store products are live. On by default so
+  /// every build — Netlify's plain `flutter build web` included — is a
+  /// preview until launch. Build with --dart-define=ZEBRAS_PLUS_PREVIEW=false
+  /// to test real purchases; flip the default at launch.
+  static const preview = bool.fromEnvironment('ZEBRAS_PLUS_PREVIEW', defaultValue: true);
 }
 
 /// Last known Zebras+ state, as confirmed by the store/RevenueCat.

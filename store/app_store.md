@@ -50,14 +50,14 @@ Answer honestly; Apple works out the rating from the answers.
 
 ---
 
-## Version 1.0 → Prepare for Submission
+## Version 1.1.0 → Prepare for Submission
 
 Shared across languages:
 
 - **Support URL:** `https://zebras.paulinavl.com/support/`
 - **Marketing URL:** `https://zebras.paulinavl.com/pace/`
 - **Copyright:** `2026 Paulina Valenzuela Lagos`
-- **Build:** 7
+- **Build:** 13 (1.1.0). 1.0.0 is approved and closed, so first create version 1.1.0 (App Store tab → "+" next to iOS App). Upload `build/ios/ipa/ZebraPace.ipa` with Transporter, wait for it to finish processing, then pick it here.
 - **Version release:** "Manually release this version", so it doesn't go live while you're asleep.
 - **Screenshots:** 6.9" iPhone (1320 × 2868) is required. One set per language if you have them; otherwise the English set is used everywhere. The iPad is not needed unless the app is marked for iPad.
 
@@ -73,6 +73,8 @@ No account is needed. On first launch the app asks you to set a local password o
 Apple Health is optional: Settings → Apple Health → Connect. ZebraPace reads steps, workouts, active energy, heart rate, resting heart rate, HRV and sleep to pre-fill the log, and writes only the body weight the user types in (Vitals → Body metrics → Save). Everything works without Health too, by typing values in.
 
 The optional Together tab (challenges with friends) signs in with any email address via a one-time code sent by email.
+
+This version has no in-app purchases. The Zebras+ insight features are free for everyone in this version: longer ranges in Insights (6 months, 1 year, All), Insights → Patterns → "Your pattern over months", Insights → Overview → "Compare periods" and Insights → Records → "Physio report" (a two-page PDF). Settings → Zebras+ says they are free for now. They need some logged history to show results; with an empty log they say how much is needed.
 
 ZebraPace is a self-tracking tool for people with Ehlers-Danlos syndrome, post-exertional malaise and dysautonomia. It is not a medical device and does not diagnose or treat any condition; the stand test and pain-zone texts only suggest talking to a doctor.
 ```
@@ -354,7 +356,62 @@ Leaving the section empty is allowed for now; Apple shows "not provided".
 
 ## Sections to leave alone for 1.0
 
-In-App Events, Custom Product Pages, Product Page Optimization, Promo Codes, Game Center, In-App Purchases, Subscriptions, Nominations: nothing to set up. Subscriptions comes later with the paid backup tier.
+In-App Events, Custom Product Pages, Product Page Optimization, Promo Codes, Game Center, Nominations: nothing to set up.
+
+In-App Purchases and Subscriptions: not in this submission. Build 12 sells nothing (Zebras+ is free for now: `PlusConstants.preview`). When the build that turns purchases on is ready, attach the Zebras+ subscriptions to that version, add the subscription terms (length, price, Terms of Use link) to the description, and say in the listing which features need Zebras+.
+
+---
+
+## TestFlight — 1.1.0 (13) → Test Information → What to Test
+
+One per localization (English U.S., Spanish Mexico, Chinese Traditional).
+
+**English (U.S.)**
+```
+New in this build:
+• Zebras+ features, free for now (Settings → Zebras+ lists them). All are in Insights:
+  – Longer ranges: 6 months, 1 year and All
+  – Patterns → Your pattern over months: which delay your dips usually follow, and whether they're shrinking month by month (needs about two months of logs)
+  – Overview → Compare periods: your last 1, 3 or 6 months against the months before or the same time last year
+  – Records → Physio report: a two-page PDF with a 30-second summary, symptoms after sessions and your questions for the physio
+• PDF summary: you now choose the period when exporting, any length, still free. Chinese prints correctly in both PDFs.
+• Challenges: you can leave a challenge, and whoever created it can remove members.
+• Fixed: the sign-in code is 8 digits.
+
+Please check: the longer ranges and the comparison show sensible numbers for your own history; the physio report opens, fits on two pages and prints; your pattern over months matches how your crashes actually feel. Tell me anything that's confusing, wrong or worded badly.
+```
+
+**Spanish (Mexico)**
+```
+Novedades de esta versión:
+• Funciones de Zebras+, gratis por ahora (Ajustes → Zebras+ las lista). Todas están en Estadísticas:
+  – Rangos más largos: 6 meses, 1 año y Todo
+  – Patrones → Tu patrón a lo largo de los meses: con qué desfase suelen llegar tus bajones y si se achican mes a mes (necesita unos dos meses de registros)
+  – Resumen → Comparar períodos: tus últimos 1, 3 o 6 meses frente a los anteriores o a la misma época del año pasado
+  – Registros → Informe para kinesiología: un PDF de dos páginas con un resumen de 30 segundos, síntomas después de las sesiones y tus preguntas para la kinesióloga o el kinesiólogo
+• Resumen en PDF: ahora eliges el período al exportar, de cualquier largo, y sigue gratis.
+• Desafíos: puedes salir de un desafío y quien lo creó puede quitar miembros.
+• Corregido: el código para iniciar sesión tiene 8 dígitos.
+
+Por favor revisa: que los rangos largos y la comparación muestren números razonables para tu propio historial; que el informe para kinesiología se abra, quepa en dos páginas y se pueda imprimir; que tu patrón a lo largo de los meses coincida con cómo vives tus crisis. Cuéntame cualquier cosa confusa, incorrecta o mal redactada.
+```
+
+**Chinese (Traditional)**
+```
+本版本新增：
+• Zebras+ 功能，目前免費（設定 → Zebras+ 有列出）。全部都在「洞察」中：
+  – 更長的範圍：6 個月、1 年和全部
+  – 模式 → 你這幾個月的模式：你的低谷通常在幾天後出現，以及是否逐月變小（需要大約兩個月的紀錄）
+  – 概覽 → 比較期間：最近 1、3 或 6 個月，和之前或去年同一時期比較
+  – 紀錄 → 物理治療報告：兩頁的 PDF，包含 30 秒重點、活動後的症狀，以及你想問物理治療師的問題
+• PDF 摘要：現在匯出時可以選擇任何長度的期間，仍然免費。兩份 PDF 的中文都能正確顯示。
+• 挑戰：可以退出挑戰，建立者可以移除成員。
+• 修正：登入驗證碼為 8 位數。
+
+請幫忙確認：更長的範圍和比較期間是否顯示合理的數字；物理治療報告能否開啟、是否在兩頁內、能否列印；「你這幾個月的模式」是否符合你實際的崩潰經驗。有任何令人困惑、錯誤或用詞不好的地方都請告訴我。
+```
+
+**App Privacy:** no changes for 1.1.0 (13). The Zebras+ features run on the phone and send nothing; no purchases are possible, so nothing about purchases is collected.
 
 ---
 

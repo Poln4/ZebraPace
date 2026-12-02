@@ -80,11 +80,15 @@ final plusSyncProvider = FutureProvider<void>((ref) async {
 /// purchases exist. Ignored in release and profile builds.
 final plusDebugOverrideProvider = StateProvider<bool?>((ref) => null);
 
+/// [PlusConstants.preview], as a provider so tests can switch it off.
+final plusPreviewProvider = Provider<bool>((ref) => PlusConstants.preview);
+
 final isPlusProvider = Provider<bool>((ref) {
   if (kDebugMode) {
     final override = ref.watch(plusDebugOverrideProvider);
     if (override != null) return override;
   }
+  if (ref.watch(plusPreviewProvider)) return true;
   return ref.watch(plusEntitlementProvider).isActiveAt(DateTime.now());
 });
 

@@ -7404,6 +7404,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No sessions logged in this period.'**
   String get physioNoSessions;
+
+  /// No description provided for @plusPreviewCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'For now, every Zebras+ feature is free. Nothing can be bought in the app yet, and you\'ll be told before that changes.'**
+  String get plusPreviewCaption;
+
+  /// No description provided for @plusPreviewWhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Where to find them, all in Insights:\n• Longer ranges: 6 months, 1 year and All\n• Patterns → Your pattern over months\n• Overview → Compare periods\n• Records → Physio report'**
+  String get plusPreviewWhere;
 }
 
 class _AppLocalizationsDelegate

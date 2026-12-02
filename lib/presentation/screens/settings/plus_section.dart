@@ -30,9 +30,23 @@ class _PlusSectionState extends ConsumerState<PlusSection> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    if (ref.watch(plusPreviewProvider)) {
+      // Testing preview: everything unlocked, nothing for sale.
+      return SectionCard(
+        title: l10n.plusTitle,
+        caption: l10n.plusPreviewCaption,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(l10n.plusPreviewWhere, style: const TextStyle(fontSize: 13)),
+            if (kDebugMode) const _DebugOverride(),
+          ],
+        ),
+      );
+    }
     final service = ref.watch(revenueCatServiceProvider);
     if (!service.available) return const SizedBox.shrink();
-    final l10n = AppLocalizations.of(context);
     final isPlus = ref.watch(isPlusProvider);
     final signedIn = ref.watch(cloudUserProvider) != null;
 

@@ -23,7 +23,10 @@ class FakePlusEntitlementStore extends PlusEntitlementStore {
 void main() {
   ProviderContainer containerWith(FakePlusEntitlementStore store) {
     final c = ProviderContainer(
-      overrides: [plusEntitlementStoreProvider.overrideWithValue(store)],
+      overrides: [
+        plusEntitlementStoreProvider.overrideWithValue(store),
+        plusPreviewProvider.overrideWithValue(false),
+      ],
     );
     addTearDown(c.dispose);
     return c;
@@ -64,6 +67,15 @@ void main() {
   test('debug override wins in debug builds', () {
     final c = containerWith(FakePlusEntitlementStore());
     c.read(plusDebugOverrideProvider.notifier).state = true;
+    expect(c.read(isPlusProvider), isTrue);
+  });
+
+  test('testing preview unlocks Zebras+ without any purchase', () {
+    final c = ProviderContainer(overrides: [
+      plusEntitlementStoreProvider.overrideWithValue(FakePlusEntitlementStore()),
+      plusPreviewProvider.overrideWithValue(true),
+    ]);
+    addTearDown(c.dispose);
     expect(c.read(isPlusProvider), isTrue);
   });
 }

@@ -1977,5 +1977,7 @@
   "physioColSameDay": "Same day",
   "physioColDay1": "+1 day",
   "physioColDay2": "+2 days",
-  "physioNoSessions": "No sessions logged in this period."
+  "physioNoSessions": "No sessions logged in this period.",
+  "plusPreviewCaption": "For now, every Zebras+ feature is free. Nothing can be bought in the app yet, and you'll be told before that changes.",
+  "plusPreviewWhere": "Where to find them, all in Insights:\n• Longer ranges: 6 months, 1 year and All\n• Patterns → Your pattern over months\n• Overview → Compare periods\n• Records → Physio report"
 }

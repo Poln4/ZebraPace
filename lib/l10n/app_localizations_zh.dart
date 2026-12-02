@@ -4146,4 +4146,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get physioNoSessions => '這段期間沒有紀錄活動。';
+
+  @override
+  String get plusPreviewCaption =>
+      '目前所有 Zebras+ 功能都免費。App 內還不能購買任何東西，若有變動會事先通知你。';
+
+  @override
+  String get plusPreviewWhere =>
+      '在哪裡找到它們（都在「洞察」中）：\n• 更長的範圍：6 個月、1 年和全部\n• 模式 → 你這幾個月的模式\n• 概覽 → 比較期間\n• 紀錄 → 物理治療報告';
 }

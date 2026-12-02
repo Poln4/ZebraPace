@@ -298,6 +298,43 @@ Deletion: tick both "in-app" and "request via URL".
 
 ---
 
+## Release notes — 1.0.0 (12)
+
+Test and release → Closed testing → Create release → upload `build/app/outputs/bundle/release/app-release.aab` → **Release notes**. Paste the whole block; Play splits it by language tag (500 characters each; these are 363 / 390 / 143).
+
+```
+<en-US>
+New in this version:
+• Zebras+ features, free for now: longer Insights ranges (6 months, 1 year, All), your pattern over months, comparing periods, and a two-page physio report.
+• PDF summary: choose the period when exporting; Chinese now prints correctly.
+• Challenges: leave a challenge, and the creator can remove members.
+• Fixed: sign-in codes have 8 digits.
+</en-US>
+<es-419>
+Novedades:
+• Funciones de Zebras+, gratis por ahora: rangos más largos en Estadísticas (6 meses, 1 año, Todo), tu patrón a lo largo de los meses, comparar períodos e informe para kinesiología de dos páginas.
+• Resumen en PDF: eliges el período al exportar.
+• Desafíos: puedes salir de uno y quien lo creó puede quitar miembros.
+• Corregido: los códigos de inicio de sesión tienen 8 dígitos.
+</es-419>
+<zh-TW>
+本版本新增：
+• Zebras+ 功能，目前免費：洞察中更長的範圍（6 個月、1 年、全部）、你這幾個月的模式、比較期間，以及兩頁的物理治療報告。
+• PDF 摘要：匯出時選擇期間；中文現在可以正確顯示。
+• 挑戰：可以退出挑戰，建立者可以移除成員。
+• 修正：登入驗證碼為 8 位數。
+</zh-TW>
+```
+
+**Nothing else to change in App content for (12):**
+- **Data safety:** same answers. The Zebras+ features run on the phone and send nothing. This build sells nothing, so it doesn't use Google Play Billing, and RevenueCat isn't switched on (Zebras+ is in its free preview: `PlusConstants.preview` in `lib/domain/services/plus_access.dart`).
+- **Health apps declaration:** no new Health Connect permissions.
+- **Financial features:** still None.
+
+When purchases go live (a later build with the preview off): Monetization setup → create the subscriptions and products, update Data safety for purchase history if asked, and make sure the Play listing says which features need Zebras+.
+
+---
+
 ## Release notes — 1.0.0 (11)
 
 Test and release → Closed testing → Create release → **Release notes**. Paste the whole block; Play splits it by language tag (500 characters each; these are 487 / 489 / 189).

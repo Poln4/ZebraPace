@@ -4393,4 +4393,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get physioNoSessions => 'No sessions logged in this period.';
+
+  @override
+  String get plusPreviewCaption =>
+      'For now, every Zebras+ feature is free. Nothing can be bought in the app yet, and you\'ll be told before that changes.';
+
+  @override
+  String get plusPreviewWhere =>
+      'Where to find them, all in Insights:\n• Longer ranges: 6 months, 1 year and All\n• Patterns → Your pattern over months\n• Overview → Compare periods\n• Records → Physio report';
 }

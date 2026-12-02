@@ -142,6 +142,7 @@ El editor de Plan es la parte más engorrosa de la app, y casi todos ya tienen s
 - [ ] Crear un plan desde texto con IA: decidir cobro (Zebras+ o créditos), dónde corre y privacidad (4.7)
 - [ ] Configurar RevenueCat con las dos apps y el permiso `zebras_plus`
 - [x] Crear `isPlusProvider` y el test que separa la seguridad del cobro
+- [ ] Al lanzar Zebras+: apagar la vista previa gratis (`PlusConstants.preview` en `lib/domain/services/plus_access.dart`, o compilar con `--dart-define=ZEBRAS_PLUS_PREVIEW=false`), agregar las suscripciones a la versión en App Store Connect y Play, y decir en las fichas qué funciones son de pago
 - [ ] Antes del lanzamiento: avisar a quienes prueban sin cuenta que creen una para recibir el año gratis
 - [x] Definir el formato del informe para kinesiología o fisiatría: máximo 2 páginas con "En 30 segundos", síntomas después de las sesiones y preguntas para la kinesióloga/o (22-11-2026)
 - [ ] Implementar compras dentro de la app compartidas con ZebraUp (mismo plan, misma cuenta)

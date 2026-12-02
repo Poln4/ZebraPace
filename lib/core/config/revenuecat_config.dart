@@ -1,5 +1,7 @@
 import 'package:flutter/foundation.dart';
 
+import '../../domain/services/plus_access.dart';
+
 /// Public RevenueCat SDK keys — like Supabase's publishable key, these are
 /// meant to ship inside the app, so they're safe to commit. The secret API
 /// key and webhook token are server-only and never belong here.
@@ -24,7 +26,8 @@ class RevenueCatConfig {
   /// (web, desktop, or a release build without a real store key yet). The
   /// app works fully without it — only Zebras+ views stay locked.
   static String? keyFor(TargetPlatform platform, {bool isWeb = kIsWeb}) {
-    if (isWeb) return null;
+    // Testing preview: Zebras+ is unlocked and nothing is sold.
+    if (isWeb || PlusConstants.preview) return null;
     final storeKey = switch (platform) {
       TargetPlatform.iOS => appleKey,
       TargetPlatform.android => googleKey,
