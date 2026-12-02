@@ -105,6 +105,7 @@ export function safeEqual(a: string, b: string): boolean {
 /// exist. RevenueCat Test Store products need the same ids to test this.
 export const CREDIT_PRODUCTS: Readonly<Record<string, number>> = {
   "zebrapace.credits.pack": 10,
+  "zebraup.credits.pack": 10,
 };
 
 /// RevenueCat Test Store's generic product, accepted as a credit pack only
@@ -117,6 +118,7 @@ export const TEST_CREDIT_PRODUCTS: Readonly<Record<string, number>> = {
 /// Products that add one sponsored year to the shared beca fund.
 export const SPONSOR_PRODUCTS: ReadonlySet<string> = new Set([
   "zebrapace.sponsor.year",
+  "zebraup.sponsor.year",
 ]);
 
 export type ConsumableAction =
