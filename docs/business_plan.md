@@ -136,7 +136,8 @@ El editor de Plan es la parte más engorrosa de la app, y casi todos ya tienen s
 
 - [x] Clima: gratis
 - [x] Renombrar el informe a "Resumen en PDF" (gratis)
-- [ ] Decidir widgets y reloj (gratis o plan)
+- [x] Widget del teléfono (inicio y pantalla bloqueada): gratis, porque mostrar el techo de hoy es seguridad (04-12-2026)
+- [ ] Decidir el reloj (Apple Watch / Wear OS): ver recomendación del 04-12-2026
 - [x] Decidir N: 13 semanas
 - [ ] Decidir el resumen con IA en Android
 - [ ] Crear un plan desde texto con IA: decidir cobro (Zebras+ o créditos), dónde corre y privacidad (4.7)
