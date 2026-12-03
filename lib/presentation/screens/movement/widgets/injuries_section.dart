@@ -86,7 +86,7 @@ class _InjuriesSectionState extends ConsumerState<InjuriesSection> {
             child: CupertinoButton(
               color: ZebraColors.sand,
               onPressed: _save,
-              child: Text(l10n.injuriesSectionLogButton, style: const TextStyle(color: ZebraColors.black)),
+              child: Text(l10n.injuriesSectionLogButton, style: TextStyle(color: ZebraColors.black)),
             ),
           ),
           if (activeInjuries.isNotEmpty) ...[
@@ -141,7 +141,7 @@ class _ActiveInjuryCardState extends ConsumerState<_ActiveInjuryCard> {
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
-        border: Border.all(color: ZebraColors.cardBorder),
+        border: Border.all(color: ZebraColors.edge),
         borderRadius: BorderRadius.circular(10),
       ),
       child: Column(
@@ -150,7 +150,7 @@ class _ActiveInjuryCardState extends ConsumerState<_ActiveInjuryCard> {
           Text(l10n.injuriesSectionActiveTitle(i.zone.label(l10n), i.kind.label(l10n), i.type.label(l10n)),
               style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
           Text(l10n.injuriesSectionStarted(i.dateStarted),
-              style: const TextStyle(fontSize: 11, color: CupertinoColors.systemGrey)),
+              style: TextStyle(fontSize: 11, color: ZebraColors.secondaryText)),
           if (i.note.isNotEmpty)
             Padding(
               padding: const EdgeInsets.only(top: 4),

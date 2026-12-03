@@ -34,7 +34,7 @@ class WeekDots extends StatelessWidget {
               children: [
                 if (showLetters) ...[
                   Text(letterFormat.format(dates[i]),
-                      style: const TextStyle(fontSize: 9, color: CupertinoColors.systemGrey)),
+                      style: TextStyle(fontSize: 9, color: ZebraColors.secondaryText)),
                   const SizedBox(height: 2),
                 ],
                 _Dot(day: days[i]),
@@ -67,7 +67,7 @@ class _Dot extends StatelessWidget {
       border = ZebraColors.success;
     } else {
       fill = const Color(0x00000000);
-      border = CupertinoColors.systemGrey;
+      border = ZebraColors.secondaryText;
     }
     return Container(
       width: WeekDots._size,

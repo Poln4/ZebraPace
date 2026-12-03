@@ -106,7 +106,7 @@ class _PlanBasicsSheetState extends ConsumerState<_PlanBasicsSheet> {
         const SizedBox(height: 12),
         Text(
           l10n.planEditorDisclaimer,
-          style: const TextStyle(fontSize: 12, color: CupertinoColors.systemGrey),
+          style: TextStyle(fontSize: 12, color: ZebraColors.secondaryText),
         ),
       ],
     );
@@ -281,7 +281,7 @@ class PlanEditorScreen extends ConsumerWidget {
                 },
                 child: Text(
                   l10n.planDeletePlan,
-                  style: const TextStyle(color: CupertinoColors.destructiveRed),
+                  style: TextStyle(color: ZebraColors.danger),
                 ),
               ),
           ],
@@ -676,7 +676,7 @@ class ExerciseEditorScreen extends ConsumerWidget {
             ),
             Text(
               l10n.planCurrentStepHint,
-              style: const TextStyle(fontSize: 12, color: CupertinoColors.systemGrey),
+              style: TextStyle(fontSize: 12, color: ZebraColors.secondaryText),
             ),
           ],
         ),
@@ -818,7 +818,7 @@ class _Row extends StatelessWidget {
               padding: const EdgeInsets.only(right: 8),
               minimumSize: const Size(32, 32),
               onPressed: onLeadingTap,
-              child: Icon(leading, size: 20, color: ZebraColors.brandTeal),
+              child: Icon(leading, size: 20, color: ZebraColors.brandTealText),
             ),
           Expanded(
             child: GestureDetector(
@@ -831,13 +831,13 @@ class _Row extends StatelessWidget {
                   if (subtitle != null && subtitle!.isNotEmpty)
                     Text(
                       subtitle!,
-                      style: const TextStyle(fontSize: 12.5, color: CupertinoColors.systemGrey),
+                      style: TextStyle(fontSize: 12.5, color: ZebraColors.secondaryText),
                     ),
                 ],
               ),
             ),
           ),
-          const Icon(CupertinoIcons.chevron_right, size: 14, color: CupertinoColors.systemGrey),
+          Icon(CupertinoIcons.chevron_right, size: 14, color: ZebraColors.secondaryText),
         ],
       ),
     );
@@ -856,7 +856,7 @@ class _LinkButton extends StatelessWidget {
       padding: const EdgeInsets.only(top: 4),
       minimumSize: const Size(0, 32),
       onPressed: onTap,
-      child: Text('+ $label', style: const TextStyle(fontSize: 14, color: ZebraColors.brandTeal)),
+      child: Text('+ $label', style: TextStyle(fontSize: 14, color: ZebraColors.brandTealText)),
     );
   }
 }
@@ -876,7 +876,7 @@ class _DayChoice extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
         decoration: BoxDecoration(
           color: selected ? ZebraColors.brandTeal : ZebraColors.paper,
-          border: Border.all(color: ZebraColors.cardBorder),
+          border: Border.all(color: ZebraColors.edge),
           borderRadius: BorderRadius.circular(8),
         ),
         child: Text(

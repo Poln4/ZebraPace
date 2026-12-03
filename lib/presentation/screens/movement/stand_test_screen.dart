@@ -181,7 +181,7 @@ class _StandTestScreenState extends ConsumerState<StandTestScreen> {
                   child: SizedBox(
                     width: double.infinity,
                     child: CupertinoButton(
-                      color: CupertinoColors.destructiveRed,
+                      color: ZebraColors.danger,
                       onPressed: _saving ? null : _stop,
                       child: Text(
                         l10n.standTestStop,
@@ -317,7 +317,7 @@ class _StandTestScreenState extends ConsumerState<StandTestScreen> {
           allDone
               ? l10n.standTestAllRead
               : l10n.standTestNextAt(next.atSecond ~/ 60, _clock(next.atSecond - secs)),
-          style: const TextStyle(fontSize: 13.5, color: CupertinoColors.systemGrey),
+          style: TextStyle(fontSize: 13.5, color: ZebraColors.secondaryText),
         ),
       ),
       const SizedBox(height: 10),
@@ -408,7 +408,7 @@ class _ReadingCard extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(top: 2, bottom: 6),
               child: Text(l10n.standTestHrHint,
-                  style: const TextStyle(fontSize: 11.5, color: CupertinoColors.systemGrey)),
+                  style: TextStyle(fontSize: 11.5, color: ZebraColors.secondaryText)),
             ),
             Text(l10n.standTestBpOptional, style: const TextStyle(fontSize: 12.5)),
             const SizedBox(height: 4),

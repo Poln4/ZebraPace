@@ -141,7 +141,7 @@ class _StepsSectionState extends ConsumerState<StepsSection> {
                         ? null
                         : () => _save(date, log.isFlareDay, evaluation),
                     child: Text(l10n.stepsSectionSaveButton,
-                        style: const TextStyle(color: ZebraColors.onColor)),
+                        style: TextStyle(color: ZebraColors.onColor)),
                   ),
                 ),
                 if (connected && _editing)
@@ -222,8 +222,8 @@ class _MiniStat extends StatelessWidget {
       child: Column(
         children: [
           Text(value,
-              style: const TextStyle(fontWeight: FontWeight.w700, color: ZebraColors.brandTeal)),
-          Text(label, style: const TextStyle(fontSize: 11, color: CupertinoColors.systemGrey)),
+              style: TextStyle(fontWeight: FontWeight.w700, color: ZebraColors.brandTealText)),
+          Text(label, style: TextStyle(fontSize: 11, color: ZebraColors.secondaryText)),
         ],
       ),
     );
@@ -295,7 +295,7 @@ class _ReadinessNote extends StatelessWidget {
             Padding(
               padding: EdgeInsets.only(top: showVerdict || i > 0 ? 4 : 0),
               child: Text(line,
-                  style: const TextStyle(fontSize: 12, color: CupertinoColors.systemGrey)),
+                  style: TextStyle(fontSize: 12, color: ZebraColors.secondaryText)),
             ),
         ],
       ),

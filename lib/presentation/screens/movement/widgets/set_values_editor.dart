@@ -136,10 +136,10 @@ class _StepButton extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
         decoration: BoxDecoration(
           color: ZebraColors.bg,
-          border: Border.all(color: ZebraColors.cardBorder),
+          border: Border.all(color: ZebraColors.edge),
           borderRadius: BorderRadius.circular(16),
         ),
-        child: Text(label, style: const TextStyle(fontSize: 11.5, color: ZebraColors.onColor)),
+        child: Text(label, style: TextStyle(fontSize: 11.5, color: ZebraColors.onColor)),
       ),
     );
   }

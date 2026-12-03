@@ -2,6 +2,7 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/cupertino.dart';
 
 import '../../../../core/utils/date_utils.dart';
+import '../../../../core/theme/zebra_theme.dart';
 
 /// Shared bottom-axis date labels for insights charts. All of these charts
 /// plot points at integer x = 0..dates.length-1 (one per day in range), so
@@ -33,7 +34,7 @@ AxisTitles dateBottomTitles(List<String> dates, {double reservedSize = 22}) {
           padding: const EdgeInsets.only(top: 6),
           child: Text(
             '${d.month}/${d.day}',
-            style: const TextStyle(fontSize: 9, color: CupertinoColors.systemGrey),
+            style: TextStyle(fontSize: 9, color: ZebraColors.secondaryText),
           ),
         );
       },

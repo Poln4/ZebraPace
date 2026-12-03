@@ -1,5 +1,4 @@
 import 'package:fl_chart/fl_chart.dart';
-import 'package:flutter/cupertino.dart';
 
 import '../../../../core/theme/zebra_theme.dart';
 import '../../../../domain/models/daily_log.dart';
@@ -17,7 +16,7 @@ RangeAnnotations dayStatusRangeAnnotations(List<DailyLog?> logs) {
       bands.add(VerticalRangeAnnotation(
         x1: i - 0.3,
         x2: i + 0.3,
-        color: CupertinoColors.systemRed.withValues(alpha: 0.12),
+        color: ZebraColors.danger.withValues(alpha: 0.12),
       ));
     } else if (log.isRestDay) {
       bands.add(VerticalRangeAnnotation(

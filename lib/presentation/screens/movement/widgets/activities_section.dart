@@ -120,7 +120,7 @@ class _ActivitiesSectionState extends ConsumerState<ActivitiesSection> {
               color: ZebraColors.brandTeal,
               onPressed: _save,
               child: Text(l10n.activitiesSectionLogButton,
-                  style: const TextStyle(color: ZebraColors.onColor)),
+                  style: TextStyle(color: ZebraColors.onColor)),
             ),
           ),
           const SizedBox(height: 10),

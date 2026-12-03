@@ -44,7 +44,7 @@ class ExportSection extends ConsumerWidget {
               color: ZebraColors.brandTeal,
               onPressed: () => _generateAndSharePdf(context, ref),
               child: Text(l10n.exportSectionPdfButton,
-                  style: const TextStyle(color: ZebraColors.onColor)),
+                  style: TextStyle(color: ZebraColors.onColor)),
             ),
           ),
           const SizedBox(height: 8),
@@ -57,12 +57,12 @@ class ExportSection extends ConsumerWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   if (!isPlus) ...[
-                    const Icon(CupertinoIcons.lock_fill, size: 14, color: ZebraColors.onColor),
+                    Icon(CupertinoIcons.lock_fill, size: 14, color: ZebraColors.onColor),
                     const SizedBox(width: 6),
                   ],
                   Flexible(
                     child: Text(l10n.physioReportButton,
-                        style: const TextStyle(color: ZebraColors.onColor)),
+                        style: TextStyle(color: ZebraColors.onColor)),
                   ),
                 ],
               ),
@@ -75,7 +75,7 @@ class ExportSection extends ConsumerWidget {
               color: ZebraColors.teal,
               onPressed: () => _shareCsv(ref),
               child: Text(l10n.exportSectionCsvButton,
-                  style: const TextStyle(color: ZebraColors.onColor)),
+                  style: TextStyle(color: ZebraColors.onColor)),
             ),
           ),
         ],

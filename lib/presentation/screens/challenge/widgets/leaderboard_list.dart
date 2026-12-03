@@ -78,7 +78,7 @@ class _LeaderboardRow extends StatelessWidget {
               style: TextStyle(
                 fontWeight: FontWeight.w700,
                 fontSize: 14,
-                color: percent >= 0 ? ZebraColors.success : CupertinoColors.systemGrey,
+                color: percent >= 0 ? ZebraColors.success : ZebraColors.secondaryText,
               ),
             ),
           ],

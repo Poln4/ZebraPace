@@ -88,7 +88,7 @@ class _VitalsTabState extends ConsumerState<VitalsTab> {
                       child: Text(
                         l10n.vitalsTabLowEnergyNote,
                         textAlign: TextAlign.center,
-                        style: const TextStyle(fontSize: 13, color: CupertinoColors.systemGrey),
+                        style: TextStyle(fontSize: 13, color: ZebraColors.secondaryText),
                       ),
                     ),
                   CupertinoButton(
@@ -96,7 +96,7 @@ class _VitalsTabState extends ConsumerState<VitalsTab> {
                         setState(() => _showAllOnLowEnergyDay = !_showAllOnLowEnergyDay),
                     child: Text(
                       essentialsOnly ? l10n.vitalsTabShowAllButton : l10n.vitalsTabShowEssentialsButton,
-                      style: const TextStyle(color: ZebraColors.brandTeal, fontSize: 15),
+                      style: TextStyle(color: ZebraColors.brandTealText, fontSize: 15),
                     ),
                   ),
                 ],

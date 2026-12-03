@@ -68,7 +68,7 @@ class _SorenessCheckSectionState extends ConsumerState<SorenessCheckSection> {
               color: ZebraColors.brandTeal,
               onPressed: _submit,
               child: Text(l10n.sorenessCheckSectionCheckButton,
-                  style: const TextStyle(color: ZebraColors.onColor)),
+                  style: TextStyle(color: ZebraColors.onColor)),
             ),
           ),
           const SizedBox(height: 10),
@@ -141,7 +141,7 @@ class _RadioGroup<T> extends StatelessWidget {
                     Icon(
                       o == value ? CupertinoIcons.circle_fill : CupertinoIcons.circle,
                       size: 18,
-                      color: ZebraColors.brandTeal,
+                      color: ZebraColors.brandTealText,
                     ),
                     const SizedBox(width: 8),
                     Expanded(child: Text(labelOf(o), style: const TextStyle(fontSize: 13))),

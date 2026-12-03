@@ -5,6 +5,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../../providers/app_providers.dart';
 import '../../../widgets/progress_bar.dart';
 import '../../../widgets/section_card.dart';
+import '../../../../core/theme/zebra_theme.dart';
 
 /// The "Spoon Battery" — a purely informational readout of how rested today
 /// looks, derived from SleepEnergyService. Never feeds back into
@@ -28,7 +29,7 @@ class EnergyBatteryCard extends ConsumerWidget {
       title: l10n.energyBatteryTitle,
       child: energy == null
           ? Text(l10n.energyBatteryNoData,
-              style: const TextStyle(fontSize: 12.5, color: CupertinoColors.systemGrey))
+              style: TextStyle(fontSize: 12.5, color: ZebraColors.secondaryText))
           : Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -45,7 +46,7 @@ class EnergyBatteryCard extends ConsumerWidget {
                 const SizedBox(height: 6),
                 Text(
                   '${_tierLabel(l10n, energy)} · ${(energy * 100).round()}%',
-                  style: const TextStyle(fontSize: 12.5, color: CupertinoColors.systemGrey),
+                  style: TextStyle(fontSize: 12.5, color: ZebraColors.secondaryText),
                 ),
               ],
             ),

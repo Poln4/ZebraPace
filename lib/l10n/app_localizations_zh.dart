@@ -4154,4 +4154,76 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get plusPreviewWhere =>
       '在哪裡找到它們（都在「洞察」中）：\n• 更長的範圍：6 個月、1 年和全部\n• 模式 → 你這幾個月的模式\n• 概覽 → 比較期間\n• 紀錄 → 物理治療報告';
+
+  @override
+  String get weeklyTitle => '✍️ 用文字回顧你的一週';
+
+  @override
+  String get weeklyCaption =>
+      '根據你的紀錄，由 AI 寫成最近 7 天的簡短摘要。它不會改變你的目標或提醒。每週一次免費，之後每次使用 1 點點數。';
+
+  @override
+  String get weeklyButton => '寫出我的一週';
+
+  @override
+  String get weeklyAgain => '重新寫一次';
+
+  @override
+  String get weeklyWhatsSent => '會傳送什麼？';
+
+  @override
+  String get weeklyWhatsSentNote =>
+      '只有這幾行會離開你的手機，用來透過 Claude（Anthropic 開發）寫出摘要。絕不包含你的名字和筆記。我們的伺服器不保存任何內容，Anthropic 也不會用它們來訓練模型。';
+
+  @override
+  String get weeklyNeedsAccount => '請在「雲端同步」登入後使用。你的紀錄仍留在手機上。';
+
+  @override
+  String weeklyFree(String date) {
+    return '本週免費。下一次免費摘要：$date。';
+  }
+
+  @override
+  String weeklyPaid(int count) {
+    return '已使用 1 點點數。剩餘點數：$count。';
+  }
+
+  @override
+  String weeklyNoCredits(String date) {
+    return '本週的免費摘要已使用。下一次在 $date 開放。';
+  }
+
+  @override
+  String get weeklyCopy => '複製';
+
+  @override
+  String get weeklyCopied => '已複製';
+
+  @override
+  String get weeklyAiNote => '由 AI 根據你的紀錄寫成。分享前請先檢查。';
+
+  @override
+  String get weeklyErrorOffline => '無法連線。沒有使用任何額度。';
+
+  @override
+  String get weeklyErrorBusy => 'AI 目前忙碌中。沒有使用任何額度，請稍後再試。';
+
+  @override
+  String get weeklyErrorRefused => 'AI 無法寫出這份摘要。沒有使用任何額度。';
+
+  @override
+  String get weeklyErrorFailed => '發生問題。沒有使用任何額度。';
+
+  @override
+  String get settingsTabContrastTitle => '高對比';
+
+  @override
+  String get settingsTabContrastCaption =>
+      '純白背景上使用黑色文字，以及更深的說明文字、連結和卡片邊框。在強光下或狀況較差的日子更容易閱讀。';
+
+  @override
+  String get settingsTabContrastToggle => '使用高對比';
+
+  @override
+  String get settingsTabContrastSystemOn => '目前已開啟，因為你的手機開啟了「增加對比」。';
 }

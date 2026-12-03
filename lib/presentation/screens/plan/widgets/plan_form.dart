@@ -27,7 +27,7 @@ class PlanSheet extends StatelessWidget {
     return SafeArea(
       child: Container(
         height: MediaQuery.of(context).size.height * 0.8,
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           color: ZebraColors.paper,
           borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
         ),
@@ -70,7 +70,7 @@ class PlanSheet extends StatelessWidget {
                       },
                       child: Text(
                         l10n.commonDeleteButton,
-                        style: const TextStyle(color: CupertinoColors.destructiveRed),
+                        style: TextStyle(color: ZebraColors.danger),
                       ),
                     ),
                   ],
@@ -152,7 +152,7 @@ class PlanSwitchRow extends StatelessWidget {
                 if (caption != null)
                   Text(
                     caption!,
-                    style: const TextStyle(fontSize: 12, color: CupertinoColors.systemGrey),
+                    style: TextStyle(fontSize: 12, color: ZebraColors.secondaryText),
                   ),
               ],
             ),
@@ -176,7 +176,7 @@ String? trimmedOrNull(TextEditingController c) {
 Color painZoneColor(PainZone zone) => switch (zone) {
   PainZone.safe => ZebraColors.success,
   PainZone.acceptable => ZebraColors.sand,
-  PainZone.tooMuch => CupertinoColors.destructiveRed,
+  PainZone.tooMuch => ZebraColors.danger,
 };
 
 /// 0–10 pain chips coloured by the pain-monitoring zones, a "sharp,
@@ -222,7 +222,7 @@ class PainPicker extends StatelessWidget {
             Expanded(child: Text(l10n.planPainSharp, style: const TextStyle(fontSize: 12.5))),
             CupertinoSwitch(
               value: sharp,
-              activeTrackColor: CupertinoColors.destructiveRed,
+              activeTrackColor: ZebraColors.danger,
               onChanged: onSharpChanged,
             ),
           ],

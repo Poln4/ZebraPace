@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/errors/error_reporter.dart';
 import '../data/plus/ai_credits_repository.dart';
+import '../data/plus/ai_generate_service.dart';
 import '../data/plus/plus_entitlement_store.dart';
 import '../data/plus/revenuecat_service.dart';
 import '../domain/services/plus_access.dart';
@@ -114,3 +115,8 @@ final consumablePackagesProvider =
   await ref.watch(plusSyncProvider.future);
   return ref.watch(revenueCatServiceProvider).consumablePackages();
 });
+
+/// Cloud AI (ai-generate Edge Function): the weekly summary today.
+final aiGenerateServiceProvider = Provider<AiGenerateService>(
+  (ref) => AiGenerateService(ref.watch(supabaseClientProvider)),
+);

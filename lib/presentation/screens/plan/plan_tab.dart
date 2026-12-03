@@ -69,7 +69,7 @@ class _NoPlan extends StatelessWidget {
               const SizedBox(height: 8),
               Text(
                 l10n.planEditorDisclaimer,
-                style: const TextStyle(fontSize: 12, color: CupertinoColors.systemGrey),
+                style: TextStyle(fontSize: 12, color: ZebraColors.secondaryText),
               ),
             ],
           ),
@@ -223,7 +223,7 @@ class _MorningCheckCard extends ConsumerWidget {
               onPressed: () => ref.read(planRepositoryProvider).setNextMorning(pending.id, answer),
               child: Text(
                 answer.label(l10n),
-                style: const TextStyle(fontSize: 13, color: ZebraColors.onColor),
+                style: TextStyle(fontSize: 13, color: ZebraColors.onColor),
               ),
             ),
         ],
@@ -303,7 +303,7 @@ class _TodayCard extends ConsumerWidget {
           const SizedBox(height: 6),
           Text(
             l10n.planRestHint,
-            style: const TextStyle(fontSize: 12, color: CupertinoColors.systemGrey),
+            style: TextStyle(fontSize: 12, color: ZebraColors.secondaryText),
           ),
           if (plan.floorNote != null) ...[
             const SizedBox(height: 6),
@@ -448,7 +448,7 @@ class _ModeButton extends StatelessWidget {
       child: Text(
         label,
         textAlign: TextAlign.center,
-        style: const TextStyle(fontSize: 13, color: ZebraColors.onColor),
+        style: TextStyle(fontSize: 13, color: ZebraColors.onColor),
       ),
     );
   }
@@ -525,7 +525,7 @@ class _WeekCard extends ConsumerWidget {
                     const SizedBox(width: 4),
                     Text(
                       _stripeLabel(l10n, kind),
-                      style: const TextStyle(fontSize: 11.5, color: CupertinoColors.systemGrey),
+                      style: TextStyle(fontSize: 11.5, color: ZebraColors.secondaryText),
                     ),
                   ],
                 ),
@@ -615,7 +615,7 @@ class _DayCell extends StatelessWidget {
         margin: const EdgeInsets.symmetric(horizontal: 2),
         padding: const EdgeInsets.symmetric(vertical: 6),
         decoration: BoxDecoration(
-          border: Border.all(color: selected ? ZebraColors.brandTeal : ZebraColors.cardBorder),
+          border: Border.all(color: selected ? ZebraColors.brandTeal : ZebraColors.edge),
           borderRadius: BorderRadius.circular(8),
         ),
         child: Column(
@@ -625,7 +625,7 @@ class _DayCell extends StatelessWidget {
               style: TextStyle(
                 fontSize: 11,
                 fontWeight: hasSession ? FontWeight.w700 : FontWeight.w400,
-                color: hasSession ? ZebraColors.black : CupertinoColors.systemGrey,
+                color: hasSession ? ZebraColors.black : ZebraColors.secondaryText,
               ),
             ),
             SizedBox(
@@ -679,11 +679,11 @@ class _PhaseCard extends ConsumerWidget {
               child: Text(l, style: const TextStyle(fontSize: 13)),
             ),
           if (phase.gate != null)
-            _Banner(text: l10n.planGateSummary(phase.gate!), color: ZebraColors.brandTeal),
+            _Banner(text: l10n.planGateSummary(phase.gate!), color: ZebraColors.brandTealText),
           _GateFactsView(planId: plan.id, date: date),
           Text(
             l10n.planRepeatIsSuccess,
-            style: const TextStyle(fontSize: 12.5, color: CupertinoColors.systemGrey),
+            style: TextStyle(fontSize: 12.5, color: ZebraColors.secondaryText),
           ),
           Row(
             children: [
@@ -755,7 +755,7 @@ class _GateFactsView extends ConsumerWidget {
         '${ok ? '✓' : '·'} $text',
         style: TextStyle(
           fontSize: 13,
-          color: ok ? ZebraColors.success : CupertinoColors.systemGrey,
+          color: ok ? ZebraColors.success : ZebraColors.secondaryText,
         ),
       ),
     );
@@ -827,7 +827,7 @@ class _CheckinCard extends ConsumerWidget {
                 onPressed: () => showCheckinSheet(context, plan, weekStart),
                 child: Text(
                   l10n.planCheckinStart,
-                  style: const TextStyle(color: ZebraColors.onColor),
+                  style: TextStyle(color: ZebraColors.onColor),
                 ),
               ),
             )
@@ -880,7 +880,7 @@ class _FearCard extends ConsumerWidget {
               padding: const EdgeInsets.only(top: 4),
               child: Text(
                 l10n.planFearEvidenceShort(evidence),
-                style: const TextStyle(fontSize: 13, color: ZebraColors.success),
+                style: TextStyle(fontSize: 13, color: ZebraColors.success),
               ),
             ),
           CupertinoButton(
@@ -970,7 +970,7 @@ class _StepUpRow extends ConsumerWidget {
               fontSize: 12.5,
               color: readiness == StepReadiness.ready
                   ? ZebraColors.success
-                  : CupertinoColors.systemGrey,
+                  : ZebraColors.secondaryText,
             ),
           ),
           Wrap(

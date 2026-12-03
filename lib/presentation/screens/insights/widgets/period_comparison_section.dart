@@ -118,8 +118,8 @@ class _Table extends StatelessWidget {
       _Row(l10n.insightsCompareFlareDays, earlier.flareDays, recent.flareDays, whole),
     ];
 
-    const header = TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: ZebraColors.black);
-    const small = TextStyle(fontSize: 11, color: CupertinoColors.systemGrey);
+    final header = TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: ZebraColors.black);
+    final small = TextStyle(fontSize: 11, color: ZebraColors.secondaryText);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

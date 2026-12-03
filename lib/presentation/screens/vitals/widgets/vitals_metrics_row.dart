@@ -102,11 +102,11 @@ class _Metric extends StatelessWidget {
               // brandTeal are both under 4.5:1 on paper at this size); the
               // "done" state is carried by the ✓/border instead.
               Text(value,
-                  style: const TextStyle(fontWeight: FontWeight.w700, color: ZebraColors.black)),
+                  style: TextStyle(fontWeight: FontWeight.w700, color: ZebraColors.black)),
               const SizedBox(height: 2),
               Text(
                 label,
-                style: const TextStyle(fontSize: 11, color: CupertinoColors.systemGrey),
+                style: TextStyle(fontSize: 11, color: ZebraColors.secondaryText),
                 overflow: TextOverflow.ellipsis,
               ),
             ],

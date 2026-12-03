@@ -52,7 +52,7 @@ class WelcomeScreen extends StatelessWidget {
               Text(
                 l10n.welcomeScreenTitle,
                 textAlign: TextAlign.center,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 24,
                   fontWeight: FontWeight.w700,
                   color: ZebraColors.black,
@@ -67,7 +67,7 @@ class WelcomeScreen extends StatelessWidget {
                 onPressed: () => Navigator.of(context)
                     .push(CupertinoPageRoute(builder: (_) => const SourcesScreen())),
                 child: Text(l10n.sourcesScreenTitle,
-                    style: const TextStyle(
+                    style: TextStyle(
                         fontSize: 14,
                         color: ZebraColors.brandTealText,
                         decoration: TextDecoration.underline)),
@@ -101,7 +101,7 @@ class _Paragraph extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       text,
-      style: const TextStyle(fontSize: 14.5, height: 1.5, color: ZebraColors.black),
+      style: TextStyle(fontSize: 14.5, height: 1.5, color: ZebraColors.black),
     );
   }
 }
@@ -117,12 +117,12 @@ class _DisclaimerBox extends StatelessWidget {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: ZebraColors.paper,
-        border: Border.all(color: ZebraColors.cardBorder),
+        border: Border.all(color: ZebraColors.edge),
         borderRadius: BorderRadius.circular(14),
       ),
       child: Text(
         text,
-        style: const TextStyle(
+        style: TextStyle(
           fontSize: 13.5,
           height: 1.5,
           color: ZebraColors.black,

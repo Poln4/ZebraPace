@@ -140,8 +140,8 @@ class _AppShellState extends ConsumerState<AppShell> {
                       controller: _tabController,
                       tabBar: CupertinoTabBar(
                         backgroundColor: ZebraColors.paper,
-                        activeColor: ZebraColors.brandTeal,
-                        inactiveColor: CupertinoColors.systemGrey,
+                        activeColor: ZebraColors.brandTealText,
+                        inactiveColor: ZebraColors.secondaryText,
                         items: [
                           BottomNavigationBarItem(
                               icon: const Icon(CupertinoIcons.drop),
@@ -218,7 +218,7 @@ class _GreetingRow extends ConsumerWidget {
               // The l10n greeting already carries the 🦓; the plain title
               // fallback gets it prepended so the header looks the same.
               name.isEmpty ? '🦓 $greeting' : greeting,
-              style: const TextStyle(
+              style: TextStyle(
                 fontWeight: FontWeight.w700,
                 fontSize: 17,
                 color: ZebraColors.black,
@@ -237,17 +237,17 @@ class _GreetingRow extends ConsumerWidget {
                   children: [
                     Text(
                       dateLabel,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w600,
-                        color: ZebraColors.brandTeal,
+                        color: ZebraColors.brandTealText,
                       ),
                     ),
                     const SizedBox(width: 2),
                     Icon(
                       calendarOpen ? CupertinoIcons.chevron_up : CupertinoIcons.chevron_down,
                       size: 14,
-                      color: ZebraColors.brandTeal,
+                      color: ZebraColors.brandTealText,
                     ),
                   ],
                 ),
@@ -258,8 +258,8 @@ class _GreetingRow extends ConsumerWidget {
             onPressed: () => cycleTextScale(ref),
             child: Semantics(
               label: l10n.settingsTabTextSizeTitle,
-              child: const Icon(CupertinoIcons.textformat_size,
-                  color: ZebraColors.brandTeal, size: 22),
+              child: Icon(CupertinoIcons.textformat_size,
+                  color: ZebraColors.brandTealText, size: 22),
             ),
           ),
           CupertinoButton(
@@ -269,7 +269,7 @@ class _GreetingRow extends ConsumerWidget {
             ),
             child: Semantics(
               label: l10n.settingsTabTitle,
-              child: const Icon(CupertinoIcons.gear, color: ZebraColors.brandTeal, size: 22),
+              child: Icon(CupertinoIcons.gear, color: ZebraColors.brandTealText, size: 22),
             ),
           ),
         ],
@@ -315,7 +315,7 @@ class _CalendarStrip extends ConsumerWidget {
               await _pickDate(context, ref, selectedDate);
               onDayPicked();
             },
-            child: const Icon(CupertinoIcons.calendar, color: ZebraColors.brandTeal, size: 20),
+            child: Icon(CupertinoIcons.calendar, color: ZebraColors.brandTealText, size: 20),
           ),
         ],
       ),
@@ -381,7 +381,7 @@ class _DayChip extends ConsumerWidget {
         padding: const EdgeInsets.symmetric(vertical: 8),
         decoration: BoxDecoration(
           color: selected ? ZebraColors.brandTeal : ZebraColors.paper,
-          border: Border.all(color: ZebraColors.cardBorder),
+          border: Border.all(color: ZebraColors.edge),
           borderRadius: BorderRadius.circular(10),
         ),
         child: Column(
@@ -390,7 +390,7 @@ class _DayChip extends ConsumerWidget {
               DateFormat.E(locale).format(day),
               style: TextStyle(
                 fontSize: 11,
-                color: selected ? ZebraColors.onColor : CupertinoColors.systemGrey,
+                color: selected ? ZebraColors.onColor : ZebraColors.secondaryText,
               ),
             ),
             Text(
@@ -443,7 +443,7 @@ class _RestFlareRow extends ConsumerWidget {
                   onPressed: () => _toggleRest(ref, log.isRestDay),
                   child: Text(
                     log.isRestDay ? l10n.vitalsTabRestDayButtonActive : l10n.vitalsTabRestDayButton,
-                    style: const TextStyle(color: ZebraColors.onColor, fontSize: 13),
+                    style: TextStyle(color: ZebraColors.onColor, fontSize: 13),
                   ),
                 ),
               ),
@@ -455,7 +455,7 @@ class _RestFlareRow extends ConsumerWidget {
                   onPressed: () => _toggleFlare(ref, log.isFlareDay),
                   child: Text(
                     log.isFlareDay ? l10n.vitalsTabFlareDayButtonActive : l10n.vitalsTabFlareDayButton,
-                    style: const TextStyle(color: ZebraColors.black, fontSize: 13),
+                    style: TextStyle(color: ZebraColors.black, fontSize: 13),
                   ),
                 ),
               ),

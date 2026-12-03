@@ -25,7 +25,7 @@ class InjuryBanner extends ConsumerWidget {
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
         color: ZebraColors.sand.withValues(alpha: 0.3),
-        border: Border.all(color: ZebraColors.cardBorder),
+        border: Border.all(color: ZebraColors.edge),
         borderRadius: BorderRadius.circular(10),
       ),
       child: Row(
@@ -34,7 +34,7 @@ class InjuryBanner extends ConsumerWidget {
           Expanded(
             child: Text(
               l10n.injuryBannerActiveLabel(zoneLabels),
-              style: const TextStyle(fontSize: 12.5, color: ZebraColors.black),
+              style: TextStyle(fontSize: 12.5, color: ZebraColors.black),
             ),
           ),
         ],

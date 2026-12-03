@@ -32,7 +32,7 @@ class _PrinciplesExpanderState extends State<PrinciplesExpander> {
                 _expanded
                     ? l10n.principlesExpanderHideButton
                     : l10n.principlesExpanderShowButton,
-                style: const TextStyle(color: ZebraColors.brandTeal, fontSize: 13)),
+                style: TextStyle(color: ZebraColors.brandTealText, fontSize: 13)),
           ),
           if (_expanded) ...[
             ...adaptiveBodyPrinciples(l10n).map((p) => Padding(
@@ -49,7 +49,7 @@ class _PrinciplesExpanderState extends State<PrinciplesExpander> {
                       const SizedBox(height: 2),
                       if (p.appSynthesis)
                         Text(l10n.sourcesAppSynthesis,
-                            style: const TextStyle(fontSize: 11, color: CupertinoColors.systemGrey)),
+                            style: TextStyle(fontSize: 11, color: ZebraColors.secondaryText)),
                       // Each source opens in the browser (App Store 1.4.1:
                       // citations must be easy to find).
                       for (final id in p.sourceIds) SourceTile(source: kSources[id]!),
@@ -61,7 +61,7 @@ class _PrinciplesExpanderState extends State<PrinciplesExpander> {
               onPressed: () => Navigator.of(context)
                   .push(CupertinoPageRoute(builder: (_) => const SourcesScreen())),
               child: Text(l10n.sourcesSeeAll,
-                  style: const TextStyle(color: ZebraColors.brandTealText, fontSize: 13)),
+                  style: TextStyle(color: ZebraColors.brandTealText, fontSize: 13)),
             ),
           ],
         ],

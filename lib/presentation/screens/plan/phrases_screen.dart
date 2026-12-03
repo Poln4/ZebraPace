@@ -52,10 +52,10 @@ class _PhrasesScreenState extends ConsumerState<PhrasesScreen> {
                         CupertinoButton(
                           padding: EdgeInsets.zero,
                           onPressed: () => saveOwnPlanPhrases(ref, [...own]..removeAt(i)),
-                          child: const Icon(
+                          child: Icon(
                             CupertinoIcons.delete,
                             size: 18,
-                            color: CupertinoColors.systemGrey,
+                            color: ZebraColors.secondaryText,
                           ),
                         ),
                       ],

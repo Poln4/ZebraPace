@@ -114,7 +114,7 @@ class WeatherChart extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             l10n.insightsTabWeatherPressureRange(minP.toStringAsFixed(0), maxP.toStringAsFixed(0)),
-            style: const TextStyle(fontSize: 10.5, color: CupertinoColors.systemGrey),
+            style: TextStyle(fontSize: 10.5, color: ZebraColors.secondaryText),
           ),
         ],
       ],
@@ -139,7 +139,7 @@ class _LegendDot extends StatelessWidget {
           decoration: BoxDecoration(color: color, shape: BoxShape.circle),
         ),
         const SizedBox(width: 4),
-        Text(label, style: const TextStyle(fontSize: 11, color: CupertinoColors.systemGrey)),
+        Text(label, style: TextStyle(fontSize: 11, color: ZebraColors.secondaryText)),
       ],
     );
   }

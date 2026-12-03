@@ -14,10 +14,23 @@ export const MAX_FACTS_CHARS = 6000;
 export const LANGUAGES = ["es", "en", "zh", "pt"] as const;
 export type Language = (typeof LANGUAGES)[number];
 
-/// Tasks this function knows. Add ZebraPace's weekly summary or plan
-/// builder here, each with its own server-side instructions.
-export const TASKS = ["zebraup_narrative"] as const;
+/// Tasks this function knows, each with its own server-side instructions.
+export const TASKS = ["zebraup_narrative", "zebrapace_weekly"] as const;
 export type Task = (typeof TASKS)[number];
+
+/// Tasks with one free use per account per week (UTC, Monday start)
+/// before credits are spent (migration 013). Decided 2026-12-03 for
+/// ZebraPace's weekly summary; ZebraUp's narrative is credits only.
+export const FREE_WEEKLY_TASKS: readonly Task[] = ["zebrapace_weekly"];
+
+/// Monday 00:00 UTC of the week after [now], as an ISO string — when the
+/// next free weekly use becomes available.
+export function nextFreeWeekStart(now: Date): string {
+  const day = now.getUTCDay(); // 0 = Sunday
+  const daysToMonday = ((8 - day) % 7) || 7;
+  const next = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + daysToMonday));
+  return next.toISOString();
+}
 
 export type GenerateRequest = {
   task: Task;
@@ -78,12 +91,46 @@ export function narrativePrompt(facts: string): string {
   return `Facts from the health log:\n${facts}\nWrite the summary now.`;
 }
 
+/// ZebraPace's weekly look-back, written TO the person (second person),
+/// about their own pacing log. Business plan § 3: the AI may summarize
+/// the week and encourage, but never decides to raise the load and never
+/// overrides a ceiling or post-exertional-malaise warning.
+export function zebrapaceWeeklyInstructions(language: Language): string {
+  const genderNote = language === "es" || language === "pt"
+    ? " Avoid words that mark gender: describe what happened, not how " +
+      'the person is (for example "tuviste días de mucho cansancio", not ' +
+      '"estuviste cansada").'
+    : "";
+  return `You help a person who paces their energy (Ehlers-Danlos syndrome, post-exertional malaise or dysautonomia) look back on their past week. Write a short, warm summary of their own pacing log, speaking to them as "you".
+
+Rules:
+- Use only the facts given. Never add symptoms, numbers, dates, causes or events. Keep every number exactly as given.
+- Do not interpret medically. No diagnoses, no possible causes, no predictions, and no words like "suggests", "indicates" or "worrying".
+- Never suggest doing more: no raising steps, goals or load, no pushing through, no "you could try more next week". Never downplay or contradict a caution-line or crash warning. Do not give advice of any kind.
+- Rest days and flare days count as showing up for yourself. Never frame them, or a low-step day, as a failure. No guilt and no "should".
+- Body and mental scores use a 1 to 5 scale (1 hardest, 5 best). Say them in words, not as numbers.
+- Plain, calm language. No headings, no lists, no markdown. Two or three short paragraphs, under 180 words in total.
+- Start with how the week went overall, then rest and flare days and any soreness checks that looked like a possible crash. Leave out topics with no data.
+- End with one sentence that appreciates something the person actually did this week, such as logging, resting or pacing. Not about future performance.
+- No greeting and no sign-off.
+- Write in ${languageName(language)}.${genderNote}`;
+}
+
+export function zebrapaceWeeklyPrompt(facts: string): string {
+  return `Facts from this week's pacing log:\n${facts}\nWrite the summary now.`;
+}
+
 export function promptFor(req: GenerateRequest): { system: string; user: string } {
   switch (req.task) {
     case "zebraup_narrative":
       return {
         system: narrativeInstructions(req.language),
         user: narrativePrompt(req.facts),
+      };
+    case "zebrapace_weekly":
+      return {
+        system: zebrapaceWeeklyInstructions(req.language),
+        user: zebrapaceWeeklyPrompt(req.facts),
       };
   }
 }

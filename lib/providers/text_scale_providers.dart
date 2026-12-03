@@ -30,3 +30,15 @@ Future<void> cycleTextScale(WidgetRef ref) async {
   final next = textScaleSteps[(index < 0 ? 0 : index + 1) % textScaleSteps.length];
   await ref.read(settingsRepositoryProvider).set(SettingsKeys.textScaleFactor, next.toString());
 }
+
+/// Settings → High contrast (stored as 'true'/'false'). The phone's own
+/// Increase Contrast setting also turns it on; app.dart combines the two.
+final highContrastSettingProvider = StreamProvider<bool>((ref) {
+  return ref
+      .watch(settingsRepositoryProvider)
+      .watchAll()
+      .map((m) => m[SettingsKeys.highContrast] == 'true');
+});
+
+Future<void> setHighContrast(WidgetRef ref, bool on) =>
+    ref.read(settingsRepositoryProvider).set(SettingsKeys.highContrast, on.toString());

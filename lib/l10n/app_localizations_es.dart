@@ -4450,4 +4450,81 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get plusPreviewWhere =>
       'Dónde encontrarlas, todas en Estadísticas:\n• Rangos más largos: 6 meses, 1 año y Todo\n• Patrones → Tu patrón a lo largo de los meses\n• Resumen → Comparar períodos\n• Registros → Informe para kinesiología';
+
+  @override
+  String get weeklyTitle => '✍️ Tu semana en palabras';
+
+  @override
+  String get weeklyCaption =>
+      'Un resumen breve de tus últimos 7 días, escrito por IA a partir de tu registro. Nunca cambia tus metas ni tus avisos. Uno es gratis cada semana; después usa 1 crédito.';
+
+  @override
+  String get weeklyButton => 'Escribir mi semana';
+
+  @override
+  String get weeklyAgain => 'Escribirlo de nuevo';
+
+  @override
+  String get weeklyWhatsSent => '¿Qué se envía?';
+
+  @override
+  String get weeklyWhatsSentNote =>
+      'Solo estas líneas salen de tu teléfono, para escribir el resumen con Claude (de Anthropic). Tu nombre y tus notas nunca se incluyen. Nuestro servidor no guarda nada, y Anthropic no las usa para entrenar sus modelos.';
+
+  @override
+  String get weeklyNeedsAccount =>
+      'Inicia sesión en Sincronización en la nube para usarlo. Tu registro sigue en tu teléfono.';
+
+  @override
+  String weeklyFree(String date) {
+    return 'Gratis esta semana. Próximo resumen gratis: $date.';
+  }
+
+  @override
+  String weeklyPaid(int count) {
+    return 'Se usó 1 crédito. Créditos restantes: $count.';
+  }
+
+  @override
+  String weeklyNoCredits(String date) {
+    return 'Ya usaste el resumen gratis de esta semana. El próximo se abre el $date.';
+  }
+
+  @override
+  String get weeklyCopy => 'Copiar';
+
+  @override
+  String get weeklyCopied => 'Copiado';
+
+  @override
+  String get weeklyAiNote =>
+      'Escrito por IA a partir de tu registro. Revísalo antes de compartirlo.';
+
+  @override
+  String get weeklyErrorOffline => 'No se pudo conectar. No se usó nada.';
+
+  @override
+  String get weeklyErrorBusy =>
+      'La IA está ocupada en este momento. No se usó nada; inténtalo de nuevo en un rato.';
+
+  @override
+  String get weeklyErrorRefused =>
+      'La IA no pudo escribir este resumen. No se usó nada.';
+
+  @override
+  String get weeklyErrorFailed => 'Algo falló. No se usó nada.';
+
+  @override
+  String get settingsTabContrastTitle => 'Alto contraste';
+
+  @override
+  String get settingsTabContrastCaption =>
+      'Texto negro y subtítulos, enlaces y bordes más oscuros sobre fondo blanco. Más fácil de leer con mucha luz o en días difíciles.';
+
+  @override
+  String get settingsTabContrastToggle => 'Usar alto contraste';
+
+  @override
+  String get settingsTabContrastSystemOn =>
+      'Activado ahora porque tu teléfono tiene activado Aumentar contraste.';
 }

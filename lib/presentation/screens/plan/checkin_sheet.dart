@@ -156,7 +156,7 @@ class _CheckinSheetState extends ConsumerState<_CheckinSheet> {
               padding: const EdgeInsets.only(top: 4),
               child: Text(
                 l10n.planCheckinNoRaiseAfterPem,
-                style: const TextStyle(fontSize: 12, color: CupertinoColors.systemGrey),
+                style: TextStyle(fontSize: 12, color: ZebraColors.secondaryText),
               ),
             ),
         ],
@@ -221,7 +221,7 @@ class _DecisionRow extends StatelessWidget {
           padding: const EdgeInsets.all(10),
           decoration: BoxDecoration(
             color: selected ? ZebraColors.brandTeal.withValues(alpha: 0.18) : ZebraColors.paper,
-            border: Border.all(color: selected ? ZebraColors.brandTeal : ZebraColors.cardBorder),
+            border: Border.all(color: selected ? ZebraColors.brandTeal : ZebraColors.edge),
             borderRadius: BorderRadius.circular(10),
           ),
           child: Row(
@@ -229,14 +229,14 @@ class _DecisionRow extends StatelessWidget {
               Icon(
                 selected ? CupertinoIcons.largecircle_fill_circle : CupertinoIcons.circle,
                 size: 18,
-                color: ZebraColors.brandTeal,
+                color: ZebraColors.brandTealText,
               ),
               const SizedBox(width: 8),
               Expanded(child: Text(label, style: const TextStyle(fontSize: 14))),
               if (detail != null)
                 Text(
                   detail!,
-                  style: const TextStyle(fontSize: 12.5, color: CupertinoColors.systemGrey),
+                  style: TextStyle(fontSize: 12.5, color: ZebraColors.secondaryText),
                 ),
             ],
           ),

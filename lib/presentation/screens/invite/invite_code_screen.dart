@@ -47,7 +47,7 @@ class _InviteCodeScreenState extends ConsumerState<InviteCodeScreen> {
                 Text(
                   l10n.inviteCodeScreenTitle,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 22,
                     fontWeight: FontWeight.w700,
                     color: ZebraColors.black,
@@ -57,7 +57,7 @@ class _InviteCodeScreenState extends ConsumerState<InviteCodeScreen> {
                 Text(
                   l10n.inviteCodeScreenBody,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(fontSize: 14, height: 1.5, color: ZebraColors.black),
+                  style: TextStyle(fontSize: 14, height: 1.5, color: ZebraColors.black),
                 ),
                 const SizedBox(height: 20),
                 CupertinoTextField(
@@ -70,7 +70,7 @@ class _InviteCodeScreenState extends ConsumerState<InviteCodeScreen> {
                 if (_error != null) ...[
                   const SizedBox(height: 8),
                   Text(_error!,
-                      style: const TextStyle(color: CupertinoColors.destructiveRed, fontSize: 12)),
+                      style: TextStyle(color: ZebraColors.danger, fontSize: 12)),
                 ],
                 const SizedBox(height: 16),
                 SizedBox(

@@ -45,7 +45,7 @@ class ChallengeTab extends ConsumerWidget {
             : CupertinoButton(
                 padding: EdgeInsets.zero,
                 onPressed: () => _openAddChallengeSheet(context),
-                child: const Icon(CupertinoIcons.add_circled, color: ZebraColors.brandTeal),
+                child: Icon(CupertinoIcons.add_circled, color: ZebraColors.brandTealText),
               ),
       ),
       child: SafeArea(
@@ -90,7 +90,7 @@ class _SignInPrompt extends StatelessWidget {
             Text(
               l10n.challengeTabSignInPrompt,
               textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 15, color: ZebraColors.black),
+              style: TextStyle(fontSize: 15, color: ZebraColors.black),
             ),
             const SizedBox(height: 16),
             CupertinoButton(
@@ -99,7 +99,7 @@ class _SignInPrompt extends StatelessWidget {
                 CupertinoPageRoute(builder: (_) => const SettingsTab()),
               ),
               child: Text(l10n.challengeTabSignInButton,
-                  style: const TextStyle(color: ZebraColors.onColor)),
+                  style: TextStyle(color: ZebraColors.onColor)),
             ),
           ],
         ),
@@ -188,12 +188,12 @@ class _ChallengeHeader extends StatelessWidget {
         Expanded(
           child: Text(
             '${challenge.kind.emoji} ${challenge.name}',
-            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: ZebraColors.black),
+            style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: ZebraColors.black),
             overflow: TextOverflow.ellipsis,
           ),
         ),
         if (when != null)
-          Text(when, style: const TextStyle(fontSize: 12, color: CupertinoColors.systemGrey)),
+          Text(when, style: TextStyle(fontSize: 12, color: ZebraColors.secondaryText)),
       ],
     );
   }
@@ -360,7 +360,7 @@ class _ErrorView extends StatelessWidget {
             Text(
               error.toString(),
               textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 11, color: CupertinoColors.systemGrey),
+              style: TextStyle(fontSize: 11, color: ZebraColors.secondaryText),
             ),
           ],
         ),
@@ -432,7 +432,7 @@ class _ChallengeCodeRowState extends State<_ChallengeCodeRow> {
         Expanded(
           child: Text(
             l10n.challengeTabInviteHint(widget.challenge.code),
-            style: const TextStyle(fontSize: 12, color: CupertinoColors.systemGrey),
+            style: TextStyle(fontSize: 12, color: ZebraColors.secondaryText),
           ),
         ),
         CupertinoButton(
@@ -440,9 +440,9 @@ class _ChallengeCodeRowState extends State<_ChallengeCodeRow> {
           onPressed: _copy,
           child: Text(
             _copied ? l10n.challengeTabCodeCopied : l10n.challengeTabCopyCodeButton,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 12,
-              color: ZebraColors.brandTeal,
+              color: ZebraColors.brandTealText,
               fontWeight: FontWeight.w600,
             ),
           ),

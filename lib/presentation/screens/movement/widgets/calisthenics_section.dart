@@ -210,11 +210,11 @@ class _CalisthenicsSectionState extends ConsumerState<CalisthenicsSection> {
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
                   decoration: BoxDecoration(
                     color: selected ? ZebraColors.brandTeal : ZebraColors.bg,
-                    border: Border.all(color: ZebraColors.cardBorder),
+                    border: Border.all(color: ZebraColors.edge),
                     borderRadius: BorderRadius.circular(16),
                   ),
                   child: Text(m.label(l10n),
-                      style: const TextStyle(fontSize: 11, color: ZebraColors.onColor)),
+                      style: TextStyle(fontSize: 11, color: ZebraColors.onColor)),
                 ),
               );
             }).toList(),
@@ -304,7 +304,7 @@ class _CalisthenicsSectionState extends ConsumerState<CalisthenicsSection> {
               color: ZebraColors.brandTeal,
               onPressed: _setValues.isEmpty ? null : _save,
               child: Text(l10n.calisthenicsSectionLogButton,
-                  style: const TextStyle(color: ZebraColors.onColor)),
+                  style: TextStyle(color: ZebraColors.onColor)),
             ),
           ),
           if (_celebration != null) ...[

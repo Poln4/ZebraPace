@@ -46,7 +46,7 @@ class _EditTherapySheetState extends ConsumerState<_EditTherapySheet> {
     return SafeArea(
       child: Container(
         height: MediaQuery.of(context).size.height * 0.7,
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           color: ZebraColors.paper,
           borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
         ),

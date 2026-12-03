@@ -7416,6 +7416,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Where to find them, all in Insights:\n• Longer ranges: 6 months, 1 year and All\n• Patterns → Your pattern over months\n• Overview → Compare periods\n• Records → Physio report'**
   String get plusPreviewWhere;
+
+  /// No description provided for @weeklyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'✍️ Your week in words'**
+  String get weeklyTitle;
+
+  /// No description provided for @weeklyCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'A short summary of your last 7 days, written by AI from your log. It never changes your goals or warnings. One is free each week; after that it uses 1 credit.'**
+  String get weeklyCaption;
+
+  /// No description provided for @weeklyButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Write my week'**
+  String get weeklyButton;
+
+  /// No description provided for @weeklyAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Write it again'**
+  String get weeklyAgain;
+
+  /// No description provided for @weeklyWhatsSent.
+  ///
+  /// In en, this message translates to:
+  /// **'What gets sent?'**
+  String get weeklyWhatsSent;
+
+  /// No description provided for @weeklyWhatsSentNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Only these lines leave your phone, to write the summary with Claude (by Anthropic). Your name and notes are never included. Our server keeps nothing, and Anthropic doesn\'t use them to train its models.'**
+  String get weeklyWhatsSentNote;
+
+  /// No description provided for @weeklyNeedsAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in under Cloud sync to use it. Your log itself stays on your phone.'**
+  String get weeklyNeedsAccount;
+
+  /// No description provided for @weeklyFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free this week. Next free summary: {date}.'**
+  String weeklyFree(String date);
+
+  /// No description provided for @weeklyPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Used 1 credit. Credits left: {count}.'**
+  String weeklyPaid(int count);
+
+  /// No description provided for @weeklyNoCredits.
+  ///
+  /// In en, this message translates to:
+  /// **'This week\'s free summary is used. The next one opens {date}.'**
+  String weeklyNoCredits(String date);
+
+  /// No description provided for @weeklyCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get weeklyCopy;
+
+  /// No description provided for @weeklyCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get weeklyCopied;
+
+  /// No description provided for @weeklyAiNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Written by AI from your log. Check it before sharing.'**
+  String get weeklyAiNote;
+
+  /// No description provided for @weeklyErrorOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t connect. Nothing was used.'**
+  String get weeklyErrorOffline;
+
+  /// No description provided for @weeklyErrorBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'The AI is busy right now. Nothing was used; try again in a moment.'**
+  String get weeklyErrorBusy;
+
+  /// No description provided for @weeklyErrorRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'The AI couldn\'t write this summary. Nothing was used.'**
+  String get weeklyErrorRefused;
+
+  /// No description provided for @weeklyErrorFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Nothing was used.'**
+  String get weeklyErrorFailed;
+
+  /// No description provided for @settingsTabContrastTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'High contrast'**
+  String get settingsTabContrastTitle;
+
+  /// No description provided for @settingsTabContrastCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'Black text and darker captions, links and card edges on a pure white background. Easier to read in bright light or on harder days.'**
+  String get settingsTabContrastCaption;
+
+  /// No description provided for @settingsTabContrastToggle.
+  ///
+  /// In en, this message translates to:
+  /// **'Use high contrast'**
+  String get settingsTabContrastToggle;
+
+  /// No description provided for @settingsTabContrastSystemOn.
+  ///
+  /// In en, this message translates to:
+  /// **'On now because your phone\'s Increase Contrast setting is on.'**
+  String get settingsTabContrastSystemOn;
 }
 
 class _AppLocalizationsDelegate

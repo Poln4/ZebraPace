@@ -82,7 +82,7 @@ class _TestRow extends ConsumerWidget {
                   ),
                   Text(
                     summary,
-                    style: const TextStyle(fontSize: 12.5, color: CupertinoColors.systemGrey),
+                    style: TextStyle(fontSize: 12.5, color: ZebraColors.secondaryText),
                   ),
                 ],
               ),
@@ -127,7 +127,7 @@ class _TestRow extends ConsumerWidget {
           const SizedBox(height: 10),
           Text(
             l10n.planTestsStopIfUnsure,
-            style: const TextStyle(fontSize: 12, color: CupertinoColors.systemGrey),
+            style: TextStyle(fontSize: 12, color: ZebraColors.secondaryText),
           ),
         ],
       ),
@@ -192,10 +192,10 @@ class PlanTestsEditorSection extends ConsumerWidget {
                         style: const TextStyle(fontSize: 14),
                       ),
                     ),
-                    const Icon(
+                    Icon(
                       CupertinoIcons.chevron_right,
                       size: 14,
-                      color: CupertinoColors.systemGrey,
+                      color: ZebraColors.secondaryText,
                     ),
                   ],
                 ),
@@ -207,7 +207,7 @@ class PlanTestsEditorSection extends ConsumerWidget {
             onPressed: () => _testSheet(context, ref, null, tests.length),
             child: Text(
               '+ ${l10n.planTestsAdd}',
-              style: const TextStyle(fontSize: 14, color: ZebraColors.brandTeal),
+              style: TextStyle(fontSize: 14, color: ZebraColors.brandTealText),
             ),
           ),
         ],

@@ -64,14 +64,14 @@ class MyProgressCard extends ConsumerWidget {
         children: [
           Text(
             '${displayWeight.toStringAsFixed(1)} kg',
-            style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: ZebraColors.black),
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: ZebraColors.black),
           ),
           const SizedBox(height: 4),
           Text(
             computedAsync.valueOrNull == null
                 ? l10n.challengeTabWeightNoRecentEntryHint
                 : l10n.challengeTabWeightAutoSyncHint,
-            style: const TextStyle(fontSize: 11, color: CupertinoColors.systemGrey),
+            style: TextStyle(fontSize: 11, color: ZebraColors.secondaryText),
           ),
           const SizedBox(height: 10),
           Row(
@@ -82,7 +82,7 @@ class MyProgressCard extends ConsumerWidget {
                   value: entry.startWeightKg!,
                 ),
               ),
-              const Icon(CupertinoIcons.arrow_right, size: 14, color: CupertinoColors.systemGrey),
+              Icon(CupertinoIcons.arrow_right, size: 14, color: ZebraColors.secondaryText),
               Expanded(
                 child: _GoalStat(
                   label: l10n.challengeTabGoalWeightLabel,
@@ -99,21 +99,23 @@ class MyProgressCard extends ConsumerWidget {
 }
 
 class _GoalStat extends StatelessWidget {
-  const _GoalStat({required this.label, required this.value, this.color = ZebraColors.black});
+  const _GoalStat({required this.label, required this.value, this.color});
 
   final String label;
   final double value;
-  final Color color;
+
+  /// Defaults to the palette's text colour, read at build time.
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label, style: const TextStyle(fontSize: 10, color: CupertinoColors.systemGrey)),
+        Text(label, style: TextStyle(fontSize: 10, color: ZebraColors.secondaryText)),
         Text(
           '${value.toStringAsFixed(1)} kg',
-          style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: color),
+          style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: color ?? ZebraColors.black),
         ),
       ],
     );

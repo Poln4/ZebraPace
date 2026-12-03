@@ -44,7 +44,7 @@ class AutonomicChip extends StatelessWidget {
           decoration: BoxDecoration(
             color: selected ? ZebraColors.brandTeal : ZebraColors.paper,
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: selected ? ZebraColors.brandTeal : ZebraColors.cardBorder),
+            border: Border.all(color: selected ? ZebraColors.brandTeal : ZebraColors.edge),
           ),
           child: Text(
             label,

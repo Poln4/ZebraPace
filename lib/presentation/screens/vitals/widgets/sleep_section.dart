@@ -150,9 +150,9 @@ class _SleepSectionState extends ConsumerState<SleepSection> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(l10n.sleepSectionNightmaresLabel,
-                    style: const TextStyle(fontWeight: FontWeight.w700, color: ZebraColors.black)),
+                    style: TextStyle(fontWeight: FontWeight.w700, color: ZebraColors.black)),
                 Text(l10n.sleepSectionNightmaresCaption,
-                    style: const TextStyle(fontSize: 12, color: CupertinoColors.systemGrey)),
+                    style: TextStyle(fontSize: 12, color: ZebraColors.secondaryText)),
               ],
             ),
           ),
@@ -172,7 +172,7 @@ class _SleepSectionState extends ConsumerState<SleepSection> {
   }
 
   Widget _form(AppLocalizations l10n, String date, bool connected) {
-    const label = TextStyle(fontWeight: FontWeight.w700, color: ZebraColors.black);
+    final label = TextStyle(fontWeight: FontWeight.w700, color: ZebraColors.black);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -188,7 +188,7 @@ class _SleepSectionState extends ConsumerState<SleepSection> {
               _totalMinutes == null
                   ? l10n.sleepSectionDurationPlaceholder
                   : l10n.sleepSectionDurationValue(_totalMinutes! ~/ 60, _totalMinutes! % 60),
-              style: const TextStyle(color: ZebraColors.black),
+              style: TextStyle(color: ZebraColors.black),
             ),
           ),
         ),
@@ -277,7 +277,7 @@ class _SleepSectionState extends ConsumerState<SleepSection> {
             color: ZebraColors.teal,
             onPressed: () => _save(date),
             child: Text(l10n.sleepSectionSaveButton,
-                style: const TextStyle(color: ZebraColors.onColor)),
+                style: TextStyle(color: ZebraColors.onColor)),
           ),
         ),
         if (connected && _editing)

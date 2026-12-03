@@ -30,6 +30,7 @@ import 'widgets/period_comparison_section.dart';
 import 'widgets/principles_expander.dart';
 import 'widgets/steps_chart.dart';
 import 'widgets/weather_chart.dart';
+import 'widgets/weekly_summary_card.dart';
 
 /// Split into four sub-views so no single scroll carries every chart:
 /// Overview (stripes, this month's story, totals, principles), Trends (the
@@ -137,6 +138,7 @@ class _OverviewView extends ConsumerWidget {
             child: StripeTrack(stripesEarned: stripeStatus.stripesEarned),
           ),
         const MonthChapterCard(),
+        const WeeklySummaryCard(),
         const PeriodComparisonSection(),
         const _CelebrationSection(),
         const PrinciplesExpander(),
@@ -178,7 +180,7 @@ class _TrendsView extends ConsumerWidget {
                 padding: const EdgeInsets.only(bottom: 10),
                 child: Text(
                   l10n.insightsTabDayMarkerLegend,
-                  style: const TextStyle(fontSize: 11.5, color: CupertinoColors.systemGrey),
+                  style: TextStyle(fontSize: 11.5, color: ZebraColors.secondaryText),
                 ),
               ),
             SectionCard(title: l10n.insightsTabStepsTitle, child: StepsChart(logs: logs)),
@@ -238,7 +240,7 @@ class _PatternsView extends ConsumerWidget {
       children: [
         const LongTermPatternSection(),
         Text(l10n.insightsTabPemLagLabel,
-            style: const TextStyle(fontWeight: FontWeight.w600, color: ZebraColors.black)),
+            style: TextStyle(fontWeight: FontWeight.w600, color: ZebraColors.black)),
         const SizedBox(height: 6),
         CupertinoSlidingSegmentedControl<int>(
           groupValue: lag,
@@ -306,7 +308,7 @@ class _PatternHeadline extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: Text(text,
-          style: const TextStyle(fontWeight: FontWeight.w600, color: ZebraColors.black)),
+          style: TextStyle(fontWeight: FontWeight.w600, color: ZebraColors.black)),
     );
   }
 }
@@ -453,7 +455,7 @@ class _WeatherSection extends ConsumerWidget {
         title: l10n.insightsTabWeatherTitle,
         child: Text(
           l10n.insightsTabWeatherNoLocation,
-          style: const TextStyle(fontSize: 12.5, color: CupertinoColors.systemGrey),
+          style: TextStyle(fontSize: 12.5, color: ZebraColors.secondaryText),
         ),
       );
     }
@@ -479,7 +481,7 @@ class _WeatherSection extends ConsumerWidget {
                         classifyCorrelationStrength(correlation.correlation!).label(l10n),
                       )
                     : l10n.insightsTabWeatherInsufficientData,
-                style: const TextStyle(fontSize: 11.5, color: CupertinoColors.systemGrey),
+                style: TextStyle(fontSize: 11.5, color: ZebraColors.secondaryText),
               ),
             ],
           );
@@ -540,10 +542,10 @@ class _Stat extends StatelessWidget {
       child: Column(
         children: [
           Text(value,
-              style: const TextStyle(fontWeight: FontWeight.w700, color: ZebraColors.brandTeal, fontSize: 18)),
+              style: TextStyle(fontWeight: FontWeight.w700, color: ZebraColors.brandTealText, fontSize: 18)),
           Text(label,
               textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 11, color: CupertinoColors.systemGrey)),
+              style: TextStyle(fontSize: 11, color: ZebraColors.secondaryText)),
         ],
       ),
     );

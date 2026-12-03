@@ -101,7 +101,7 @@ class FearLadderScreen extends ConsumerWidget {
             ),
             Text(
               l10n.planFearSpikeNote,
-              style: const TextStyle(fontSize: 12.5, color: CupertinoColors.systemGrey),
+              style: TextStyle(fontSize: 12.5, color: ZebraColors.secondaryText),
             ),
           ],
         ),
@@ -145,7 +145,7 @@ class _ItemRow extends ConsumerWidget {
                   Text(item.name, style: const TextStyle(fontSize: 14)),
                   Text(
                     l10n.planFearItemMeta(item.initialFear, tries),
-                    style: const TextStyle(fontSize: 12, color: CupertinoColors.systemGrey),
+                    style: TextStyle(fontSize: 12, color: ZebraColors.secondaryText),
                   ),
                 ],
               ),

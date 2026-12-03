@@ -99,7 +99,7 @@ class _ChallengeSetupCardState extends ConsumerState<ChallengeSetupCard> {
           ),
           if (_error != null) ...[
             const SizedBox(height: 8),
-            Text(_error!, style: const TextStyle(fontSize: 12, color: CupertinoColors.destructiveRed)),
+            Text(_error!, style: TextStyle(fontSize: 12, color: ZebraColors.danger)),
           ],
           const SizedBox(height: 10),
           Row(
@@ -120,7 +120,7 @@ class _ChallengeSetupCardState extends ConsumerState<ChallengeSetupCard> {
                   child: _busy
                       ? const CupertinoActivityIndicator()
                       : Text(l10n.challengeTabSaveButton,
-                          style: const TextStyle(color: ZebraColors.onColor)),
+                          style: TextStyle(color: ZebraColors.onColor)),
                 ),
               ),
             ],

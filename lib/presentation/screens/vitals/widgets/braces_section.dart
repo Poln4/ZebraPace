@@ -66,7 +66,7 @@ class _BracesSectionState extends ConsumerState<BracesSection> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(l10n.mindBodyFormBracesUsedLabel,
-              style: const TextStyle(fontWeight: FontWeight.w700, color: ZebraColors.black)),
+              style: TextStyle(fontWeight: FontWeight.w700, color: ZebraColors.black)),
           const SizedBox(height: 6),
           Wrap(
             spacing: 6,
@@ -96,7 +96,7 @@ class _BracesSectionState extends ConsumerState<BracesSection> {
           if (custom.isNotEmpty) ...[
             const SizedBox(height: 6),
             Text(l10n.bracesSectionCustomHint,
-                style: const TextStyle(fontSize: 12, color: CupertinoColors.systemGrey)),
+                style: TextStyle(fontSize: 12, color: ZebraColors.secondaryText)),
           ],
           for (final b in _braces.values)
             if (b.amount != BraceAmount.single) _detailRow(l10n, b),
@@ -132,7 +132,7 @@ class _BracesSectionState extends ConsumerState<BracesSection> {
       child: Row(
         children: [
           Expanded(
-            child: Text(label, style: const TextStyle(fontSize: 14, color: ZebraColors.black)),
+            child: Text(label, style: TextStyle(fontSize: 14, color: ZebraColors.black)),
           ),
           if (b.amount == BraceAmount.side)
             CupertinoSlidingSegmentedControl<BraceSide>(
@@ -277,7 +277,7 @@ class _BraceChip extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         decoration: BoxDecoration(
           color: selected ? ZebraColors.teal : ZebraColors.bg,
-          border: Border.all(color: outlined ? ZebraColors.brandTeal : ZebraColors.cardBorder),
+          border: Border.all(color: outlined ? ZebraColors.brandTeal : ZebraColors.edge),
           borderRadius: BorderRadius.circular(20),
         ),
         child: Text(

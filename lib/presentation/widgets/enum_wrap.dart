@@ -30,11 +30,11 @@ class EnumWrap<T> extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
             decoration: BoxDecoration(
               color: selected ? ZebraColors.teal : ZebraColors.bg,
-              border: Border.all(color: ZebraColors.cardBorder),
+              border: Border.all(color: ZebraColors.edge),
               borderRadius: BorderRadius.circular(14),
             ),
             child: Text(labelOf(o),
-                style: const TextStyle(fontSize: 11.5, color: ZebraColors.onColor)),
+                style: TextStyle(fontSize: 11.5, color: ZebraColors.onColor)),
           ),
         );
       }).toList(),

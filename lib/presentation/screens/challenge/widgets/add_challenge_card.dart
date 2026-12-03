@@ -88,7 +88,7 @@ class _AddChallengeCardState extends ConsumerState<AddChallengeCard> {
           const SizedBox(height: 10),
           if (_mode == _Mode.create) ...[
             Text(l10n.challengeTabKindLabel,
-                style: const TextStyle(fontSize: 12, color: CupertinoColors.systemGrey)),
+                style: TextStyle(fontSize: 12, color: ZebraColors.secondaryText)),
             const SizedBox(height: 6),
             Wrap(
               spacing: 8,
@@ -107,7 +107,7 @@ class _AddChallengeCardState extends ConsumerState<AddChallengeCard> {
               children: [
                 Expanded(
                   child: Text(l10n.challengeTabDurationLabel,
-                      style: const TextStyle(fontSize: 13, color: ZebraColors.black)),
+                      style: TextStyle(fontSize: 13, color: ZebraColors.black)),
                 ),
                 CupertinoButton(
                   padding: EdgeInsets.zero,
@@ -150,14 +150,14 @@ class _AddChallengeCardState extends ConsumerState<AddChallengeCard> {
           ),
           if (_error != null) ...[
             const SizedBox(height: 8),
-            Text(_error!, style: const TextStyle(fontSize: 12, color: CupertinoColors.destructiveRed)),
+            Text(_error!, style: TextStyle(fontSize: 12, color: ZebraColors.danger)),
           ],
           const SizedBox(height: 10),
           // Consent for what leaves the device (some of it comes from
           // Apple Health / Health Connect): shown before every join/create,
           // and tapping the button below is the agreement.
           Text(l10n.challengeTabSharingNotice,
-              style: const TextStyle(fontSize: 12, color: CupertinoColors.systemGrey)),
+              style: TextStyle(fontSize: 12, color: ZebraColors.secondaryText)),
           const SizedBox(height: 10),
           SizedBox(
             width: double.infinity,
@@ -168,7 +168,7 @@ class _AddChallengeCardState extends ConsumerState<AddChallengeCard> {
                   ? const CupertinoActivityIndicator()
                   : Text(
                       _mode == _Mode.join ? l10n.challengeTabJoinButton : l10n.challengeTabCreateButton,
-                      style: const TextStyle(color: ZebraColors.onColor),
+                      style: TextStyle(color: ZebraColors.onColor),
                     ),
             ),
           ),

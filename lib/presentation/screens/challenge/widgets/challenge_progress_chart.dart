@@ -48,7 +48,7 @@ class ChallengeProgressChart extends StatelessWidget {
         title: l10n.challengeTabProgressChartTitle,
         child: Text(
           l10n.challengeTabProgressChartEmptyState,
-          style: const TextStyle(fontSize: 13, color: CupertinoColors.systemGrey),
+          style: TextStyle(fontSize: 13, color: ZebraColors.secondaryText),
         ),
       );
     }
@@ -119,13 +119,13 @@ class ChallengeProgressChart extends StatelessWidget {
                 extraLinesData: ExtraLinesData(horizontalLines: [
                   HorizontalLine(
                     y: startY,
-                    color: CupertinoColors.systemGrey,
+                    color: ZebraColors.secondaryText,
                     strokeWidth: 1,
                     dashArray: [4, 4],
                     label: HorizontalLineLabel(
                       show: true,
                       alignment: Alignment.topLeft,
-                      style: const TextStyle(fontSize: 9, color: CupertinoColors.systemGrey),
+                      style: TextStyle(fontSize: 9, color: ZebraColors.secondaryText),
                       labelResolver: (_) => l10n.challengeTabProgressChartStartLabel,
                     ),
                   ),
@@ -137,7 +137,7 @@ class ChallengeProgressChart extends StatelessWidget {
                     label: HorizontalLineLabel(
                       show: true,
                       alignment: Alignment.topLeft,
-                      style: const TextStyle(fontSize: 9, color: ZebraColors.success),
+                      style: TextStyle(fontSize: 9, color: ZebraColors.success),
                       labelResolver: (_) => l10n.challengeTabProgressChartGoalLabel,
                     ),
                   ),
@@ -156,7 +156,7 @@ class ChallengeProgressChart extends StatelessWidget {
                       maxIncluded: false,
                       getTitlesWidget: (value, meta) => Text(
                         '${value.toStringAsFixed(1)}%',
-                        style: const TextStyle(fontSize: 9, color: CupertinoColors.systemGrey),
+                        style: TextStyle(fontSize: 9, color: ZebraColors.secondaryText),
                       ),
                     ),
                   ),
@@ -171,7 +171,7 @@ class ChallengeProgressChart extends StatelessWidget {
                           padding: const EdgeInsets.only(top: 6),
                           child: Text(
                             '${date.month}/${date.day}',
-                            style: const TextStyle(fontSize: 9, color: CupertinoColors.systemGrey),
+                            style: TextStyle(fontSize: 9, color: ZebraColors.secondaryText),
                           ),
                         );
                       },
@@ -211,7 +211,7 @@ class _LegendItem extends StatelessWidget {
       children: [
         Container(width: 10, height: 10, decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
         const SizedBox(width: 4),
-        Text(label, style: const TextStyle(fontSize: 11, color: ZebraColors.black)),
+        Text(label, style: TextStyle(fontSize: 11, color: ZebraColors.black)),
       ],
     );
   }

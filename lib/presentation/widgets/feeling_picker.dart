@@ -27,7 +27,7 @@ class FeelingPicker<T> extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label, style: const TextStyle(fontWeight: FontWeight.w700, color: ZebraColors.black)),
+        Text(label, style: TextStyle(fontWeight: FontWeight.w700, color: ZebraColors.black)),
         const SizedBox(height: 6),
         Wrap(
           spacing: 6,
@@ -40,12 +40,12 @@ class FeelingPicker<T> extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                 decoration: BoxDecoration(
                   color: selected ? ZebraColors.brandTeal : ZebraColors.paper,
-                  border: Border.all(color: ZebraColors.cardBorder),
+                  border: Border.all(color: ZebraColors.edge),
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Text(
                   '${emojiOf(o)} ${labelOf(o)}',
-                  style: const TextStyle(
+                  style: TextStyle(
                     // Black in both states: white-on-brandTeal (the
                     // selected state's background) is only 3.3:1, under
                     // WCAG AA's 4.5:1 — black clears 6.4:1 there.

@@ -52,8 +52,8 @@ class _Stat extends StatelessWidget {
     return Column(
       children: [
         Text(value,
-            style: const TextStyle(fontWeight: FontWeight.w700, color: ZebraColors.brandTeal, fontSize: 16)),
-        Text(label, style: const TextStyle(fontSize: 11, color: CupertinoColors.systemGrey)),
+            style: TextStyle(fontWeight: FontWeight.w700, color: ZebraColors.brandTealText, fontSize: 16)),
+        Text(label, style: TextStyle(fontSize: 11, color: ZebraColors.secondaryText)),
       ],
     );
   }

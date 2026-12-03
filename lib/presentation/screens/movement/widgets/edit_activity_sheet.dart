@@ -57,7 +57,7 @@ class _EditActivitySheetState extends ConsumerState<_EditActivitySheet> {
     return SafeArea(
       child: Container(
         height: MediaQuery.of(context).size.height * 0.85,
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           color: ZebraColors.paper,
           borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
         ),

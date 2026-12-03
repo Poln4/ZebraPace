@@ -81,7 +81,7 @@ class _ConnectAppleHealthCard extends ConsumerWidget {
             await connectHealthKit(ref);
           },
           child: Text(l10n.healthkitWorkoutSuggestionsConnectButton,
-              style: const TextStyle(color: ZebraColors.onColor)),
+              style: TextStyle(color: ZebraColors.onColor)),
         ),
       ),
     );
@@ -152,7 +152,7 @@ class _WorkoutCardState extends ConsumerState<_WorkoutCard> {
                     const SizedBox(width: 4),
                     Flexible(
                       child: Text(l10n.healthkitWorkoutSuggestionsDetailsToggle,
-                          style: const TextStyle(fontSize: 13, color: ZebraColors.black)),
+                          style: TextStyle(fontSize: 13, color: ZebraColors.black)),
                     ),
                   ],
                 ),
@@ -191,7 +191,7 @@ class _WorkoutCardState extends ConsumerState<_WorkoutCard> {
                       padding: const EdgeInsets.symmetric(vertical: 8),
                       onPressed: () => _confirm(estimate),
                       child: Text(l10n.healthkitWorkoutSuggestionsAddButton,
-                          style: const TextStyle(fontSize: 13, color: ZebraColors.onColor)),
+                          style: TextStyle(fontSize: 13, color: ZebraColors.onColor)),
                     ),
                   ),
                   const SizedBox(width: 8),
@@ -201,7 +201,7 @@ class _WorkoutCardState extends ConsumerState<_WorkoutCard> {
                       padding: const EdgeInsets.symmetric(vertical: 8),
                       onPressed: widget.onDismiss,
                       child: Text(l10n.healthkitWorkoutSuggestionsDismissButton,
-                          style: const TextStyle(fontSize: 13, color: ZebraColors.black)),
+                          style: TextStyle(fontSize: 13, color: ZebraColors.black)),
                     ),
                   ),
                 ],

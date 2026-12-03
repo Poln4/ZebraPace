@@ -74,7 +74,7 @@ class _BodyMetricsSectionState extends ConsumerState<BodyMetricsSection> {
               color: ZebraColors.teal,
               onPressed: () => _save(date),
               child: Text(l10n.bodyMetricsSectionSaveButton,
-                  style: const TextStyle(color: ZebraColors.onColor)),
+                  style: TextStyle(color: ZebraColors.onColor)),
             ),
           ),
         ],

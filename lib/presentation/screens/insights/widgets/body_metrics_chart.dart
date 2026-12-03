@@ -34,7 +34,7 @@ class BodyMetricsChart extends StatelessWidget {
       children: [
         if (hasWeight) ...[
           Text(l10n.bodyMetricsSectionWeightPlaceholder,
-              style: const TextStyle(fontSize: 11, color: CupertinoColors.systemGrey)),
+              style: TextStyle(fontSize: 11, color: ZebraColors.secondaryText)),
           SizedBox(
             height: 130,
             child: LineChart(
@@ -67,7 +67,7 @@ class BodyMetricsChart extends StatelessWidget {
         if (hasWeight && hasFat) const SizedBox(height: 14),
         if (hasFat) ...[
           Text(l10n.bodyMetricsSectionBodyFatPlaceholder,
-              style: const TextStyle(fontSize: 11, color: CupertinoColors.systemGrey)),
+              style: TextStyle(fontSize: 11, color: ZebraColors.secondaryText)),
           SizedBox(
             height: 130,
             child: LineChart(

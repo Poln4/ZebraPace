@@ -74,7 +74,7 @@ class _LaneTitle extends StatelessWidget {
       );
 }
 
-const _grey = TextStyle(fontSize: 12.5, color: CupertinoColors.systemGrey);
+final _grey = TextStyle(fontSize: 12.5, color: ZebraColors.secondaryText);
 
 class _VagalLane extends ConsumerWidget {
   const _VagalLane({required this.date});
@@ -181,7 +181,7 @@ class _StandLane extends ConsumerWidget {
                 CupertinoPageRoute<void>(builder: (_) => const StandTestScreen()),
               ),
               child: Text(l10n.autonomicStandStart,
-                  style: const TextStyle(fontSize: 14, color: ZebraColors.brandTeal)),
+                  style: TextStyle(fontSize: 14, color: ZebraColors.brandTealText)),
             ),
             if (tests.isNotEmpty)
               CupertinoButton(
@@ -296,7 +296,7 @@ class _PressureLane extends ConsumerWidget {
               minimumSize: const Size(0, 32),
               onPressed: () => showBloodPressureSheet(context, ref),
               child: Text(l10n.autonomicBpAdd,
-                  style: const TextStyle(fontSize: 14, color: ZebraColors.brandTeal)),
+                  style: TextStyle(fontSize: 14, color: ZebraColors.brandTealText)),
             ),
             if (all.isNotEmpty)
               CupertinoButton(

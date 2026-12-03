@@ -48,7 +48,7 @@ class _RemindersSectionState extends ConsumerState<RemindersSection> {
         children: [
           if (settings.anyEnabled && _permissionGranted == false) ...[
             Text(l10n.remindersPermissionDenied,
-                style: const TextStyle(fontSize: 12.5, color: CupertinoColors.destructiveRed)),
+                style: TextStyle(fontSize: 12.5, color: ZebraColors.danger)),
             const SizedBox(height: 8),
           ],
           _ToggleRow(
@@ -185,7 +185,7 @@ class _RemindersSectionState extends ConsumerState<RemindersSection> {
                 child: CupertinoButton(
                   onPressed: () => Navigator.pop(ctx, true),
                   child: Text(l10n.remindersTimeDone,
-                      style: const TextStyle(color: ZebraColors.black, fontWeight: FontWeight.w700)),
+                      style: TextStyle(color: ZebraColors.black, fontWeight: FontWeight.w700)),
                 ),
               ),
               Expanded(
@@ -244,7 +244,7 @@ class _ToggleRow extends StatelessWidget {
                 Text(label, style: const TextStyle(fontWeight: FontWeight.w700)),
                 const SizedBox(height: 2),
                 Text(caption,
-                    style: const TextStyle(fontSize: 12, color: CupertinoColors.systemGrey)),
+                    style: TextStyle(fontSize: 12, color: ZebraColors.secondaryText)),
                 if (time != null) ...[
                   const SizedBox(height: 6),
                   _TimeChip(label: time!, onTap: onTimeTap ?? () {}),
@@ -277,10 +277,10 @@ class _TimeChip extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
           decoration: BoxDecoration(
-            border: Border.all(color: ZebraColors.cardBorder),
+            border: Border.all(color: ZebraColors.edge),
             borderRadius: BorderRadius.circular(16),
           ),
-          child: Text(label, style: const TextStyle(fontSize: 13, color: ZebraColors.black)),
+          child: Text(label, style: TextStyle(fontSize: 13, color: ZebraColors.black)),
         ),
       ),
     );

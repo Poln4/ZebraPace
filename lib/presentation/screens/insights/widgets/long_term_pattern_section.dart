@@ -81,7 +81,7 @@ class _Pattern extends StatelessWidget {
               ? l10n.insightsLongTermUsual(
                   l10n.insightsTabPemLagDays(usualLag), usualDip.toStringAsFixed(1))
               : l10n.insightsLongTermNoClear,
-          style: const TextStyle(fontWeight: FontWeight.w600, color: ZebraColors.black),
+          style: TextStyle(fontWeight: FontWeight.w600, color: ZebraColors.black),
         ),
         const SizedBox(height: 12),
         _Label(l10n.insightsLongTermDelayTitle),
@@ -115,7 +115,7 @@ class _Pattern extends StatelessWidget {
         ],
         const SizedBox(height: 10),
         Text(l10n.insightsLongTermFootnote,
-            style: const TextStyle(fontSize: 12, color: CupertinoColors.systemGrey)),
+            style: TextStyle(fontSize: 12, color: ZebraColors.secondaryText)),
       ],
     );
   }

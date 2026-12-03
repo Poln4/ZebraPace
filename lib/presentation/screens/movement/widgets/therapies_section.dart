@@ -80,7 +80,7 @@ class _TherapiesSectionState extends ConsumerState<TherapiesSection> {
               color: ZebraColors.teal,
               onPressed: _save,
               child: Text(l10n.therapiesSectionLogButton,
-                  style: const TextStyle(color: ZebraColors.onColor)),
+                  style: TextStyle(color: ZebraColors.onColor)),
             ),
           ),
           const SizedBox(height: 10),

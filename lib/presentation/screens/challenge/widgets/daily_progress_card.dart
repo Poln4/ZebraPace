@@ -106,7 +106,7 @@ class _DailyProgressCardState extends ConsumerState<DailyProgressCard> {
                   kind == ChallengeKind.logging
                       ? l10n.challengeGoalLogging
                       : l10n.challengeTabMyGoalLabel(formatChallengeGoal(context, kind, goal)),
-                  style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: ZebraColors.black),
+                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: ZebraColors.black),
                 ),
               ),
               if (kind.needsDailyGoal)
@@ -115,7 +115,7 @@ class _DailyProgressCardState extends ConsumerState<DailyProgressCard> {
                   minimumSize: const Size(32, 32),
                   onPressed: widget.onChangeGoal,
                   child: Text(l10n.challengeTabChangeGoalButton,
-                      style: const TextStyle(fontSize: 13, color: ZebraColors.brandTeal)),
+                      style: TextStyle(fontSize: 13, color: ZebraColors.brandTealText)),
                 ),
             ],
           ),
@@ -141,7 +141,7 @@ class _DailyProgressCardState extends ConsumerState<DailyProgressCard> {
               if (kind == ChallengeKind.logging) l10n.challengeTabLoggingHint,
               if (kind.restDayCountsAsMet) l10n.challengeTabRestDayHint,
             ].join(' '),
-            style: const TextStyle(fontSize: 11, color: CupertinoColors.systemGrey),
+            style: TextStyle(fontSize: 11, color: ZebraColors.secondaryText),
           ),
         ],
       ),

@@ -4401,4 +4401,81 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get plusPreviewWhere =>
       'Where to find them, all in Insights:\n• Longer ranges: 6 months, 1 year and All\n• Patterns → Your pattern over months\n• Overview → Compare periods\n• Records → Physio report';
+
+  @override
+  String get weeklyTitle => '✍️ Your week in words';
+
+  @override
+  String get weeklyCaption =>
+      'A short summary of your last 7 days, written by AI from your log. It never changes your goals or warnings. One is free each week; after that it uses 1 credit.';
+
+  @override
+  String get weeklyButton => 'Write my week';
+
+  @override
+  String get weeklyAgain => 'Write it again';
+
+  @override
+  String get weeklyWhatsSent => 'What gets sent?';
+
+  @override
+  String get weeklyWhatsSentNote =>
+      'Only these lines leave your phone, to write the summary with Claude (by Anthropic). Your name and notes are never included. Our server keeps nothing, and Anthropic doesn\'t use them to train its models.';
+
+  @override
+  String get weeklyNeedsAccount =>
+      'Sign in under Cloud sync to use it. Your log itself stays on your phone.';
+
+  @override
+  String weeklyFree(String date) {
+    return 'Free this week. Next free summary: $date.';
+  }
+
+  @override
+  String weeklyPaid(int count) {
+    return 'Used 1 credit. Credits left: $count.';
+  }
+
+  @override
+  String weeklyNoCredits(String date) {
+    return 'This week\'s free summary is used. The next one opens $date.';
+  }
+
+  @override
+  String get weeklyCopy => 'Copy';
+
+  @override
+  String get weeklyCopied => 'Copied';
+
+  @override
+  String get weeklyAiNote =>
+      'Written by AI from your log. Check it before sharing.';
+
+  @override
+  String get weeklyErrorOffline => 'Couldn\'t connect. Nothing was used.';
+
+  @override
+  String get weeklyErrorBusy =>
+      'The AI is busy right now. Nothing was used; try again in a moment.';
+
+  @override
+  String get weeklyErrorRefused =>
+      'The AI couldn\'t write this summary. Nothing was used.';
+
+  @override
+  String get weeklyErrorFailed => 'Something went wrong. Nothing was used.';
+
+  @override
+  String get settingsTabContrastTitle => 'High contrast';
+
+  @override
+  String get settingsTabContrastCaption =>
+      'Black text and darker captions, links and card edges on a pure white background. Easier to read in bright light or on harder days.';
+
+  @override
+  String get settingsTabContrastToggle => 'Use high contrast';
+
+  @override
+  String get settingsTabContrastSystemOn =>
+      'On now because your phone\'s Increase Contrast setting is on.';
 }

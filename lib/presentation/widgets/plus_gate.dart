@@ -90,7 +90,7 @@ class PlusLockedTeaser extends ConsumerWidget {
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Padding(
+            Padding(
               padding: EdgeInsets.only(top: 2, right: 6),
               child: Icon(CupertinoIcons.lock_fill, size: 14, color: ZebraColors.brandTealText),
             ),
@@ -103,7 +103,7 @@ class PlusLockedTeaser extends ConsumerWidget {
           child: CupertinoButton(
             color: ZebraColors.brandTeal,
             onPressed: () => openPlusGate(context, ref, message: gateMessage),
-            child: Text(l10n.plusSeePlans, style: const TextStyle(color: ZebraColors.onColor)),
+            child: Text(l10n.plusSeePlans, style: TextStyle(color: ZebraColors.onColor)),
           ),
         ),
       ],

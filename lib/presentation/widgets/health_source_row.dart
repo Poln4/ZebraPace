@@ -3,6 +3,7 @@ import 'package:flutter/cupertino.dart';
 import '../../data/healthkit/health_kit_service.dart';
 import '../../domain/models/daily_log.dart';
 import '../../l10n/app_localizations.dart';
+import '../../core/theme/zebra_theme.dart';
 
 /// "From Apple Health · Edit" under a value that syncs from Health. Editing
 /// is the secondary path; once edited, "Use Health value" hands it back.
@@ -32,7 +33,7 @@ class HealthSourceRow extends StatelessWidget {
       crossAxisAlignment: WrapCrossAlignment.center,
       spacing: 4,
       children: [
-        Text(label, style: const TextStyle(fontSize: 12, color: CupertinoColors.systemGrey)),
+        Text(label, style: TextStyle(fontSize: 12, color: ZebraColors.secondaryText)),
         CupertinoButton(
           padding: const EdgeInsets.symmetric(horizontal: 6),
           minimumSize: const Size(0, 30),

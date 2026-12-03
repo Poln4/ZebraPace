@@ -51,7 +51,7 @@ class _SectionCardState extends State<SectionCard> {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: ZebraColors.paper,
-        border: Border.all(color: ZebraColors.cardBorder),
+        border: Border.all(color: ZebraColors.edge),
         borderRadius: BorderRadius.circular(14),
       ),
       child: Column(
@@ -65,7 +65,7 @@ class _SectionCardState extends State<SectionCard> {
                 Expanded(
                   child: Text(
                     widget.title,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontWeight: FontWeight.w700,
                       fontSize: 16,
                       color: ZebraColors.black,
@@ -74,14 +74,14 @@ class _SectionCardState extends State<SectionCard> {
                 ),
                 if (!expanded && widget.collapsedSummary != null) ...[
                   Text(widget.collapsedSummary!,
-                      style: const TextStyle(fontSize: 13, color: CupertinoColors.systemGrey)),
+                      style: TextStyle(fontSize: 13, color: ZebraColors.secondaryText)),
                   const SizedBox(width: 6),
                 ],
                 if (widget.collapsible)
                   Icon(
                     expanded ? CupertinoIcons.chevron_up : CupertinoIcons.chevron_down,
                     size: 18,
-                    color: CupertinoColors.systemGrey,
+                    color: ZebraColors.secondaryText,
                   ),
               ],
             ),
@@ -89,7 +89,7 @@ class _SectionCardState extends State<SectionCard> {
           if (expanded && widget.caption != null) ...[
             const SizedBox(height: 4),
             Text(widget.caption!,
-                style: const TextStyle(fontSize: 12, color: CupertinoColors.systemGrey)),
+                style: TextStyle(fontSize: 12, color: ZebraColors.secondaryText)),
           ],
           if (expanded && widget.sources != null) SourcesLink(widget.sources!),
           if (expanded) ...[

@@ -86,7 +86,7 @@ class _Row extends StatelessWidget {
         SizedBox(
           width: 22,
           child: Text('$rank',
-              style: const TextStyle(fontSize: 13, color: CupertinoColors.systemGrey)),
+              style: TextStyle(fontSize: 13, color: ZebraColors.secondaryText)),
         ),
         Expanded(
           child: Column(
@@ -98,7 +98,7 @@ class _Row extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
               ),
               Text(goalLabel,
-                  style: const TextStyle(fontSize: 11, color: CupertinoColors.systemGrey),
+                  style: TextStyle(fontSize: 11, color: ZebraColors.secondaryText),
                   overflow: TextOverflow.ellipsis),
               const SizedBox(height: 4),
               WeekDots(dates: dates, days: standing.week),
@@ -107,7 +107,7 @@ class _Row extends StatelessWidget {
         ),
         Text(
           '${standing.totalMet}',
-          style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: ZebraColors.success),
+          style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: ZebraColors.success),
         ),
       ],
     );

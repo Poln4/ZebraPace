@@ -85,18 +85,18 @@ class _SetupView extends ConsumerWidget {
         const Text('🦓', style: TextStyle(fontSize: 48)),
         const SizedBox(height: 12),
         Text(l10n.lockScreenSetupTitle,
-            style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: ZebraColors.black)),
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: ZebraColors.black)),
         const SizedBox(height: 6),
         Text(
           usesHealthConnect ? l10n.lockScreenSetupSubtitleAndroid : l10n.lockScreenSetupSubtitle,
           textAlign: TextAlign.center,
-          style: const TextStyle(fontSize: 13, color: CupertinoColors.systemGrey),
+          style: TextStyle(fontSize: 13, color: ZebraColors.secondaryText),
         ),
         const SizedBox(height: 6),
         Text(
           l10n.lockScreenSetupForgetWarning,
           textAlign: TextAlign.center,
-          style: const TextStyle(fontSize: 13, color: ZebraColors.black),
+          style: TextStyle(fontSize: 13, color: ZebraColors.black),
         ),
         const SizedBox(height: 20),
         CupertinoTextField(
@@ -114,7 +114,7 @@ class _SetupView extends ConsumerWidget {
         ),
         if (error != null) ...[
           const SizedBox(height: 8),
-          Text(error!, style: const TextStyle(color: CupertinoColors.destructiveRed, fontSize: 12)),
+          Text(error!, style: TextStyle(color: ZebraColors.danger, fontSize: 12)),
         ],
         const SizedBox(height: 16),
         SizedBox(
@@ -189,13 +189,13 @@ class _UnlockView extends ConsumerWidget {
         const Text('🦓', style: TextStyle(fontSize: 48)),
         const SizedBox(height: 12),
         Text(l10n.lockScreenLockedTitle,
-            style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: ZebraColors.black)),
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: ZebraColors.black)),
         if (cloudUser != null) ...[
           const SizedBox(height: 6),
           Text(
             l10n.lockScreenCloudSyncSignedIn(cloudUser.email ?? ''),
             textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 13, color: ZebraColors.brandTeal),
+            style: TextStyle(fontSize: 13, color: ZebraColors.brandTealText),
           ),
         ],
         const SizedBox(height: 20),
@@ -226,7 +226,7 @@ class _UnlockView extends ConsumerWidget {
           ),
           if (error != null) ...[
             const SizedBox(height: 8),
-            Text(error!, style: const TextStyle(color: CupertinoColors.destructiveRed, fontSize: 12)),
+            Text(error!, style: TextStyle(color: ZebraColors.danger, fontSize: 12)),
           ],
           const SizedBox(height: 10),
           SizedBox(
@@ -239,7 +239,7 @@ class _UnlockView extends ConsumerWidget {
           CupertinoButton(
             onPressed: () => _confirmForgotPassword(context, ref, l10n),
             child: Text(l10n.lockScreenForgotPasswordButton,
-                style: const TextStyle(fontSize: 13, color: CupertinoColors.systemGrey)),
+                style: TextStyle(fontSize: 13, color: ZebraColors.secondaryText)),
           ),
         ],
       ],

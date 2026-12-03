@@ -1979,5 +1979,41 @@
   "physioColDay2": "+2 days",
   "physioNoSessions": "No sessions logged in this period.",
   "plusPreviewCaption": "For now, every Zebras+ feature is free. Nothing can be bought in the app yet, and you'll be told before that changes.",
-  "plusPreviewWhere": "Where to find them, all in Insights:\n• Longer ranges: 6 months, 1 year and All\n• Patterns → Your pattern over months\n• Overview → Compare periods\n• Records → Physio report"
+  "plusPreviewWhere": "Where to find them, all in Insights:\n• Longer ranges: 6 months, 1 year and All\n• Patterns → Your pattern over months\n• Overview → Compare periods\n• Records → Physio report",
+  "weeklyTitle": "✍️ Your week in words",
+  "weeklyCaption": "A short summary of your last 7 days, written by AI from your log. It never changes your goals or warnings. One is free each week; after that it uses 1 credit.",
+  "weeklyButton": "Write my week",
+  "weeklyAgain": "Write it again",
+  "weeklyWhatsSent": "What gets sent?",
+  "weeklyWhatsSentNote": "Only these lines leave your phone, to write the summary with Claude (by Anthropic). Your name and notes are never included. Our server keeps nothing, and Anthropic doesn't use them to train its models.",
+  "weeklyNeedsAccount": "Sign in under Cloud sync to use it. Your log itself stays on your phone.",
+  "weeklyFree": "Free this week. Next free summary: {date}.",
+  "@weeklyFree": {
+    "placeholders": {
+      "date": {"type": "String"}
+    }
+  },
+  "weeklyPaid": "Used 1 credit. Credits left: {count}.",
+  "@weeklyPaid": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "weeklyNoCredits": "This week's free summary is used. The next one opens {date}.",
+  "@weeklyNoCredits": {
+    "placeholders": {
+      "date": {"type": "String"}
+    }
+  },
+  "weeklyCopy": "Copy",
+  "weeklyCopied": "Copied",
+  "weeklyAiNote": "Written by AI from your log. Check it before sharing.",
+  "weeklyErrorOffline": "Couldn't connect. Nothing was used.",
+  "weeklyErrorBusy": "The AI is busy right now. Nothing was used; try again in a moment.",
+  "weeklyErrorRefused": "The AI couldn't write this summary. Nothing was used.",
+  "weeklyErrorFailed": "Something went wrong. Nothing was used.",
+  "settingsTabContrastTitle": "High contrast",
+  "settingsTabContrastCaption": "Black text and darker captions, links and card edges on a pure white background. Easier to read in bright light or on harder days.",
+  "settingsTabContrastToggle": "Use high contrast",
+  "settingsTabContrastSystemOn": "On now because your phone's Increase Contrast setting is on."
 }

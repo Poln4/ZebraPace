@@ -24,6 +24,7 @@ const plusFiles = [
   'lib/data/plus/plus_entitlement_store.dart',
   'lib/data/plus/ai_credits_repository.dart',
   'lib/data/plus/revenuecat_service.dart',
+  'lib/data/plus/ai_generate_service.dart',
   'lib/core/config/revenuecat_config.dart',
 ];
 

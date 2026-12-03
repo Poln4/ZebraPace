@@ -96,6 +96,7 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
                 const _NameSection(),
                 const _LanguageSection(),
                 const _TextSizeSection(),
+                const _ContrastSection(),
                 SectionCard(
                   title: l10n.settingsTabGoalsTitle,
                   child: Column(
@@ -114,7 +115,7 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
                           color: ZebraColors.brandTeal,
                           onPressed: _saveGoals,
                           child: Text(l10n.commonSaveButton,
-                              style: const TextStyle(color: ZebraColors.onColor)),
+                              style: TextStyle(color: ZebraColors.onColor)),
                         ),
                       ),
                     ],
@@ -142,13 +143,13 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
                             child: _geocoding
                                 ? const CupertinoActivityIndicator()
                                 : Text(l10n.settingsTabLocationSearchButton,
-                                    style: const TextStyle(color: ZebraColors.onColor)),
+                                    style: TextStyle(color: ZebraColors.onColor)),
                           ),
                         ],
                       ),
                       const SizedBox(height: 10),
                       Text(l10n.settingsTabLocationManualHint,
-                          style: const TextStyle(fontSize: 11.5, color: CupertinoColors.systemGrey)),
+                          style: TextStyle(fontSize: 11.5, color: ZebraColors.secondaryText)),
                       const SizedBox(height: 6),
                       _LabeledField(l10n.settingsTabLocationNameLabel, _locationNameController,
                           numeric: false),
@@ -161,7 +162,7 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
                           color: ZebraColors.teal,
                           onPressed: _saveLocation,
                           child: Text(l10n.settingsTabSaveLocationButton,
-                              style: const TextStyle(color: ZebraColors.onColor)),
+                              style: TextStyle(color: ZebraColors.onColor)),
                         ),
                       ),
                     ],
@@ -186,7 +187,7 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
                         ref.read(authProvider.notifier).lock();
                       },
                       child: Text(l10n.settingsTabLockNowButton,
-                          style: const TextStyle(color: ZebraColors.black)),
+                          style: TextStyle(color: ZebraColors.black)),
                     ),
                   ),
                 ),
@@ -202,7 +203,7 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
                           color: ZebraColors.brandTeal,
                           onPressed: _exportJson,
                           child: Text(l10n.settingsTabExportJsonButton,
-                              style: const TextStyle(color: ZebraColors.onColor)),
+                              style: TextStyle(color: ZebraColors.onColor)),
                         ),
                       ),
                       const SizedBox(height: 10),
@@ -228,13 +229,13 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
                           color: ZebraColors.teal,
                           onPressed: _importJson,
                           child: Text(l10n.settingsTabImportJsonButton,
-                              style: const TextStyle(color: ZebraColors.onColor)),
+                              style: TextStyle(color: ZebraColors.onColor)),
                         ),
                       ),
                       if (_statusMessage != null) ...[
                         const SizedBox(height: 8),
                         Text(_statusMessage!,
-                            style: const TextStyle(fontSize: 12, color: CupertinoColors.systemGrey)),
+                            style: TextStyle(fontSize: 12, color: ZebraColors.secondaryText)),
                       ],
                       const SizedBox(height: 14),
                       Row(
@@ -256,11 +257,11 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
                         width: double.infinity,
                         child: CupertinoButton(
                           color: _confirmDelete
-                              ? CupertinoColors.destructiveRed
+                              ? ZebraColors.danger
                               : ZebraColors.cardBorder,
                           onPressed: _confirmDelete ? _deleteAll : null,
                           child: Text(l10n.settingsTabDeleteAllButton,
-                              style: const TextStyle(color: ZebraColors.onColor)),
+                              style: TextStyle(color: ZebraColors.onColor)),
                         ),
                       ),
                     ],
@@ -389,7 +390,7 @@ class _HealthKitSection extends ConsumerWidget {
                   ref.invalidate(healthReadinessRequestedProvider);
                 },
                 child: Text(l10n.settingsTabHealthReadinessButton,
-                    style: const TextStyle(color: ZebraColors.onColor)),
+                    style: TextStyle(color: ZebraColors.onColor)),
               ),
             ),
             const SizedBox(height: 8),
@@ -407,7 +408,7 @@ class _HealthKitSection extends ConsumerWidget {
                   ref.invalidate(healthSleepRequestedProvider);
                 },
                 child: Text(l10n.settingsTabHealthSleepButton,
-                    style: const TextStyle(color: ZebraColors.onColor)),
+                    style: TextStyle(color: ZebraColors.onColor)),
               ),
             ),
             const SizedBox(height: 8),
@@ -433,7 +434,7 @@ class _HealthKitSection extends ConsumerWidget {
                   (false, true) => l10n.settingsTabHealthConnectConnectButton,
                   (false, false) => l10n.settingsTabHealthKitConnectButton,
                 },
-                style: const TextStyle(color: ZebraColors.onColor),
+                style: TextStyle(color: ZebraColors.onColor),
               ),
             ),
           ),
@@ -487,7 +488,7 @@ class _CloudSyncSectionState extends ConsumerState<_CloudSyncSection> {
                     ? null
                     : () => ref.read(cloudAuthControllerProvider.notifier).signOut(),
                 child: Text(l10n.settingsTabCloudSyncSignOutButton,
-                    style: const TextStyle(color: ZebraColors.black)),
+                    style: TextStyle(color: ZebraColors.black)),
               ),
             ),
             const SizedBox(height: 8),
@@ -498,13 +499,13 @@ class _CloudSyncSectionState extends ConsumerState<_CloudSyncSection> {
                 child: deleting
                     ? const CupertinoActivityIndicator()
                     : Text(l10n.settingsTabDeleteAccountButton,
-                        style: const TextStyle(color: CupertinoColors.destructiveRed)),
+                        style: TextStyle(color: ZebraColors.danger)),
               ),
             ),
             if (authState.action == CloudAuthAction.error) ...[
               const SizedBox(height: 8),
               Text(l10n.settingsTabDeleteAccountFailed(authState.error ?? ''),
-                  style: const TextStyle(fontSize: 12, color: CupertinoColors.destructiveRed)),
+                  style: TextStyle(fontSize: 12, color: ZebraColors.danger)),
             ],
           ],
         ),
@@ -539,13 +540,13 @@ class _CloudSyncSectionState extends ConsumerState<_CloudSyncSection> {
               child: sending
                   ? const CupertinoActivityIndicator()
                   : Text(l10n.settingsTabCloudSyncSendLinkButton,
-                      style: const TextStyle(color: ZebraColors.onColor)),
+                      style: TextStyle(color: ZebraColors.onColor)),
             ),
           ),
           if (codeStageReached) ...[
             const SizedBox(height: 8),
             Text(l10n.settingsTabCloudSyncLinkSent,
-                style: const TextStyle(fontSize: 12, color: CupertinoColors.systemGrey)),
+                style: TextStyle(fontSize: 12, color: ZebraColors.secondaryText)),
             const SizedBox(height: 10),
             // Typing the code in finishes sign-in without ever leaving the
             // app — unlike the link, which always opens in the regular
@@ -572,14 +573,14 @@ class _CloudSyncSectionState extends ConsumerState<_CloudSyncSection> {
                 child: verifying
                     ? const CupertinoActivityIndicator()
                     : Text(l10n.settingsTabCloudSyncVerifyCodeButton,
-                        style: const TextStyle(color: ZebraColors.onColor)),
+                        style: TextStyle(color: ZebraColors.onColor)),
               ),
             ),
           ],
           if (authState.action == CloudAuthAction.error) ...[
             const SizedBox(height: 8),
             Text(authState.error ?? '',
-                style: const TextStyle(fontSize: 12, color: CupertinoColors.destructiveRed)),
+                style: TextStyle(fontSize: 12, color: ZebraColors.danger)),
           ],
         ],
       ),
@@ -645,7 +646,7 @@ class _AboutSection extends StatelessWidget {
                 CupertinoPageRoute(builder: (_) => const WelcomeScreen()),
               ),
               child: Text(l10n.settingsTabAboutViewWelcomeButton,
-                  style: const TextStyle(color: ZebraColors.black)),
+                  style: TextStyle(color: ZebraColors.black)),
             ),
           ),
           const SizedBox(height: 8),
@@ -657,7 +658,7 @@ class _AboutSection extends StatelessWidget {
                 CupertinoPageRoute(builder: (_) => const SourcesScreen()),
               ),
               child: Text(l10n.sourcesScreenTitle,
-                  style: const TextStyle(color: ZebraColors.black)),
+                  style: TextStyle(color: ZebraColors.black)),
             ),
           ),
         ],
@@ -710,7 +711,7 @@ class _NameSectionState extends ConsumerState<_NameSection> {
             padding: const EdgeInsets.symmetric(horizontal: 12),
             color: ZebraColors.brandTeal,
             onPressed: _save,
-            child: Text(l10n.commonSaveButton, style: const TextStyle(color: ZebraColors.onColor)),
+            child: Text(l10n.commonSaveButton, style: TextStyle(color: ZebraColors.onColor)),
           ),
         ],
       ),
@@ -747,7 +748,7 @@ class _LanguageSection extends ConsumerWidget {
           color: ZebraColors.cardBorder,
           onPressed: () => _showPicker(context, ref, l10n, currentCode),
           child: Text(_labelFor(l10n, currentCode),
-              style: const TextStyle(color: ZebraColors.black)),
+              style: TextStyle(color: ZebraColors.black)),
         ),
       ),
     );
@@ -787,6 +788,41 @@ class _LanguageSection extends ConsumerWidget {
 /// without needing a translated label per step, per WCAG 1.4.4 (resize
 /// text). Multiplies on top of the OS/browser's own text-scale setting
 /// rather than replacing it — see text_scale_providers.dart.
+/// High contrast: pure white background, black text, darker captions,
+/// teal and edges (ZebraPalette.highContrast). The phone's own Increase
+/// Contrast setting turns it on too, whatever this switch says.
+class _ContrastSection extends ConsumerWidget {
+  const _ContrastSection();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final on = ref.watch(highContrastSettingProvider).valueOrNull ?? false;
+    final system = MediaQuery.maybeHighContrastOf(context) ?? false;
+    return SectionCard(
+      title: l10n.settingsTabContrastTitle,
+      caption: l10n.settingsTabContrastCaption,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(l10n.settingsTabContrastToggle,
+                    style: const TextStyle(fontWeight: FontWeight.w700)),
+              ),
+              CupertinoSwitch(value: on, onChanged: (v) => setHighContrast(ref, v)),
+            ],
+          ),
+          if (system && !on)
+            Text(l10n.settingsTabContrastSystemOn,
+                style: TextStyle(fontSize: 12.5, color: ZebraColors.secondaryText)),
+        ],
+      ),
+    );
+  }
+}
+
 class _TextSizeSection extends ConsumerWidget {
   const _TextSizeSection();
 
@@ -836,7 +872,7 @@ class _LabeledField extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(label, style: const TextStyle(fontSize: 12, color: CupertinoColors.systemGrey)),
+          Text(label, style: TextStyle(fontSize: 12, color: ZebraColors.secondaryText)),
           const SizedBox(height: 4),
           CupertinoTextField(
             controller: controller,

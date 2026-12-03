@@ -38,7 +38,7 @@ class SourcesScreen extends StatelessWidget {
             Text(l10n.sourcesScreenIntro, style: const TextStyle(fontSize: 13.5)),
             const SizedBox(height: 8),
             Text(l10n.sourcesAppDefaultsNote,
-                style: const TextStyle(fontSize: 12.5, color: CupertinoColors.systemGrey)),
+                style: TextStyle(fontSize: 12.5, color: ZebraColors.secondaryText)),
             for (final topic in SourceTopic.values) ...[
               const SizedBox(height: 20),
               Text(sourceTopicTitle(l10n, topic),
@@ -70,12 +70,12 @@ class SourceTile extends StatelessWidget {
           padding: const EdgeInsets.symmetric(vertical: 6),
           child: Text.rich(
             TextSpan(
-              style: const TextStyle(fontSize: 12.5, color: ZebraColors.black, height: 1.35),
+              style: TextStyle(fontSize: 12.5, color: ZebraColors.black, height: 1.35),
               children: [
                 TextSpan(text: '${source.authors} (${source.year}). '),
                 TextSpan(
                   text: source.title,
-                  style: const TextStyle(
+                  style: TextStyle(
                       color: ZebraColors.brandTealText, decoration: TextDecoration.underline),
                 ),
                 TextSpan(text: '. ${source.venue}. ↗'),
@@ -96,7 +96,7 @@ Future<void> showSourcesSheet(BuildContext context, List<SourceTopic> topics) {
     context: context,
     builder: (ctx) => Container(
       constraints: BoxConstraints(maxHeight: MediaQuery.of(ctx).size.height * 0.75),
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: ZebraColors.bg,
         borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
       ),
@@ -120,7 +120,7 @@ Future<void> showSourcesSheet(BuildContext context, List<SourceTopic> topics) {
                 Navigator.of(context).push(CupertinoPageRoute(builder: (_) => const SourcesScreen()));
               },
               child: Text(l10n.sourcesSeeAll,
-                  style: const TextStyle(fontSize: 14, color: ZebraColors.brandTealText)),
+                  style: TextStyle(fontSize: 14, color: ZebraColors.brandTealText)),
             ),
           ],
         ),
@@ -147,10 +147,10 @@ class SourcesLink extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(CupertinoIcons.book, size: 14, color: ZebraColors.brandTealText),
+            Icon(CupertinoIcons.book, size: 14, color: ZebraColors.brandTealText),
             const SizedBox(width: 4),
             Text(l10n.sourcesLinkLabel,
-                style: const TextStyle(
+                style: TextStyle(
                     fontSize: 12.5,
                     color: ZebraColors.brandTealText,
                     decoration: TextDecoration.underline)),

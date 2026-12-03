@@ -31,7 +31,7 @@ class HeartTrendChart extends StatelessWidget {
       return Padding(
         padding: const EdgeInsets.symmetric(vertical: 16),
         child: Text(l10n.heartTrendEmptyState,
-            style: const TextStyle(fontSize: 13, color: CupertinoColors.systemGrey)),
+            style: TextStyle(fontSize: 13, color: ZebraColors.secondaryText)),
       );
     }
 
@@ -112,7 +112,7 @@ class _Legend extends StatelessWidget {
       children: [
         Container(width: 10, height: 3, color: color),
         const SizedBox(width: 4),
-        Text(label, style: const TextStyle(fontSize: 11, color: CupertinoColors.systemGrey)),
+        Text(label, style: TextStyle(fontSize: 11, color: ZebraColors.secondaryText)),
       ],
     );
   }

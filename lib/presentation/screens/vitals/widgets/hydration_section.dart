@@ -63,11 +63,11 @@ class _HydrationSectionState extends ConsumerState<HydrationSection> {
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
                   decoration: BoxDecoration(
                     color: selected ? ZebraColors.brandTeal : ZebraColors.bg,
-                    border: Border.all(color: ZebraColors.cardBorder),
+                    border: Border.all(color: ZebraColors.edge),
                     borderRadius: BorderRadius.circular(16),
                   ),
                   child: Text(t.label(l10n),
-                      style: const TextStyle(fontSize: 11.5, color: ZebraColors.onColor)),
+                      style: TextStyle(fontSize: 11.5, color: ZebraColors.onColor)),
                 ),
               );
             }).toList(),
@@ -101,7 +101,7 @@ class _HydrationSectionState extends ConsumerState<HydrationSection> {
                     );
               },
               child: Text(l10n.hydrationSectionAddDrinkButton,
-                  style: const TextStyle(color: ZebraColors.onColor)),
+                  style: TextStyle(color: ZebraColors.onColor)),
             ),
           ),
           const SizedBox(height: 10),
@@ -129,7 +129,7 @@ class _HydrationSectionState extends ConsumerState<HydrationSection> {
             padding: EdgeInsets.zero,
             onPressed: () => ref.read(hydrationServiceProvider).resetToday(date),
             child: Text(l10n.hydrationSectionResetButton,
-                style: const TextStyle(fontSize: 12, color: CupertinoColors.destructiveRed)),
+                style: TextStyle(fontSize: 12, color: ZebraColors.danger)),
           ),
         ],
       ),

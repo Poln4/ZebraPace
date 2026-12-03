@@ -66,7 +66,7 @@ class _QuickCheckinSectionState extends ConsumerState<QuickCheckinSection> {
                 '${summaryMental.emoji} ${summaryMental.label(l10n)}',
                 '${summaryBody.emoji} ${summaryBody.label(l10n)}',
               ),
-              style: const TextStyle(fontWeight: FontWeight.w600, color: ZebraColors.black),
+              style: TextStyle(fontWeight: FontWeight.w600, color: ZebraColors.black),
             ),
             const SizedBox(height: 10),
           ],
@@ -99,7 +99,7 @@ class _QuickCheckinSectionState extends ConsumerState<QuickCheckinSection> {
               color: ZebraColors.teal,
               onPressed: () => _logCheckin(date),
               child: Text(l10n.quickCheckinSectionLogButton,
-                  style: const TextStyle(color: ZebraColors.onColor)),
+                  style: TextStyle(color: ZebraColors.onColor)),
             ),
           ),
           const SizedBox(height: 10),
@@ -109,7 +109,7 @@ class _QuickCheckinSectionState extends ConsumerState<QuickCheckinSection> {
             data: (checkins) {
               if (checkins.isEmpty) {
                 return Text(l10n.quickCheckinSectionEmpty,
-                    style: const TextStyle(fontSize: 12, color: CupertinoColors.systemGrey));
+                    style: TextStyle(fontSize: 12, color: ZebraColors.secondaryText));
               }
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

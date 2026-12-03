@@ -121,7 +121,7 @@ class _RecentList<T> extends ConsumerWidget {
                 .map((item) => Padding(
                       padding: const EdgeInsets.symmetric(vertical: 2),
                       child: Text(lineOf(item),
-                          style: const TextStyle(fontSize: 12, color: ZebraColors.black)),
+                          style: TextStyle(fontSize: 12, color: ZebraColors.black)),
                     ))
                 .toList(),
           ),

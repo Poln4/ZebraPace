@@ -90,8 +90,8 @@ class _CreditsScreenState extends ConsumerState<CreditsScreen> {
                     style: TextStyle(
                       fontSize: 13,
                       color: _messageIsError
-                          ? CupertinoColors.destructiveRed
-                          : CupertinoColors.systemGrey,
+                          ? ZebraColors.danger
+                          : ZebraColors.secondaryText,
                     ),
                   ),
                 ),
@@ -102,7 +102,7 @@ class _CreditsScreenState extends ConsumerState<CreditsScreen> {
     );
   }
 
-  static const _grey = TextStyle(fontSize: 13, color: CupertinoColors.systemGrey);
+  static final _grey = TextStyle(fontSize: 13, color: ZebraColors.secondaryText);
 
   Widget _buyButton(
     AsyncValue<ConsumablePackages> packages, {
@@ -126,7 +126,7 @@ class _CreditsScreenState extends ConsumerState<CreditsScreen> {
             child: busy
                 ? const CupertinoActivityIndicator()
                 : Text(label(package.storeProduct.priceString),
-                    style: const TextStyle(color: ZebraColors.onColor)),
+                    style: TextStyle(color: ZebraColors.onColor)),
           ),
         );
       },

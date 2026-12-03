@@ -47,14 +47,14 @@ class _MembersCardState extends ConsumerState<MembersCard> {
           if (_error != null) ...[
             const SizedBox(height: 6),
             Text(_error!,
-                style: const TextStyle(fontSize: 12, color: CupertinoColors.destructiveRed)),
+                style: TextStyle(fontSize: 12, color: ZebraColors.danger)),
           ],
           const SizedBox(height: 8),
           CupertinoButton(
             padding: EdgeInsets.zero,
             onPressed: _busy ? null : _confirmLeave,
             child: Text(l10n.challengeLeaveButton,
-                style: const TextStyle(fontSize: 14, color: CupertinoColors.destructiveRed)),
+                style: TextStyle(fontSize: 14, color: ZebraColors.danger)),
           ),
         ],
       ),
@@ -73,12 +73,12 @@ class _MembersCardState extends ConsumerState<MembersCard> {
               TextSpan(children: [
                 TextSpan(
                   text: isMe ? l10n.challengeTabYouLabel(e.displayName) : e.displayName,
-                  style: const TextStyle(fontSize: 14, color: ZebraColors.black),
+                  style: TextStyle(fontSize: 14, color: ZebraColors.black),
                 ),
                 if (isCreator)
                   TextSpan(
                     text: ' · ${l10n.challengeMemberCreatorBadge}',
-                    style: const TextStyle(fontSize: 12, color: CupertinoColors.systemGrey),
+                    style: TextStyle(fontSize: 12, color: ZebraColors.secondaryText),
                   ),
               ]),
               overflow: TextOverflow.ellipsis,
@@ -90,7 +90,7 @@ class _MembersCardState extends ConsumerState<MembersCard> {
               minimumSize: Size.zero,
               onPressed: _busy ? null : () => _confirmRemove(e),
               child: Text(l10n.challengeRemoveMemberButton,
-                  style: const TextStyle(fontSize: 13, color: CupertinoColors.destructiveRed)),
+                  style: TextStyle(fontSize: 13, color: ZebraColors.danger)),
             ),
         ],
       ),

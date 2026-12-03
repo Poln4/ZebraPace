@@ -132,9 +132,9 @@ class _SessionLogScreenState extends ConsumerState<SessionLogScreen> {
                             padding: const EdgeInsets.only(top: 4),
                             child: Text(
                               l10n.planCardioSavesActivity,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 12,
-                                color: CupertinoColors.systemGrey,
+                                color: ZebraColors.secondaryText,
                               ),
                             ),
                           ),

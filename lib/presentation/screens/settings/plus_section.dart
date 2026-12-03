@@ -58,7 +58,7 @@ class _PlusSectionState extends ConsumerState<PlusSection> {
         children: [
           if (!isPlus && !signedIn)
             Text(l10n.plusNeedsAccount,
-                style: const TextStyle(fontSize: 13, color: CupertinoColors.systemGrey))
+                style: TextStyle(fontSize: 13, color: ZebraColors.secondaryText))
           else
             SizedBox(
               width: double.infinity,
@@ -98,8 +98,8 @@ class _PlusSectionState extends ConsumerState<PlusSection> {
               style: TextStyle(
                 fontSize: 12,
                 color: _messageIsError
-                    ? CupertinoColors.destructiveRed
-                    : CupertinoColors.systemGrey,
+                    ? ZebraColors.danger
+                    : ZebraColors.secondaryText,
               ),
             ),
           if (kDebugMode) const _DebugOverride(),

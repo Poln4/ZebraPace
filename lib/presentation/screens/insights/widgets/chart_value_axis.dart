@@ -1,5 +1,6 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/cupertino.dart';
+import '../../../../core/theme/zebra_theme.dart';
 
 /// Shared value-axis labels for insights charts (weight, heart rate, ml,
 /// steps). fl_chart labels the grid lines and, by default, also the exact
@@ -18,7 +19,7 @@ AxisTitles valueSideTitles({double reservedSize = 40}) {
         space: 4,
         child: Text(
           axisNumber(value, meta.appliedInterval),
-          style: const TextStyle(fontSize: 10, color: CupertinoColors.systemGrey),
+          style: TextStyle(fontSize: 10, color: ZebraColors.secondaryText),
         ),
       ),
     ),

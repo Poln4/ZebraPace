@@ -23,7 +23,7 @@ class HrExertionChart extends StatelessWidget {
       return Padding(
         padding: const EdgeInsets.symmetric(vertical: 12),
         child: Text(l10n.pemChartInsufficientData,
-            style: const TextStyle(fontSize: 12.5, color: CupertinoColors.systemGrey)),
+            style: TextStyle(fontSize: 12.5, color: ZebraColors.secondaryText)),
       );
     }
 
@@ -76,7 +76,7 @@ class HrExertionChart extends StatelessWidget {
             result.higherExertionAvgScore?.toStringAsFixed(1) ?? '—',
             result.typicalAvgScore?.toStringAsFixed(1) ?? '—',
           ),
-          style: const TextStyle(fontSize: 11.5, color: CupertinoColors.systemGrey),
+          style: TextStyle(fontSize: 11.5, color: ZebraColors.secondaryText),
         ),
       ],
     );

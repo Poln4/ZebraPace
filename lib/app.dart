@@ -19,6 +19,20 @@ import 'providers/locale_providers.dart';
 import 'providers/text_scale_providers.dart';
 import 'providers/welcome_providers.dart';
 
+/// Switches the colour palette when Settings → High contrast or the
+/// phone's Increase Contrast setting changes. Colours are read when widgets
+/// build, and constant subtrees don't rebuild on their own, so after a
+/// change the whole tree is rebuilt in place (no state or navigation lost).
+@visibleForTesting
+void applyHighContrast({required bool setting, required bool system}) {
+  final on = setting || system;
+  if (ZebraColors.highContrast == on) return;
+  ZebraColors.useHighContrast(on);
+  WidgetsBinding.instance
+    ..addPostFrameCallback((_) => WidgetsBinding.instance.reassembleApplication())
+    ..scheduleFrame(); // in case no frame is underway to run the callback
+}
+
 class ZebraPaceApp extends ConsumerWidget {
   const ZebraPaceApp({super.key});
 
@@ -27,6 +41,11 @@ class ZebraPaceApp extends ConsumerWidget {
     final locale = ref.watch(localeProvider);
     final textScaleFactor =
         ref.watch(textScaleFactorProvider).valueOrNull ?? DefaultSettings.textScaleFactor;
+    applyHighContrast(
+      setting: ref.watch(highContrastSettingProvider).valueOrNull ?? false,
+      system: MediaQuery.maybeHighContrastOf(context) ??
+          View.of(context).platformDispatcher.accessibilityFeatures.highContrast,
+    );
     return CupertinoApp(
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       debugShowCheckedModeBanner: false,

@@ -20,7 +20,7 @@ class CalisthenicsComfortChart extends StatelessWidget {
   final ComfortGrouping grouping;
   final double comfortThreshold;
 
-  static const _seriesColors = [
+  static final _seriesColors = [
     ZebraColors.brandTeal,
     ZebraColors.sand,
     ZebraColors.teal,
@@ -76,7 +76,7 @@ class CalisthenicsComfortChart extends StatelessWidget {
                 horizontalLines: [
                   HorizontalLine(
                     y: comfortThreshold,
-                    color: CupertinoColors.systemGrey,
+                    color: ZebraColors.secondaryText,
                     strokeWidth: 1.5,
                     dashArray: [4, 4],
                   ),
@@ -123,7 +123,7 @@ class CalisthenicsComfortChart extends StatelessWidget {
                   const SizedBox(width: 4),
                   Text(
                     seriesEntries[i].key,
-                    style: const TextStyle(fontSize: 11, color: CupertinoColors.systemGrey),
+                    style: TextStyle(fontSize: 11, color: ZebraColors.secondaryText),
                   ),
                 ],
               ),

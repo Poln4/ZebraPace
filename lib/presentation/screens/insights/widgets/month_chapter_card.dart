@@ -40,7 +40,7 @@ class MonthChapterCard extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            BoldMarkdownText(chapter.body, style: const TextStyle(fontSize: 13, height: 1.4, color: ZebraColors.black)),
+            BoldMarkdownText(chapter.body, style: TextStyle(fontSize: 13, height: 1.4, color: ZebraColors.black)),
             const SizedBox(height: 10),
             Container(
               padding: const EdgeInsets.all(10),
@@ -49,7 +49,7 @@ class MonthChapterCard extends ConsumerWidget {
                 borderRadius: BorderRadius.circular(10),
               ),
               child: Text('💡 $tip',
-                  style: const TextStyle(fontSize: 12, color: CupertinoColors.systemGrey)),
+                  style: TextStyle(fontSize: 12, color: ZebraColors.secondaryText)),
             ),
           ],
         ),
