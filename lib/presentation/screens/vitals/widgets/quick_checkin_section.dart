@@ -121,7 +121,7 @@ class _QuickCheckinSectionState extends ConsumerState<QuickCheckinSection> {
                     return Padding(
                       padding: const EdgeInsets.only(bottom: 4),
                       child: Text(
-                        '${c.loggedAt} — ${c.mentalState.label(l10n)} / ${c.bodyFeeling.label(l10n)}$note',
+                        '${c.loggedAt} — ${c.mentalState == null ? '' : '${c.mentalState!.label(l10n)} / '}${c.bodyFeeling.label(l10n)}$note',
                         style: const TextStyle(fontSize: 12.5),
                       ),
                     );

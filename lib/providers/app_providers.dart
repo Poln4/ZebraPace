@@ -36,6 +36,7 @@ import '../domain/services/stripe_service.dart';
 import '../domain/services/weather_service.dart';
 import '../domain/services/weight_challenge_progress_service.dart';
 import '../domain/services/challenge_day_service.dart';
+import '../domain/services/quick_checkin_logger.dart';
 
 // --- Database (single instance for the app's lifetime) ---
 
@@ -67,6 +68,9 @@ final settingsRepositoryProvider = Provider<SettingsRepository>(
 );
 final checkinRepositoryProvider = Provider<CheckinRepository>(
   (ref) => CheckinRepository(ref.watch(appDatabaseProvider)),
+);
+final quickCheckinLoggerProvider = Provider<QuickCheckinLogger>(
+  (ref) => QuickCheckinLogger(ref.watch(checkinRepositoryProvider), ref.watch(dailyLogRepositoryProvider)),
 );
 final injuryRepositoryProvider = Provider<InjuryRepository>(
   (ref) => InjuryRepository(ref.watch(appDatabaseProvider)),

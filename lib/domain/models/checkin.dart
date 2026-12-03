@@ -13,7 +13,8 @@ class Checkin {
   final String id;
   final String date;
   final String loggedAt; // 'HH:mm'
-  final MentalState mentalState;
+  /// Null for a body-only check-in (logged from the reminder's buttons).
+  final MentalState? mentalState;
   final BodyFeeling bodyFeeling;
   final String note;
 }

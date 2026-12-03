@@ -4,6 +4,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
+import '../../../core/constants/enums.dart';
 import '../../../core/platform/standalone_app.dart';
 import '../../../core/theme/zebra_theme.dart';
 import '../../../core/utils/date_utils.dart';
@@ -60,13 +61,22 @@ class _AppShellState extends ConsumerState<AppShell> {
       Navigator.of(context).popUntil((route) => route.isFirst);
       _tabController.index = tab;
     });
+    _quickBody = ref.read(notificationServiceProvider).quickBody.listen((body) {
+      ref.read(quickCheckinLoggerProvider).logBody(body);
+    });
   }
 
   StreamSubscription<String>? _reminderTaps;
 
+  /// Body-feeling buttons on the check-in reminder, tapped while the app
+  /// is running (when it isn't, the notification's background handler
+  /// logs them).
+  StreamSubscription<BodyFeeling>? _quickBody;
+
   @override
   void dispose() {
     _reminderTaps?.cancel();
+    _quickBody?.cancel();
     _tabController.dispose();
     super.dispose();
   }

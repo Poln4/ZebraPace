@@ -1,4 +1,5 @@
 import Flutter
+import flutter_local_notifications
 import HealthKit
 import UIKit
 import UserNotifications
@@ -12,6 +13,11 @@ import UserNotifications
     // HealthKit background delivery only wakes the app for observer queries
     // that are registered again on every launch, before anything else.
     PacingAlertMonitor.shared.startIfEnabled()
+    // Check-in reminder buttons run Dart in a background isolate when the
+    // app isn't open; it needs the plugins (database path, sqlite) too.
+    FlutterLocalNotificationsPlugin.setPluginRegistrantCallback { registry in
+      GeneratedPluginRegistrant.register(with: registry)
+    }
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
 

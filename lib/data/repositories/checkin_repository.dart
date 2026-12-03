@@ -16,7 +16,8 @@ class CheckinRepository {
       id: row.id,
       date: row.date,
       loggedAt: row.loggedAt,
-      mentalState: MentalState.fromDb(row.mentalState) ?? MentalState.okay,
+      // '' = not recorded (body-only check-in): the column stays NOT NULL.
+      mentalState: MentalState.fromDb(row.mentalState),
       bodyFeeling: BodyFeeling.fromDb(row.bodyFeeling) ?? BodyFeeling.manageable,
       note: row.note,
     );
@@ -42,7 +43,7 @@ class CheckinRepository {
 
   Future<void> insert({
     required String date,
-    required MentalState mentalState,
+    required MentalState? mentalState,
     required BodyFeeling bodyFeeling,
     String note = '',
   }) async {
@@ -51,7 +52,7 @@ class CheckinRepository {
             id: newId(),
             date: date,
             loggedAt: timeKey(DateTime.now()),
-            mentalState: mentalState.db,
+            mentalState: mentalState?.db ?? '',
             bodyFeeling: bodyFeeling.db,
             note: Value(note),
             updatedAt: nowIso(),

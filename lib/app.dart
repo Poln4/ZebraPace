@@ -132,6 +132,11 @@ class _AuthGateState extends ConsumerState<_AuthGate> with WidgetsBindingObserve
     // Coming back from the Health app (or a night's sleep) should show
     // what's new there: everything read from Health hangs off this one.
     if (state == AppLifecycleState.resumed) {
+      // A check-in logged from a reminder button while the app was closed
+      // was written by another isolate, which this one's live queries
+      // don't see: tell them to re-read.
+      final db = ref.read(appDatabaseProvider);
+      db.markTablesUpdated({db.checkins, db.dailyLogs});
       ref.invalidate(healthKitEnabledProvider);
       // A new day, or a check-in logged from a notification, re-plans.
       ref.invalidate(reminderSyncProvider);

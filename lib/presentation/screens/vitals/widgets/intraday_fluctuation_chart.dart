@@ -24,8 +24,9 @@ class IntradayFluctuationChart extends StatelessWidget {
           lineBarsData: [
             LineChartBarData(
               spots: [
+                // Body-only check-ins have no mental state: no point there.
                 for (var i = 0; i < checkins.length; i++)
-                  FlSpot(i.toDouble(), checkins[i].mentalState.score.toDouble()),
+                  if (checkins[i].mentalState case final m?) FlSpot(i.toDouble(), m.score.toDouble()),
               ],
               isCurved: true,
               color: ZebraColors.brandTeal,

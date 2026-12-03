@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ui' show DartPluginRegistrant, Locale, PlatformDispatcher;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -6,8 +7,35 @@ import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
+import '../../core/constants/enums.dart';
+import '../../domain/services/quick_checkin_logger.dart';
 import '../../domain/services/reminder_planner.dart';
 import '../../l10n/app_localizations.dart';
+import '../db/app_database.dart';
+import '../repositories/checkin_repository.dart';
+import '../repositories/daily_log_repository.dart';
+
+/// iOS category for the check-in reminder's body-feeling buttons.
+const _checkinCategory = 'checkin';
+
+/// Runs when a check-in reminder button is tapped while the app isn't
+/// running: logs a body-only check-in straight into the database, without
+/// opening the app. Must stay a top-level function (separate isolate).
+@pragma('vm:entry-point')
+Future<void> notificationBackgroundHandler(NotificationResponse response) async {
+  final body = QuickCheckinLogger.fromActionId(response.actionId);
+  if (body == null) return;
+  DartPluginRegistrant.ensureInitialized();
+  final db = AppDatabase();
+  try {
+    await QuickCheckinLogger(CheckinRepository(db), DailyLogRepository(db)).logBody(body);
+  } finally {
+    await db.close();
+  }
+}
+
+/// Button label, e.g. "😣 Achy".
+String quickBodyLabel(BodyFeeling b, AppLocalizations l10n) => '${b.emoji} ${b.label(l10n)}';
 
 /// Scheduled local reminders (check-in, soreness, weekly). Pacing alerts
 /// are posted natively instead — see pacing_alert_bridge.dart.
@@ -29,6 +57,11 @@ class NotificationService {
   final _taps = StreamController<String>.broadcast();
   Stream<String> get taps => _taps.stream;
 
+  /// Body-feeling buttons tapped while the app is running; the app logs
+  /// them (when it isn't running, [notificationBackgroundHandler] does).
+  final _quickBody = StreamController<BodyFeeling>.broadcast();
+  Stream<BodyFeeling> get quickBody => _quickBody.stream;
+
   static bool get supported =>
       !kIsWeb &&
       (defaultTargetPlatform == TargetPlatform.iOS ||
@@ -46,19 +79,35 @@ class NotificationService {
       // Unknown zone name: tz.local stays UTC, so times would be off by the
       // UTC offset — better than not reminding at all, and rare.
     }
+    // iOS registers button titles once, here: in the phone's language
+    // (the app's own language setting isn't known yet at this point).
+    final code = PlatformDispatcher.instance.locale.languageCode;
+    final l10n = lookupAppLocalizations(Locale(const {'es', 'zh'}.contains(code) ? code : 'en'));
     await _plugin.initialize(
-      settings: const InitializationSettings(
-        android: AndroidInitializationSettings('ic_stat_zebrapace'),
+      settings: InitializationSettings(
+        android: const AndroidInitializationSettings('ic_stat_zebrapace'),
         iOS: DarwinInitializationSettings(
           requestAlertPermission: false,
           requestBadgePermission: false,
           requestSoundPermission: false,
+          notificationCategories: [
+            DarwinNotificationCategory(_checkinCategory, actions: [
+              for (final b in QuickCheckinLogger.offered)
+                DarwinNotificationAction.plain(QuickCheckinLogger.actionId(b), quickBodyLabel(b, l10n)),
+            ]),
+          ],
         ),
       ),
       onDidReceiveNotificationResponse: (response) {
+        final body = QuickCheckinLogger.fromActionId(response.actionId);
+        if (body != null) {
+          _quickBody.add(body);
+          return;
+        }
         final payload = response.payload;
         if (payload != null) _taps.add(payload);
       },
+      onDidReceiveBackgroundNotificationResponse: notificationBackgroundHandler,
     );
     final launch = await _plugin.getNotificationAppLaunchDetails();
     final payload = launch?.notificationResponse?.payload;
@@ -128,6 +177,22 @@ class NotificationService {
       ),
       iOS: const DarwinNotificationDetails(threadIdentifier: 'reminders'),
     );
+    // The check-in reminder carries one-tap body-feeling buttons.
+    final checkinDetails = NotificationDetails(
+      android: AndroidNotificationDetails(
+        'reminders',
+        l10n.notificationChannelReminders,
+        icon: 'ic_stat_zebrapace',
+        actions: [
+          for (final b in QuickCheckinLogger.offered)
+            AndroidNotificationAction(QuickCheckinLogger.actionId(b), quickBodyLabel(b, l10n)),
+        ],
+      ),
+      iOS: const DarwinNotificationDetails(
+        threadIdentifier: 'reminders',
+        categoryIdentifier: _checkinCategory,
+      ),
+    );
     for (final r in reminders) {
       final (title, body, tab) = switch (r.kind) {
         ReminderKind.checkin => (l10n.notificationCheckinTitle, l10n.notificationCheckinBody, 0),
@@ -138,7 +203,7 @@ class NotificationService {
         id: r.id,
         scheduledDate: tz.TZDateTime(
             tz.local, r.at.year, r.at.month, r.at.day, r.at.hour, r.at.minute),
-        notificationDetails: details,
+        notificationDetails: r.kind == ReminderKind.checkin ? checkinDetails : details,
         // Inexact: a reminder a few minutes late is fine, and it avoids
         // Android's exact-alarm permission.
         androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
