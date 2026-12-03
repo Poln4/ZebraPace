@@ -4549,4 +4549,46 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingsTabAppearanceSystem => 'Como el teléfono';
+
+  @override
+  String get widgetTitle => 'Hoy';
+
+  @override
+  String get widgetStepsUnit => 'pasos';
+
+  @override
+  String get widgetGoal => 'Meta';
+
+  @override
+  String get widgetCaution => 'Precaución';
+
+  @override
+  String get widgetUpdated => 'Actualizado';
+
+  @override
+  String get widgetStatusNoEnvelope =>
+      'Tu meta aparece tras una semana de pasos.';
+
+  @override
+  String get widgetStatusRestDay => 'Día de descanso. Descansar cuenta.';
+
+  @override
+  String get widgetStatusFlareDay => 'Día de brote. Con calma.';
+
+  @override
+  String get widgetStatusPastCaution =>
+      'Pasaste tu línea de precaución. Hora de descansar.';
+
+  @override
+  String get widgetStatusGoalReached => 'Meta cumplida. Suficiente por hoy.';
+
+  @override
+  String get widgetStatusUnderGoal => 'Bajo tu meta.';
+
+  @override
+  String get widgetGalleryName => 'Ritmo de hoy';
+
+  @override
+  String get widgetGalleryDescription =>
+      'Pasos frente a tu meta y tu línea de precaución.';
 }

@@ -2031,5 +2031,18 @@
   "settingsTabAppearanceTitle": "Appearance",
   "settingsTabAppearanceLight": "Light",
   "settingsTabAppearanceDark": "Dark",
-  "settingsTabAppearanceSystem": "Match phone"
+  "settingsTabAppearanceSystem": "Match phone",
+  "widgetTitle": "Today",
+  "widgetStepsUnit": "steps",
+  "widgetGoal": "Goal",
+  "widgetCaution": "Caution",
+  "widgetUpdated": "Updated",
+  "widgetStatusNoEnvelope": "Your goal appears after a week of steps.",
+  "widgetStatusRestDay": "Rest day. Rest counts.",
+  "widgetStatusFlareDay": "Flare day. Go gently.",
+  "widgetStatusPastCaution": "Past your caution line. Time to rest.",
+  "widgetStatusGoalReached": "Goal reached. Enough for today.",
+  "widgetStatusUnderGoal": "Under your goal.",
+  "widgetGalleryName": "Today's pacing",
+  "widgetGalleryDescription": "Steps against your goal and caution line."
 }

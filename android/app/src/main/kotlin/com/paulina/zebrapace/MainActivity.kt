@@ -56,6 +56,17 @@ class MainActivity : FlutterFragmentActivity() {
                     else -> result.notImplemented()
                 }
             }
+        // Home-screen widget: today's snapshot from Dart (TodayWidget.kt).
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, TodayWidget.CHANNEL)
+            .setMethodCallHandler { call, result ->
+                val json = call.argument<String>("json")
+                if (call.method == "update" && json != null) {
+                    TodayWidget.save(applicationContext, json)
+                    result.success(null)
+                } else {
+                    result.notImplemented()
+                }
+            }
         // Pacing alerts: today's thresholds from Dart, checked by
         // PacingAlertWorker while the app is closed (PacingAlerts.kt).
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, PacingAlerts.CHANNEL)

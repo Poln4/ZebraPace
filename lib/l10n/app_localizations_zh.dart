@@ -4248,4 +4248,43 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsTabAppearanceSystem => '跟隨手機';
+
+  @override
+  String get widgetTitle => '今天';
+
+  @override
+  String get widgetStepsUnit => '步';
+
+  @override
+  String get widgetGoal => '目標';
+
+  @override
+  String get widgetCaution => '警戒';
+
+  @override
+  String get widgetUpdated => '更新';
+
+  @override
+  String get widgetStatusNoEnvelope => '累積一週步數後會顯示目標。';
+
+  @override
+  String get widgetStatusRestDay => '休息日。休息也算數。';
+
+  @override
+  String get widgetStatusFlareDay => '發作日。慢慢來。';
+
+  @override
+  String get widgetStatusPastCaution => '超過警戒線了。該休息了。';
+
+  @override
+  String get widgetStatusGoalReached => '達成目標。今天這樣就夠了。';
+
+  @override
+  String get widgetStatusUnderGoal => '低於目標。';
+
+  @override
+  String get widgetGalleryName => '今天的步調';
+
+  @override
+  String get widgetGalleryDescription => '步數與你的目標和警戒線比較。';
 }

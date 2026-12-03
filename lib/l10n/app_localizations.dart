@@ -7578,6 +7578,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Match phone'**
   String get settingsTabAppearanceSystem;
+
+  /// No description provided for @widgetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get widgetTitle;
+
+  /// No description provided for @widgetStepsUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'steps'**
+  String get widgetStepsUnit;
+
+  /// No description provided for @widgetGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal'**
+  String get widgetGoal;
+
+  /// No description provided for @widgetCaution.
+  ///
+  /// In en, this message translates to:
+  /// **'Caution'**
+  String get widgetCaution;
+
+  /// No description provided for @widgetUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated'**
+  String get widgetUpdated;
+
+  /// No description provided for @widgetStatusNoEnvelope.
+  ///
+  /// In en, this message translates to:
+  /// **'Your goal appears after a week of steps.'**
+  String get widgetStatusNoEnvelope;
+
+  /// No description provided for @widgetStatusRestDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Rest day. Rest counts.'**
+  String get widgetStatusRestDay;
+
+  /// No description provided for @widgetStatusFlareDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Flare day. Go gently.'**
+  String get widgetStatusFlareDay;
+
+  /// No description provided for @widgetStatusPastCaution.
+  ///
+  /// In en, this message translates to:
+  /// **'Past your caution line. Time to rest.'**
+  String get widgetStatusPastCaution;
+
+  /// No description provided for @widgetStatusGoalReached.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal reached. Enough for today.'**
+  String get widgetStatusGoalReached;
+
+  /// No description provided for @widgetStatusUnderGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Under your goal.'**
+  String get widgetStatusUnderGoal;
+
+  /// No description provided for @widgetGalleryName.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s pacing'**
+  String get widgetGalleryName;
+
+  /// No description provided for @widgetGalleryDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps against your goal and caution line.'**
+  String get widgetGalleryDescription;
 }
 
 class _AppLocalizationsDelegate

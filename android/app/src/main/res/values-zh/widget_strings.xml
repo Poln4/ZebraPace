@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_name">今天的步調</string>
+    <string name="widget_description">步數與你的目標和警戒線比較。</string>
+</resources>

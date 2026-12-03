@@ -3,6 +3,7 @@ import flutter_local_notifications
 import HealthKit
 import UIKit
 import UserNotifications
+import WidgetKit
 
 @main
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
@@ -37,6 +38,20 @@ import UserNotifications
           return
         }
         PacingAlertMonitor.shared.configure(json: json)
+        result(nil)
+      }
+    }
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "TodayWidget") {
+      let channel = FlutterMethodChannel(
+        name: TodayWidgetStore.channelName, binaryMessenger: registrar.messenger())
+      channel.setMethodCallHandler { call, result in
+        guard call.method == "update", let args = call.arguments as? [String: Any],
+          let json = args["json"] as? String
+        else {
+          result(FlutterMethodNotImplemented)
+          return
+        }
+        TodayWidgetStore.save(json: json)
         result(nil)
       }
     }
@@ -174,6 +189,7 @@ final class PacingAlertMonitor {
         return
       }
       let steps = Int(stats?.sumQuantity()?.doubleValue(for: .count()) ?? 0)
+      TodayWidgetStore.updateSteps(steps)  // keep the widget current too
       self.queue.async {
         self.maybeNotify(snap: snap, thresholds: thresholds, steps: steps, done: done)
       }
@@ -274,5 +290,41 @@ final class PacingAlertMonitor {
     }()
 
     static func dayKey(_ date: Date) -> String { dayFormatter.string(from: date) }
+  }
+}
+
+/// The home-screen / Lock Screen widget's data (ios/TodayWidget). Dart sends
+/// today's snapshot; the pacing-alert background check refreshes the step
+/// count. Stored in the App Group so the widget extension can read it.
+enum TodayWidgetStore {
+  static let channelName = "zebrapace/widget"
+  private static let key = "today_widget_json"
+  private static var defaults: UserDefaults? { UserDefaults(suiteName: SharedContainer.appGroup) }
+
+  static func save(json: String) {
+    defaults?.set(json, forKey: key)
+    WidgetCenter.shared.reloadAllTimelines()
+  }
+
+  /// New step total from HealthKit. Only today's snapshot is touched, and
+  /// only the step-based verdicts are recomputed (Rest/Flare and "no goal
+  /// yet" stay as Dart set them).
+  static func updateSteps(_ steps: Int) {
+    guard let json = defaults?.string(forKey: key), let data = json.data(using: .utf8),
+      var o = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any],
+      o["date"] as? String == PacingAlertMonitor.Snapshot.dayKey(Date())
+    else { return }
+    o["steps"] = steps
+    if let status = o["status"] as? String, ["underGoal", "goalReached", "pastCaution"].contains(status) {
+      let goal = o["goalSteps"] as? Int ?? 0
+      let caution = o["cautionSteps"] as? Int ?? 0
+      o["status"] = caution > 0 && steps > caution ? "pastCaution" : (steps >= goal ? "goalReached" : "underGoal")
+    }
+    let iso = ISO8601DateFormatter()
+    iso.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+    o["updatedAt"] = iso.string(from: Date())
+    if let out = try? JSONSerialization.data(withJSONObject: o), let text = String(data: out, encoding: .utf8) {
+      save(json: text)
+    }
   }
 }

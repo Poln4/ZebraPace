@@ -4500,4 +4500,45 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsTabAppearanceSystem => 'Match phone';
+
+  @override
+  String get widgetTitle => 'Today';
+
+  @override
+  String get widgetStepsUnit => 'steps';
+
+  @override
+  String get widgetGoal => 'Goal';
+
+  @override
+  String get widgetCaution => 'Caution';
+
+  @override
+  String get widgetUpdated => 'Updated';
+
+  @override
+  String get widgetStatusNoEnvelope =>
+      'Your goal appears after a week of steps.';
+
+  @override
+  String get widgetStatusRestDay => 'Rest day. Rest counts.';
+
+  @override
+  String get widgetStatusFlareDay => 'Flare day. Go gently.';
+
+  @override
+  String get widgetStatusPastCaution => 'Past your caution line. Time to rest.';
+
+  @override
+  String get widgetStatusGoalReached => 'Goal reached. Enough for today.';
+
+  @override
+  String get widgetStatusUnderGoal => 'Under your goal.';
+
+  @override
+  String get widgetGalleryName => 'Today\'s pacing';
+
+  @override
+  String get widgetGalleryDescription =>
+      'Steps against your goal and caution line.';
 }

@@ -1330,5 +1330,18 @@
   "settingsTabAppearanceTitle": "外觀",
   "settingsTabAppearanceLight": "淺色",
   "settingsTabAppearanceDark": "深色",
-  "settingsTabAppearanceSystem": "跟隨手機"
+  "settingsTabAppearanceSystem": "跟隨手機",
+  "widgetTitle": "今天",
+  "widgetStepsUnit": "步",
+  "widgetGoal": "目標",
+  "widgetCaution": "警戒",
+  "widgetUpdated": "更新",
+  "widgetStatusNoEnvelope": "累積一週步數後會顯示目標。",
+  "widgetStatusRestDay": "休息日。休息也算數。",
+  "widgetStatusFlareDay": "發作日。慢慢來。",
+  "widgetStatusPastCaution": "超過警戒線了。該休息了。",
+  "widgetStatusGoalReached": "達成目標。今天這樣就夠了。",
+  "widgetStatusUnderGoal": "低於目標。",
+  "widgetGalleryName": "今天的步調",
+  "widgetGalleryDescription": "步數與你的目標和警戒線比較。"
 }

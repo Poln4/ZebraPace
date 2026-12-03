@@ -18,6 +18,7 @@ import 'providers/invite_code_providers.dart';
 import 'providers/locale_providers.dart';
 import 'providers/text_scale_providers.dart';
 import 'providers/welcome_providers.dart';
+import 'providers/widget_providers.dart';
 
 /// Switches the colour palette when Settings → High contrast / Appearance
 /// or the phone's Increase Contrast / dark mode change. Colours are read
@@ -141,6 +142,7 @@ class _AuthGateState extends ConsumerState<_AuthGate> with WidgetsBindingObserve
       // A new day, or a check-in logged from a notification, re-plans.
       ref.invalidate(reminderSyncProvider);
       ref.invalidate(sharedOutboxSyncProvider);
+      ref.invalidate(todayWidgetSyncProvider); // a new day, or steps synced
     }
   }
 

@@ -215,6 +215,7 @@ class PacingAlertWorker(context: Context, params: WorkerParameters) :
         } catch (e: Exception) {
             return Result.success()
         }
+        TodayWidget.updateSteps(ctx, steps) // keep the home-screen widget current too
         PacingAlerts.maybeNotify(ctx, snapshot, thresholds, steps)
         return Result.success()
     }
