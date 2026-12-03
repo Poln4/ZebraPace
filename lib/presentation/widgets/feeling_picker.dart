@@ -49,7 +49,7 @@ class FeelingPicker<T> extends StatelessWidget {
                     // Black in both states: white-on-brandTeal (the
                     // selected state's background) is only 3.3:1, under
                     // WCAG AA's 4.5:1 — black clears 6.4:1 there.
-                    color: ZebraColors.onColor,
+                    color: ZebraColors.textOn(selected ? ZebraColors.brandTeal : ZebraColors.paper),
                     fontWeight: FontWeight.w600,
                     fontSize: 13,
                   ),

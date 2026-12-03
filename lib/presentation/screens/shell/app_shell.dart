@@ -390,7 +390,7 @@ class _DayChip extends ConsumerWidget {
               DateFormat.E(locale).format(day),
               style: TextStyle(
                 fontSize: 11,
-                color: selected ? ZebraColors.onColor : ZebraColors.secondaryText,
+                color: selected ? ZebraColors.textOn(selected ? ZebraColors.brandTeal : ZebraColors.paper) : ZebraColors.secondaryText,
               ),
             ),
             Text(
@@ -443,7 +443,7 @@ class _RestFlareRow extends ConsumerWidget {
                   onPressed: () => _toggleRest(ref, log.isRestDay),
                   child: Text(
                     log.isRestDay ? l10n.vitalsTabRestDayButtonActive : l10n.vitalsTabRestDayButton,
-                    style: TextStyle(color: ZebraColors.onColor, fontSize: 13),
+                    style: TextStyle(color: ZebraColors.textOn(log.isRestDay ? ZebraColors.teal : ZebraColors.paper), fontSize: 13),
                   ),
                 ),
               ),

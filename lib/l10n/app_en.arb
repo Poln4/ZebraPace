@@ -2013,7 +2013,7 @@
   "weeklyErrorRefused": "The AI couldn't write this summary. Nothing was used.",
   "weeklyErrorFailed": "Something went wrong. Nothing was used.",
   "settingsTabContrastTitle": "High contrast",
-  "settingsTabContrastCaption": "Black text and darker captions, links and card edges on a pure white background. Easier to read in bright light or on harder days.",
+  "settingsTabContrastCaption": "Dark is gentler on the eyes at night or with migraines. High contrast makes text, captions and card edges as strong as possible, for bright light or harder days.",
   "settingsTabContrastToggle": "Use high contrast",
   "settingsTabContrastSystemOn": "On now because your phone's Increase Contrast setting is on.",
   "hydrationOtherAppsAppleHealth": "Other apps logged {ml} ml of water in Apple Health today (not added here).",
@@ -2027,5 +2027,9 @@
     "placeholders": {
       "ml": {"type": "int"}
     }
-  }
+  },
+  "settingsTabAppearanceTitle": "Appearance",
+  "settingsTabAppearanceLight": "Light",
+  "settingsTabAppearanceDark": "Dark",
+  "settingsTabAppearanceSystem": "Match phone"
 }

@@ -4470,7 +4470,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsTabContrastCaption =>
-      'Black text and darker captions, links and card edges on a pure white background. Easier to read in bright light or on harder days.';
+      'Dark is gentler on the eyes at night or with migraines. High contrast makes text, captions and card edges as strong as possible, for bright light or harder days.';
 
   @override
   String get settingsTabContrastToggle => 'Use high contrast';
@@ -4488,4 +4488,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String hydrationOtherAppsHealthConnect(int ml) {
     return 'Other apps logged $ml ml of water in Health Connect today (not added here).';
   }
+
+  @override
+  String get settingsTabAppearanceTitle => 'Appearance';
+
+  @override
+  String get settingsTabAppearanceLight => 'Light';
+
+  @override
+  String get settingsTabAppearanceDark => 'Dark';
+
+  @override
+  String get settingsTabAppearanceSystem => 'Match phone';
 }

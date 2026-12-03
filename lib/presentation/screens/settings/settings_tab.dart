@@ -261,7 +261,7 @@ class _SettingsTabState extends ConsumerState<SettingsTab> {
                               : ZebraColors.cardBorder,
                           onPressed: _confirmDelete ? _deleteAll : null,
                           child: Text(l10n.settingsTabDeleteAllButton,
-                              style: TextStyle(color: ZebraColors.onColor)),
+                              style: TextStyle(color: ZebraColors.textOn(_confirmDelete ? ZebraColors.danger : ZebraColors.cardBorder))),
                         ),
                       ),
                     ],
@@ -788,9 +788,9 @@ class _LanguageSection extends ConsumerWidget {
 /// without needing a translated label per step, per WCAG 1.4.4 (resize
 /// text). Multiplies on top of the OS/browser's own text-scale setting
 /// rather than replacing it — see text_scale_providers.dart.
-/// High contrast: pure white background, black text, darker captions,
-/// teal and edges (ZebraPalette.highContrast). The phone's own Increase
-/// Contrast setting turns it on too, whatever this switch says.
+/// Appearance: Light / Dark / Match phone, and High contrast (pure white or
+/// black background, strongest text and edges). The phone's own Increase
+/// Contrast setting turns high contrast on too, whatever the switch says.
 class _ContrastSection extends ConsumerWidget {
   const _ContrastSection();
 
@@ -799,12 +799,29 @@ class _ContrastSection extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final on = ref.watch(highContrastSettingProvider).valueOrNull ?? false;
     final system = MediaQuery.maybeHighContrastOf(context) ?? false;
+    final appearance = ref.watch(appearanceProvider).valueOrNull ?? Appearance.light;
+    Widget segment(String text) => Padding(
+          padding: const EdgeInsets.symmetric(vertical: 6),
+          child: Text(text, style: const TextStyle(fontSize: 13)),
+        );
     return SectionCard(
-      title: l10n.settingsTabContrastTitle,
+      title: l10n.settingsTabAppearanceTitle,
       caption: l10n.settingsTabContrastCaption,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          CupertinoSlidingSegmentedControl<Appearance>(
+            groupValue: appearance,
+            children: {
+              Appearance.light: segment(l10n.settingsTabAppearanceLight),
+              Appearance.dark: segment(l10n.settingsTabAppearanceDark),
+              Appearance.system: segment(l10n.settingsTabAppearanceSystem),
+            },
+            onValueChanged: (v) {
+              if (v != null) setAppearance(ref, v);
+            },
+          ),
+          const SizedBox(height: 10),
           Row(
             children: [
               Expanded(

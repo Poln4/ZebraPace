@@ -238,7 +238,7 @@ class _KindChip extends StatelessWidget {
       onPressed: onTap,
       child: Text(
         '${kind.emoji} ${kind.label(l10n)}',
-        style: TextStyle(fontSize: 13, color: selected ? ZebraColors.onColor : ZebraColors.black),
+        style: TextStyle(fontSize: 13, color: selected ? ZebraColors.textOn(selected ? ZebraColors.brandTeal : ZebraColors.cardBorder) : ZebraColors.black),
       ),
     );
   }

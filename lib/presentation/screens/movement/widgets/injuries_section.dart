@@ -86,7 +86,7 @@ class _InjuriesSectionState extends ConsumerState<InjuriesSection> {
             child: CupertinoButton(
               color: ZebraColors.sand,
               onPressed: _save,
-              child: Text(l10n.injuriesSectionLogButton, style: TextStyle(color: ZebraColors.black)),
+              child: Text(l10n.injuriesSectionLogButton, style: TextStyle(color: ZebraColors.onColor)),
             ),
           ),
           if (activeInjuries.isNotEmpty) ...[

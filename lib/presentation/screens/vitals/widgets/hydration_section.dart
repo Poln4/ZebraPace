@@ -80,7 +80,7 @@ class _HydrationSectionState extends ConsumerState<HydrationSection> {
                     borderRadius: BorderRadius.circular(16),
                   ),
                   child: Text(t.label(l10n),
-                      style: TextStyle(fontSize: 11.5, color: ZebraColors.onColor)),
+                      style: TextStyle(fontSize: 11.5, color: ZebraColors.textOn(selected ? ZebraColors.brandTeal : ZebraColors.bg))),
                 ),
               );
             }).toList(),

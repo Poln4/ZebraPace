@@ -22,6 +22,9 @@ import 'package:zebrapace_app/providers/auth_providers.dart';
 
 const _lang = String.fromEnvironment('SHOT_LANG', defaultValue: 'en');
 
+/// light | dark | hc | darkhc — for checking Appearance and High contrast.
+const _look = String.fromEnvironment('SHOT_LOOK', defaultValue: 'light');
+
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
@@ -107,6 +110,8 @@ Future<void> _seed(AppDatabase db) async {
   await _ins(db, 'settings', {'key': 'invite_code_verified', 'value': 'true'});
   await _ins(db, 'settings', {'key': 'welcome_acknowledged', 'value': 'true'});
   await _ins(db, 'settings', {'key': 'language_code', 'value': _lang});
+  await _ins(db, 'settings', {'key': 'appearance', 'value': _look.startsWith('dark') ? 'dark' : 'light'});
+  await _ins(db, 'settings', {'key': 'high_contrast', 'value': _look.endsWith('hc') ? 'true' : 'false'});
 
   const moods = ['okay', 'good', 'good', 'okay', 'low', 'good', 'energized'];
   const bodies = ['manageable', 'good', 'manageable', 'achy', 'manageable', 'good', 'looseStable'];

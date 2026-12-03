@@ -1,6 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:zebrapace_app/app.dart' show applyHighContrast;
+import 'package:zebrapace_app/app.dart' show applyHighContrast, applyLook;
 import 'package:zebrapace_app/core/theme/zebra_theme.dart';
 
 /// WCAG contrast ratio between two opaque colours.
@@ -41,6 +41,40 @@ void main() {
     }
   });
 
+  group('dark palettes', () {
+    for (final (name, p, min) in [
+      ('dark', ZebraPalette.dark, 4.5),
+      ('dark high contrast', ZebraPalette.darkHighContrast, 7.0),
+    ]) {
+      test('$name: every text colour on page, cards and chips', () {
+        for (final bg in [p.bg, p.paper, p.cardBorder]) {
+          expectAtLeast(p.black, bg, min, 'text');
+          expectAtLeast(p.secondaryText, bg, min, 'captions');
+          expectAtLeast(p.brandTealText, bg, min, 'teal text');
+          expectAtLeast(p.success, bg, min, 'success');
+          expectAtLeast(p.danger, bg, min, 'danger');
+        }
+        expect(p.isDark, isTrue);
+      });
+    }
+    test('dark high contrast has strong card edges', () {
+      expectAtLeast(ZebraPalette.darkHighContrast.edge, ZebraPalette.darkHighContrast.bg, 7, 'edges');
+    });
+  });
+
+  test('textOn picks a readable colour on every fill, in every look', () {
+    for (final (hc, dark) in [(false, false), (true, false), (false, true), (true, true)]) {
+      ZebraColors.use(highContrast: hc, dark: dark);
+      for (final fill in [
+        ZebraColors.bg, ZebraColors.paper, ZebraColors.cardBorder, ZebraColors.brandTeal,
+        ZebraColors.teal, ZebraColors.sand, ZebraColors.danger, ZebraColors.success,
+      ]) {
+        expectAtLeast(ZebraColors.textOn(fill), fill, 4.5, 'textOn hc=$hc dark=$dark');
+      }
+    }
+    ZebraColors.use(highContrast: false, dark: false);
+  });
+
   test('text on every fill stays readable in both looks', () {
     for (final fill in [ZebraColors.brandTeal, ZebraColors.teal, ZebraColors.sand, ZebraColors.cardBorder]) {
       expectAtLeast(ZebraColors.onColor, fill, 4.5, 'onColor on fill');
@@ -63,6 +97,15 @@ void main() {
       expect(ZebraColors.highContrast, isTrue);
       expect(tester.widget<Text>(find.text('caption')).style!.color, ZebraPalette.highContrast.secondaryText);
       expect(find.text('count 1'), findsOneWidget); // no remount
+    });
+
+    test('dark and high contrast combine', () {
+      applyLook(highContrast: true, dark: true);
+      expect(ZebraColors.palette, same(ZebraPalette.darkHighContrast));
+      applyLook(highContrast: false, dark: true);
+      expect(ZebraColors.palette, same(ZebraPalette.dark));
+      applyLook(highContrast: false, dark: false);
+      expect(ZebraColors.palette, same(ZebraPalette.normal));
     });
 
     test('the phone setting alone turns it on; both off turns it off', () {

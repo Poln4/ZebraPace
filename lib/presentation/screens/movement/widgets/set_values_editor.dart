@@ -139,7 +139,7 @@ class _StepButton extends StatelessWidget {
           border: Border.all(color: ZebraColors.edge),
           borderRadius: BorderRadius.circular(16),
         ),
-        child: Text(label, style: TextStyle(fontSize: 11.5, color: ZebraColors.onColor)),
+        child: Text(label, style: TextStyle(fontSize: 11.5, color: ZebraColors.textOn(ZebraColors.bg))),
       ),
     );
   }

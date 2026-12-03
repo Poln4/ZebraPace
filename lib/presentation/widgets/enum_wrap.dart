@@ -34,7 +34,7 @@ class EnumWrap<T> extends StatelessWidget {
               borderRadius: BorderRadius.circular(14),
             ),
             child: Text(labelOf(o),
-                style: TextStyle(fontSize: 11.5, color: ZebraColors.onColor)),
+                style: TextStyle(fontSize: 11.5, color: ZebraColors.textOn(selected ? ZebraColors.teal : ZebraColors.bg))),
           ),
         );
       }).toList(),

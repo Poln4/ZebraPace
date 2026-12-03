@@ -4219,7 +4219,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsTabContrastCaption =>
-      '純白背景上使用黑色文字，以及更深的說明文字、連結和卡片邊框。在強光下或狀況較差的日子更容易閱讀。';
+      '深色在夜晚或偏頭痛時比較不刺眼。高對比讓文字、說明和卡片邊框盡可能清楚，適合強光下或狀況較差的日子。';
 
   @override
   String get settingsTabContrastToggle => '使用高對比';
@@ -4236,4 +4236,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String hydrationOtherAppsHealthConnect(int ml) {
     return '其他 App 今天在 Health Connect 記錄了 $ml 毫升的水（不計入這裡）。';
   }
+
+  @override
+  String get settingsTabAppearanceTitle => '外觀';
+
+  @override
+  String get settingsTabAppearanceLight => '淺色';
+
+  @override
+  String get settingsTabAppearanceDark => '深色';
+
+  @override
+  String get settingsTabAppearanceSystem => '跟隨手機';
 }

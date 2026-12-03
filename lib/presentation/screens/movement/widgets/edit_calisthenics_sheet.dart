@@ -132,7 +132,7 @@ class _EditCalisthenicsSheetState extends ConsumerState<_EditCalisthenicsSheet> 
                               borderRadius: BorderRadius.circular(16),
                             ),
                             child: Text(m.label(l10n),
-                                style: TextStyle(fontSize: 11, color: ZebraColors.onColor)),
+                                style: TextStyle(fontSize: 11, color: ZebraColors.textOn(selected ? ZebraColors.brandTeal : ZebraColors.bg))),
                           ),
                         );
                       }).toList(),

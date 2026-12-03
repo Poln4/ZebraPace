@@ -285,7 +285,7 @@ class _BraceChip extends StatelessWidget {
           // Teal is for the border only: as text on the cream background it
           // falls short of WCAG AA contrast.
           style: TextStyle(
-            color: ZebraColors.onColor,
+            color: ZebraColors.textOn(selected ? ZebraColors.teal : ZebraColors.bg),
             fontSize: 13,
             fontWeight: outlined ? FontWeight.w600 : FontWeight.normal,
           ),

@@ -42,3 +42,17 @@ final highContrastSettingProvider = StreamProvider<bool>((ref) {
 
 Future<void> setHighContrast(WidgetRef ref, bool on) =>
     ref.read(settingsRepositoryProvider).set(SettingsKeys.highContrast, on.toString());
+
+/// Settings → Appearance. Light is the default, so nobody's app changes
+/// look by itself after the update; "Match phone" follows the system.
+enum Appearance { light, dark, system }
+
+final appearanceProvider = StreamProvider<Appearance>((ref) {
+  return ref.watch(settingsRepositoryProvider).watchAll().map(
+        (m) => Appearance.values.where((a) => a.name == m[SettingsKeys.appearance]).firstOrNull ??
+            Appearance.light,
+      );
+});
+
+Future<void> setAppearance(WidgetRef ref, Appearance a) =>
+    ref.read(settingsRepositoryProvider).set(SettingsKeys.appearance, a.name);

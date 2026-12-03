@@ -7528,7 +7528,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsTabContrastCaption.
   ///
   /// In en, this message translates to:
-  /// **'Black text and darker captions, links and card edges on a pure white background. Easier to read in bright light or on harder days.'**
+  /// **'Dark is gentler on the eyes at night or with migraines. High contrast makes text, captions and card edges as strong as possible, for bright light or harder days.'**
   String get settingsTabContrastCaption;
 
   /// No description provided for @settingsTabContrastToggle.
@@ -7554,6 +7554,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Other apps logged {ml} ml of water in Health Connect today (not added here).'**
   String hydrationOtherAppsHealthConnect(int ml);
+
+  /// No description provided for @settingsTabAppearanceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get settingsTabAppearanceTitle;
+
+  /// No description provided for @settingsTabAppearanceLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get settingsTabAppearanceLight;
+
+  /// No description provided for @settingsTabAppearanceDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get settingsTabAppearanceDark;
+
+  /// No description provided for @settingsTabAppearanceSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'Match phone'**
+  String get settingsTabAppearanceSystem;
 }
 
 class _AppLocalizationsDelegate

@@ -401,7 +401,7 @@ class _ChallengePicker extends StatelessWidget {
             onPressed: () => onSelected(challenge.id),
             child: Text(
               '${challenge.kind.emoji} ${challenge.name}',
-              style: TextStyle(fontSize: 13, color: selected ? ZebraColors.onColor : ZebraColors.black),
+              style: TextStyle(fontSize: 13, color: selected ? ZebraColors.textOn(selected ? ZebraColors.brandTeal : ZebraColors.cardBorder) : ZebraColors.black),
             ),
           );
         },
