@@ -19,6 +19,8 @@
     <uses-permission android:name="android.permission.health.READ_SLEEP"/>
     <!-- The one write: weight typed into Vitals (weightWriteTypes). -->
     <uses-permission android:name="android.permission.health.WRITE_WEIGHT"/>
+    <uses-permission android:name="android.permission.health.READ_HYDRATION"/>
+    <uses-permission android:name="android.permission.health.WRITE_HYDRATION"/>
     <!-- Pacing alerts read today's steps while the app is closed
          (PacingAlertWorker). Android 14+ asks for this separately. -->
     <uses-permission android:name="android.permission.health.READ_HEALTH_DATA_IN_BACKGROUND"/>

@@ -99,8 +99,32 @@ final hydrationServiceProvider = Provider<HydrationService>(
   (ref) => HydrationService(
     ref.watch(liquidLogRepositoryProvider),
     ref.watch(dailyLogRepositoryProvider),
+    onDayTotal: (date, creditMl) => _saveWaterToHealth(ref, date, creditMl),
   ),
 );
+
+/// Copies the day's water-equivalent total to Apple Health / Health
+/// Connect when Health is connected. Installs that connected before water
+/// was linked are asked once, the first time it's needed.
+Future<void> _saveWaterToHealth(Ref ref, String date, double creditMl) async {
+  if (!(await ref.read(healthKitEnabledProvider.future))) return;
+  final service = ref.read(healthKitServiceProvider);
+  final settings = ref.read(settingsRepositoryProvider);
+  if (await settings.getString(SettingsKeys.healthWaterRequested, '') != _healthKitRequested) {
+    await service.requestWaterAccess();
+    await settings.set(SettingsKeys.healthWaterRequested, _healthKitRequested);
+  }
+  await service.writeWater(dateFromKey(date), creditMl);
+  ref.invalidate(waterFromOtherAppsProvider(date));
+}
+
+/// Water other apps logged on [date] in Health, in ml (null when Health
+/// isn't connected or can't be read). Shown next to the day's drinks, not
+/// added to them, so nothing logged in both places counts twice.
+final waterFromOtherAppsProvider = FutureProvider.autoDispose.family<int?, String>((ref, date) async {
+  if (kIsWeb || !(await ref.watch(healthKitEnabledProvider.future))) return null;
+  return ref.watch(healthKitServiceProvider).waterFromOtherApps(dateFromKey(date));
+});
 final readinessServiceProvider = Provider<ReadinessService>((ref) => ReadinessService());
 final healthSyncServiceProvider = Provider<HealthSyncService>((ref) => HealthSyncService());
 
@@ -187,6 +211,7 @@ Future<void> connectHealthKit(WidgetRef ref) async {
     await settings.set(SettingsKeys.healthReadinessRequested, _healthKitRequested);
     await settings.set(SettingsKeys.healthSleepRequested, _healthKitRequested);
     await settings.set(SettingsKeys.healthWeightRequested, _healthKitRequested);
+    await settings.set(SettingsKeys.healthWaterRequested, _healthKitRequested);
   }
   ref.invalidate(healthKitEnabledProvider);
   ref.invalidate(readinessProvider);

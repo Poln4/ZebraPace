@@ -4226,4 +4226,14 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsTabContrastSystemOn => '目前已開啟，因為你的手機開啟了「增加對比」。';
+
+  @override
+  String hydrationOtherAppsAppleHealth(int ml) {
+    return '其他 App 今天在「健康」記錄了 $ml 毫升的水（不計入這裡）。';
+  }
+
+  @override
+  String hydrationOtherAppsHealthConnect(int ml) {
+    return '其他 App 今天在 Health Connect 記錄了 $ml 毫升的水（不計入這裡）。';
+  }
 }

@@ -2015,5 +2015,17 @@
   "settingsTabContrastTitle": "High contrast",
   "settingsTabContrastCaption": "Black text and darker captions, links and card edges on a pure white background. Easier to read in bright light or on harder days.",
   "settingsTabContrastToggle": "Use high contrast",
-  "settingsTabContrastSystemOn": "On now because your phone's Increase Contrast setting is on."
+  "settingsTabContrastSystemOn": "On now because your phone's Increase Contrast setting is on.",
+  "hydrationOtherAppsAppleHealth": "Other apps logged {ml} ml of water in Apple Health today (not added here).",
+  "@hydrationOtherAppsAppleHealth": {
+    "placeholders": {
+      "ml": {"type": "int"}
+    }
+  },
+  "hydrationOtherAppsHealthConnect": "Other apps logged {ml} ml of water in Health Connect today (not added here).",
+  "@hydrationOtherAppsHealthConnect": {
+    "placeholders": {
+      "ml": {"type": "int"}
+    }
+  }
 }

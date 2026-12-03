@@ -47,6 +47,7 @@ class SettingsKeys {
   static const languageCode = 'language_code';
   static const textScaleFactor = 'text_scale_factor';
   static const highContrast = 'high_contrast';
+  static const healthWaterRequested = 'health_water_requested';
   static const welcomeAcknowledged = 'welcome_acknowledged';
   static const userName = 'user_name';
   static const inviteCodeVerified = 'invite_code_verified';

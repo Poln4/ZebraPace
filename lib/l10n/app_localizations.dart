@@ -7542,6 +7542,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'On now because your phone\'s Increase Contrast setting is on.'**
   String get settingsTabContrastSystemOn;
+
+  /// No description provided for @hydrationOtherAppsAppleHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Other apps logged {ml} ml of water in Apple Health today (not added here).'**
+  String hydrationOtherAppsAppleHealth(int ml);
+
+  /// No description provided for @hydrationOtherAppsHealthConnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Other apps logged {ml} ml of water in Health Connect today (not added here).'**
+  String hydrationOtherAppsHealthConnect(int ml);
 }
 
 class _AppLocalizationsDelegate

@@ -4527,4 +4527,14 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingsTabContrastSystemOn =>
       'Activado ahora porque tu teléfono tiene activado Aumentar contraste.';
+
+  @override
+  String hydrationOtherAppsAppleHealth(int ml) {
+    return 'Otras apps registraron $ml ml de agua en Salud hoy (no se suman aquí).';
+  }
+
+  @override
+  String hydrationOtherAppsHealthConnect(int ml) {
+    return 'Otras apps registraron $ml ml de agua en Health Connect hoy (no se suman aquí).';
+  }
 }

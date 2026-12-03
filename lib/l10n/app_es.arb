@@ -1324,5 +1324,7 @@
   "settingsTabContrastTitle": "Alto contraste",
   "settingsTabContrastCaption": "Texto negro y subtítulos, enlaces y bordes más oscuros sobre fondo blanco. Más fácil de leer con mucha luz o en días difíciles.",
   "settingsTabContrastToggle": "Usar alto contraste",
-  "settingsTabContrastSystemOn": "Activado ahora porque tu teléfono tiene activado Aumentar contraste."
+  "settingsTabContrastSystemOn": "Activado ahora porque tu teléfono tiene activado Aumentar contraste.",
+  "hydrationOtherAppsAppleHealth": "Otras apps registraron {ml} ml de agua en Salud hoy (no se suman aquí).",
+  "hydrationOtherAppsHealthConnect": "Otras apps registraron {ml} ml de agua en Health Connect hoy (no se suman aquí)."
 }

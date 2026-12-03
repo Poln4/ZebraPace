@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/constants/enums.dart';
 import '../../../../core/theme/zebra_theme.dart';
+import '../../../../data/healthkit/health_kit_service.dart' show usesHealthConnect;
 import '../../../../domain/models/liquid_log.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../providers/app_providers.dart';
@@ -51,6 +52,18 @@ class _HydrationSectionState extends ConsumerState<HydrationSection> {
           const SizedBox(height: 4),
           Text(l10n.hydrationSectionProgress(credit.round(), goal),
               style: const TextStyle(fontSize: 12)),
+          // Water other apps logged in Health today: shown, not added, so a
+          // drink logged in both places isn't counted twice.
+          if (ref.watch(waterFromOtherAppsProvider(date)).valueOrNull case final other? when other > 0)
+            Padding(
+              padding: const EdgeInsets.only(top: 2),
+              child: Text(
+                usesHealthConnect
+                    ? l10n.hydrationOtherAppsHealthConnect(other)
+                    : l10n.hydrationOtherAppsAppleHealth(other),
+                style: TextStyle(fontSize: 12, color: ZebraColors.secondaryText),
+              ),
+            ),
           const SizedBox(height: 12),
           Wrap(
             spacing: 6,

@@ -59,6 +59,15 @@ List<HealthDataType> sleepDataTypes() => [
 /// permission (WRITE_WEIGHT) in AndroidManifest.xml.
 const weightWriteTypes = [HealthDataType.WEIGHT];
 
+/// Water: ZebraPace writes the day's water-equivalent total (drinks times
+/// their hydration factor, as the app counts them) and reads what other
+/// apps logged. Apple Health "Water", Health Connect "Hydration".
+const waterTypes = [HealthDataType.WATER];
+
+/// ZebraPace's own bundle id / package name: samples with this source are
+/// the ones it wrote, everything else came from other apps.
+const ownHealthSourceId = 'com.paulina.zebrapace';
+
 /// True on Android, where health data comes from Health Connect instead of
 /// Apple Health.
 bool get usesHealthConnect => !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
@@ -125,10 +134,11 @@ class HealthKitService {
     try {
       final reads = [...healthDataTypes(), ...readinessDataTypes(), ...sleepDataTypes()];
       return await _health.requestAuthorization(
-        [...reads, ...weightWriteTypes],
+        [...reads, ...weightWriteTypes, ...waterTypes],
         permissions: [
           for (final _ in reads) HealthDataAccess.READ,
           for (final _ in weightWriteTypes) HealthDataAccess.WRITE,
+          for (final _ in waterTypes) HealthDataAccess.READ_WRITE,
         ],
       );
     } catch (e, st) {
@@ -149,6 +159,68 @@ class HealthKitService {
     } catch (e, st) {
       ErrorReporter.report(e, st, where: 'health.authorizeWeight');
       return false;
+    }
+  }
+
+  /// Asks for water read+write, for installs that connected Health before
+  /// ZebraPace linked water.
+  Future<bool> requestWaterAccess() async {
+    await _ensureConfigured();
+    try {
+      return await _health.requestAuthorization(
+        waterTypes,
+        permissions: [for (final _ in waterTypes) HealthDataAccess.READ_WRITE],
+      );
+    } catch (e, st) {
+      ErrorReporter.report(e, st, where: 'health.authorizeWater');
+      return false;
+    }
+  }
+
+  /// Makes Health's water for [day] match ZebraPace's water-equivalent total
+  /// for that day: the sample ZebraPace wrote earlier is replaced, or just
+  /// removed when [ml] is 0. Health only lets an app delete its own
+  /// samples, so water other apps logged is never touched. One sample per
+  /// day (drinks have no time of day in ZebraPace): now for today, noon
+  /// for a past day.
+  Future<bool> writeWater(DateTime day, double ml) async {
+    await _ensureConfigured();
+    final start = DateTime(day.year, day.month, day.day);
+    final end = start.add(const Duration(days: 1));
+    final now = DateTime.now();
+    final at = now.isAfter(start) && now.isBefore(end) ? now : start.add(const Duration(hours: 12));
+    try {
+      await _health.delete(type: HealthDataType.WATER, startTime: start, endTime: end);
+      if (ml <= 0) return true;
+      return await _health.writeHealthData(
+        value: ml / 1000,
+        unit: HealthDataUnit.LITER,
+        type: HealthDataType.WATER,
+        startTime: at,
+        endTime: at,
+        recordingMethod: RecordingMethod.manual,
+      );
+    } catch (e, st) {
+      ErrorReporter.report(e, st, where: 'health.writeWater');
+      return false;
+    }
+  }
+
+  /// Millilitres of water other apps logged on [day] (ZebraPace's own
+  /// sample left out, so nothing is counted twice). Null when unreadable.
+  Future<int?> waterFromOtherApps(DateTime day) async {
+    await _ensureConfigured();
+    final start = DateTime(day.year, day.month, day.day);
+    try {
+      final points = await _health.getHealthDataFromTypes(
+        types: waterTypes,
+        startTime: start,
+        endTime: start.add(const Duration(days: 1)),
+      );
+      return otherAppsWaterMl(points);
+    } catch (e, st) {
+      ErrorReporter.report(e, st, where: 'health.readWater');
+      return null;
     }
   }
 
@@ -390,4 +462,15 @@ class HealthKitService {
         date: AutonomicReading(restingHeartRate: mean(rhr[date]), hrvMs: mean(hrv[date])),
     };
   }
+}
+
+/// Sum of other apps' water samples, in ml. Pure, for testing.
+int otherAppsWaterMl(List<HealthDataPoint> points) {
+  var liters = 0.0;
+  for (final p in points) {
+    if (p.sourceId == ownHealthSourceId) continue;
+    final v = p.value;
+    if (v is NumericHealthValue) liters += v.numericValue.toDouble();
+  }
+  return (liters * 1000).round();
 }
