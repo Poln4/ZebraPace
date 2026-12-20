@@ -2,16 +2,20 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/constants/defaults.dart';
 import '../../../../core/constants/enums.dart';
 import '../../../../core/theme/zebra_theme.dart';
 import '../../../../data/healthkit/health_kit_service.dart';
 import '../../../../domain/models/activity.dart';
 import '../../../../domain/models/detected_workout.dart';
 import '../../../../domain/services/mets_estimation_service.dart';
+import '../../../../domain/services/mets_summary_service.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../providers/app_providers.dart';
 import '../../../widgets/feeling_picker.dart';
 import '../../../widgets/section_card.dart';
+import '../../insights/widgets/mets_summary_widget.dart' show effortInlineLabel;
+import 'calisthenics_section.dart';
 
 /// "Import with review" flow (plan §4): detected HealthKit workouts show as
 /// dismissable suggestion cards the user must tap Add/Edit/Dismiss on —
@@ -108,7 +112,24 @@ class _WorkoutCardState extends ConsumerState<_WorkoutCard> {
   MentalState? _mental;
   BodyFeeling? _body;
 
+  /// Strength workouts only — remembers the last choice, since someone who
+  /// records calisthenics as strength training on the watch does it every time.
+  bool _asCalisthenics = false;
+
   DetectedWorkout get workout => widget.workout;
+
+  @override
+  void initState() {
+    super.initState();
+    if (workout.isStrength) {
+      ref
+          .read(settingsRepositoryProvider)
+          .getString(SettingsKeys.workoutAsCalisthenics, '')
+          .then((v) {
+        if (mounted && v == '1') setState(() => _asCalisthenics = true);
+      });
+    }
+  }
 
   @override
   void dispose() {
@@ -125,9 +146,11 @@ class _WorkoutCardState extends ConsumerState<_WorkoutCard> {
         future: _metsFuture,
         builder: (context, snapshot) {
           final estimate = snapshot.data;
+          // An effort word instead of a raw METs number (see the Insights
+          // effort card for the bands).
           final metsText = estimate?.value == null
               ? ''
-              : ' · ${estimate!.isApproximate ? '~' : ''}${estimate.value!.toStringAsFixed(1)} METs';
+              : ' · ${effortInlineLabel(l10n, EffortBand.of(estimate!.value!))}';
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -180,6 +203,21 @@ class _WorkoutCardState extends ConsumerState<_WorkoutCard> {
                   labelOf: (o) => o.label(l10n),
                   value: _body,
                   onChanged: (v) => setState(() => _body = v),
+                ),
+              ],
+              if (workout.isStrength) ...[
+                const SizedBox(height: 4),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(l10n.workoutAlsoCalisthenicsToggle,
+                          style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
+                    ),
+                    CupertinoSwitch(
+                      value: _asCalisthenics,
+                      onChanged: (v) => setState(() => _asCalisthenics = v),
+                    ),
+                  ],
                 ),
               ],
               const SizedBox(height: 8),
@@ -241,6 +279,21 @@ class _WorkoutCardState extends ConsumerState<_WorkoutCard> {
           heartRateMinBpm: workout.heartRateMinBpm,
           heartRateMaxBpm: workout.heartRateMaxBpm,
         );
+    if (workout.isStrength) {
+      await ref
+          .read(settingsRepositoryProvider)
+          .set(SettingsKeys.workoutAsCalisthenics, _asCalisthenics ? '1' : '0');
+      // Open the sheet while this card is still mounted — invalidating
+      // first would remove the card and its context.
+      if (_asCalisthenics && mounted) {
+        await showCalisthenicsFromWorkoutSheet(
+          context,
+          heartRateMinBpm: workout.heartRateMinBpm,
+          heartRateMaxBpm: workout.heartRateMaxBpm,
+        );
+      }
+    }
+    if (!mounted) return;
     ref.invalidate(detectedWorkoutsProvider(date));
   }
 }

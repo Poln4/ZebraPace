@@ -2401,26 +2401,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get historyTablesVitalsFlareSuffix => ' · Flare';
 
   @override
-  String get metsSummaryWidgetTitle => '❤️‍🔥 Energy & METs';
+  String get metsSummaryWidgetTitle => '❤️‍🔥 How hard your workouts were';
 
   @override
   String get metsSummaryWidgetCaption =>
-      'From confirmed Apple Health workout imports in this range.';
+      'From the Apple Health workouts you added, in this range.';
 
   @override
   String get metsSummaryWidgetCaptionHealthConnect =>
-      'From confirmed Health Connect workout imports in this range.';
-
-  @override
-  String get metsSummaryWidgetMetMinutesLabel => 'MET-minutes';
-
-  @override
-  String get metsSummaryWidgetActiveEnergyLabel => 'Active energy';
-
-  @override
-  String metsSummaryWidgetActiveEnergyValue(String value) {
-    return '$value kcal';
-  }
+      'From the Health Connect workouts you added, in this range.';
 
   @override
   String get insightsRangeFourteenDays => '14 days';
@@ -4553,4 +4542,95 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get widgetGalleryDescription =>
       'Steps against your goal and caution line.';
+
+  @override
+  String get workoutAlsoCalisthenicsToggle => 'Also log as calisthenics';
+
+  @override
+  String get workoutCalisthenicsSheetTitle => 'Log calisthenics';
+
+  @override
+  String get workoutCalisthenicsSheetCaption =>
+      'Heart rate comes from your workout. Log each exercise you did, then tap Done.';
+
+  @override
+  String get workoutCalisthenicsSheetDone => 'Done';
+
+  @override
+  String get effortMostlyLight => 'Mostly light effort';
+
+  @override
+  String get effortMostlyModerate => 'Mostly moderate effort';
+
+  @override
+  String get effortMostlyVigorous => 'Mostly vigorous effort';
+
+  @override
+  String effortWorkoutsLine(int count, String duration) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count workouts',
+      one: '1 workout',
+    );
+    return '$_temp0 · $duration';
+  }
+
+  @override
+  String effortMinutes(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String effortHoursMinutes(int hours, int minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String get effortBandLight => 'Light';
+
+  @override
+  String get effortBandLightExample => 'like a slow walk or gentle yoga';
+
+  @override
+  String get effortBandModerate => 'Moderate';
+
+  @override
+  String get effortBandModerateExample =>
+      'like a brisk walk or strength training';
+
+  @override
+  String get effortBandVigorous => 'Vigorous';
+
+  @override
+  String get effortBandVigorousExample => 'like running or HIIT';
+
+  @override
+  String effortComparedMore(int days) {
+    return 'More effort than the $days days before.';
+  }
+
+  @override
+  String effortComparedSimilar(int days) {
+    return 'About the same effort as the $days days before.';
+  }
+
+  @override
+  String effortComparedLess(int days) {
+    return 'Less effort than the $days days before.';
+  }
+
+  @override
+  String effortFootnote(String metMinutes, String kcal) {
+    return 'Effort is measured in METs: 1 MET is sitting still, 3 METs is three times that. In total: $metMinutes MET-minutes, $kcal kcal of active energy.';
+  }
+
+  @override
+  String get effortInlineLight => 'light effort';
+
+  @override
+  String get effortInlineModerate => 'moderate effort';
+
+  @override
+  String get effortInlineVigorous => 'vigorous effort';
 }

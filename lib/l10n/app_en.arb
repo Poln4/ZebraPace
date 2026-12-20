@@ -1144,17 +1144,9 @@
   },
   "historyTablesVitalsRestSuffix": " · Rest",
   "historyTablesVitalsFlareSuffix": " · Flare",
-  "metsSummaryWidgetTitle": "❤️‍🔥 Energy & METs",
-  "metsSummaryWidgetCaption": "From confirmed Apple Health workout imports in this range.",
-  "metsSummaryWidgetCaptionHealthConnect": "From confirmed Health Connect workout imports in this range.",
-  "metsSummaryWidgetMetMinutesLabel": "MET-minutes",
-  "metsSummaryWidgetActiveEnergyLabel": "Active energy",
-  "metsSummaryWidgetActiveEnergyValue": "{value} kcal",
-  "@metsSummaryWidgetActiveEnergyValue": {
-    "placeholders": {
-      "value": {"type": "String"}
-    }
-  },
+  "metsSummaryWidgetTitle": "❤️‍🔥 How hard your workouts were",
+  "metsSummaryWidgetCaption": "From the Apple Health workouts you added, in this range.",
+  "metsSummaryWidgetCaptionHealthConnect": "From the Health Connect workouts you added, in this range.",
 
   "insightsRangeFourteenDays": "14 days",
   "insightsRangeThirtyDays": "30 days",
@@ -2047,5 +2039,66 @@
   "widgetStatusGoalReached": "Goal reached. Enough for today.",
   "widgetStatusUnderGoal": "Under your goal.",
   "widgetGalleryName": "Today's pacing",
-  "widgetGalleryDescription": "Steps against your goal and caution line."
+  "widgetGalleryDescription": "Steps against your goal and caution line.",
+  "workoutAlsoCalisthenicsToggle": "Also log as calisthenics",
+  "workoutCalisthenicsSheetTitle": "Log calisthenics",
+  "workoutCalisthenicsSheetCaption": "Heart rate comes from your workout. Log each exercise you did, then tap Done.",
+  "workoutCalisthenicsSheetDone": "Done",
+  "effortMostlyLight": "Mostly light effort",
+  "effortMostlyModerate": "Mostly moderate effort",
+  "effortMostlyVigorous": "Mostly vigorous effort",
+  "effortWorkoutsLine": "{count, plural, =1{1 workout} other{{count} workouts}} · {duration}",
+  "@effortWorkoutsLine": {
+    "placeholders": {
+      "count": {"type": "int"},
+      "duration": {"type": "String"}
+    }
+  },
+  "effortMinutes": "{minutes} min",
+  "@effortMinutes": {
+    "placeholders": {
+      "minutes": {"type": "int"}
+    }
+  },
+  "effortHoursMinutes": "{hours} h {minutes} min",
+  "@effortHoursMinutes": {
+    "placeholders": {
+      "hours": {"type": "int"},
+      "minutes": {"type": "int"}
+    }
+  },
+  "effortBandLight": "Light",
+  "effortBandLightExample": "like a slow walk or gentle yoga",
+  "effortBandModerate": "Moderate",
+  "effortBandModerateExample": "like a brisk walk or strength training",
+  "effortBandVigorous": "Vigorous",
+  "effortBandVigorousExample": "like running or HIIT",
+  "effortComparedMore": "More effort than the {days} days before.",
+  "@effortComparedMore": {
+    "placeholders": {
+      "days": {"type": "int"}
+    }
+  },
+  "effortComparedSimilar": "About the same effort as the {days} days before.",
+  "@effortComparedSimilar": {
+    "placeholders": {
+      "days": {"type": "int"}
+    }
+  },
+  "effortComparedLess": "Less effort than the {days} days before.",
+  "@effortComparedLess": {
+    "placeholders": {
+      "days": {"type": "int"}
+    }
+  },
+  "effortFootnote": "Effort is measured in METs: 1 MET is sitting still, 3 METs is three times that. In total: {metMinutes} MET-minutes, {kcal} kcal of active energy.",
+  "@effortFootnote": {
+    "placeholders": {
+      "metMinutes": {"type": "String"},
+      "kcal": {"type": "String"}
+    }
+  },
+  "effortInlineLight": "light effort",
+  "effortInlineModerate": "moderate effort",
+  "effortInlineVigorous": "vigorous effort"
 }

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/utils/date_utils.dart';
 import '../../../../domain/services/hr_exertion_service.dart';
 import '../../../../domain/services/long_term_pem_service.dart';
+import '../../../../domain/services/mets_summary_service.dart';
 import '../../../../domain/services/period_comparison_service.dart';
 import '../../../../domain/services/pem_service.dart';
 import '../../../../domain/services/readiness_service.dart';
@@ -54,6 +55,20 @@ final activitiesInRangeProvider = FutureProvider.autoDispose((ref) {
 final metsSummaryInRangeProvider = Provider.autoDispose((ref) {
   final activities = ref.watch(activitiesInRangeProvider).valueOrNull ?? const [];
   return ref.watch(metsSummaryServiceProvider).summarize(activities);
+});
+
+/// The same summary for the equal-length period just before the range, so
+/// the effort card can say "more / about the same / less". Null for the
+/// All range, which has no period before it.
+final metsSummaryPreviousProvider = FutureProvider.autoDispose<MetsSummary?>((ref) async {
+  if (ref.watch(effectiveInsightsRangeOptionProvider) == InsightsRangeOption.all) return null;
+  final range = ref.watch(insightsDateRangeProvider);
+  final start = dateFromKey(range.start);
+  final previous = await ref.watch(activityRepositoryProvider).getRange(
+        dateKey(start.subtract(Duration(days: range.days))),
+        dateKey(start.subtract(const Duration(days: 1))),
+      );
+  return ref.watch(metsSummaryServiceProvider).summarize(previous);
 });
 
 final therapiesInRangeProvider = FutureProvider.autoDispose((ref) {

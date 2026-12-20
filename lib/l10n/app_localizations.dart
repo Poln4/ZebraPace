@@ -4126,38 +4126,20 @@ abstract class AppLocalizations {
   /// No description provided for @metsSummaryWidgetTitle.
   ///
   /// In en, this message translates to:
-  /// **'❤️‍🔥 Energy & METs'**
+  /// **'❤️‍🔥 How hard your workouts were'**
   String get metsSummaryWidgetTitle;
 
   /// No description provided for @metsSummaryWidgetCaption.
   ///
   /// In en, this message translates to:
-  /// **'From confirmed Apple Health workout imports in this range.'**
+  /// **'From the Apple Health workouts you added, in this range.'**
   String get metsSummaryWidgetCaption;
 
   /// No description provided for @metsSummaryWidgetCaptionHealthConnect.
   ///
   /// In en, this message translates to:
-  /// **'From confirmed Health Connect workout imports in this range.'**
+  /// **'From the Health Connect workouts you added, in this range.'**
   String get metsSummaryWidgetCaptionHealthConnect;
-
-  /// No description provided for @metsSummaryWidgetMetMinutesLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'MET-minutes'**
-  String get metsSummaryWidgetMetMinutesLabel;
-
-  /// No description provided for @metsSummaryWidgetActiveEnergyLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Active energy'**
-  String get metsSummaryWidgetActiveEnergyLabel;
-
-  /// No description provided for @metsSummaryWidgetActiveEnergyValue.
-  ///
-  /// In en, this message translates to:
-  /// **'{value} kcal'**
-  String metsSummaryWidgetActiveEnergyValue(String value);
 
   /// No description provided for @insightsRangeFourteenDays.
   ///
@@ -7674,6 +7656,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Steps against your goal and caution line.'**
   String get widgetGalleryDescription;
+
+  /// No description provided for @workoutAlsoCalisthenicsToggle.
+  ///
+  /// In en, this message translates to:
+  /// **'Also log as calisthenics'**
+  String get workoutAlsoCalisthenicsToggle;
+
+  /// No description provided for @workoutCalisthenicsSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Log calisthenics'**
+  String get workoutCalisthenicsSheetTitle;
+
+  /// No description provided for @workoutCalisthenicsSheetCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'Heart rate comes from your workout. Log each exercise you did, then tap Done.'**
+  String get workoutCalisthenicsSheetCaption;
+
+  /// No description provided for @workoutCalisthenicsSheetDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get workoutCalisthenicsSheetDone;
+
+  /// No description provided for @effortMostlyLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Mostly light effort'**
+  String get effortMostlyLight;
+
+  /// No description provided for @effortMostlyModerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Mostly moderate effort'**
+  String get effortMostlyModerate;
+
+  /// No description provided for @effortMostlyVigorous.
+  ///
+  /// In en, this message translates to:
+  /// **'Mostly vigorous effort'**
+  String get effortMostlyVigorous;
+
+  /// No description provided for @effortWorkoutsLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 workout} other{{count} workouts}} · {duration}'**
+  String effortWorkoutsLine(int count, String duration);
+
+  /// No description provided for @effortMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String effortMinutes(int minutes);
+
+  /// No description provided for @effortHoursMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h {minutes} min'**
+  String effortHoursMinutes(int hours, int minutes);
+
+  /// No description provided for @effortBandLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get effortBandLight;
+
+  /// No description provided for @effortBandLightExample.
+  ///
+  /// In en, this message translates to:
+  /// **'like a slow walk or gentle yoga'**
+  String get effortBandLightExample;
+
+  /// No description provided for @effortBandModerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderate'**
+  String get effortBandModerate;
+
+  /// No description provided for @effortBandModerateExample.
+  ///
+  /// In en, this message translates to:
+  /// **'like a brisk walk or strength training'**
+  String get effortBandModerateExample;
+
+  /// No description provided for @effortBandVigorous.
+  ///
+  /// In en, this message translates to:
+  /// **'Vigorous'**
+  String get effortBandVigorous;
+
+  /// No description provided for @effortBandVigorousExample.
+  ///
+  /// In en, this message translates to:
+  /// **'like running or HIIT'**
+  String get effortBandVigorousExample;
+
+  /// No description provided for @effortComparedMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More effort than the {days} days before.'**
+  String effortComparedMore(int days);
+
+  /// No description provided for @effortComparedSimilar.
+  ///
+  /// In en, this message translates to:
+  /// **'About the same effort as the {days} days before.'**
+  String effortComparedSimilar(int days);
+
+  /// No description provided for @effortComparedLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Less effort than the {days} days before.'**
+  String effortComparedLess(int days);
+
+  /// No description provided for @effortFootnote.
+  ///
+  /// In en, this message translates to:
+  /// **'Effort is measured in METs: 1 MET is sitting still, 3 METs is three times that. In total: {metMinutes} MET-minutes, {kcal} kcal of active energy.'**
+  String effortFootnote(String metMinutes, String kcal);
+
+  /// No description provided for @effortInlineLight.
+  ///
+  /// In en, this message translates to:
+  /// **'light effort'**
+  String get effortInlineLight;
+
+  /// No description provided for @effortInlineModerate.
+  ///
+  /// In en, this message translates to:
+  /// **'moderate effort'**
+  String get effortInlineModerate;
+
+  /// No description provided for @effortInlineVigorous.
+  ///
+  /// In en, this message translates to:
+  /// **'vigorous effort'**
+  String get effortInlineVigorous;
 }
 
 class _AppLocalizationsDelegate

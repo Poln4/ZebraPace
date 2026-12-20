@@ -2281,25 +2281,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String get historyTablesVitalsFlareSuffix => '．發作';
 
   @override
-  String get metsSummaryWidgetTitle => '❤️‍🔥 能量消耗與 METs';
+  String get metsSummaryWidgetTitle => '❤️‍🔥 你的運動有多費力';
 
   @override
-  String get metsSummaryWidgetCaption => '來自此區間內已確認匯入的 Apple 健康運動記錄。';
+  String get metsSummaryWidgetCaption => '來自此區間內你加入的 Apple 健康運動記錄。';
 
   @override
   String get metsSummaryWidgetCaptionHealthConnect =>
-      '來自此區間內已確認匯入的 Health Connect 運動記錄。';
-
-  @override
-  String get metsSummaryWidgetMetMinutesLabel => 'MET－分鐘數';
-
-  @override
-  String get metsSummaryWidgetActiveEnergyLabel => '活動消耗能量';
-
-  @override
-  String metsSummaryWidgetActiveEnergyValue(String value) {
-    return '$value 大卡';
-  }
+      '來自此區間內你加入的 Health Connect 運動記錄。';
 
   @override
   String get insightsRangeFourteenDays => '14 天';
@@ -4298,4 +4287,87 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get widgetGalleryDescription => '步數與你的目標和警戒線比較。';
+
+  @override
+  String get workoutAlsoCalisthenicsToggle => '同時記錄為徒手訓練';
+
+  @override
+  String get workoutCalisthenicsSheetTitle => '記錄徒手訓練';
+
+  @override
+  String get workoutCalisthenicsSheetCaption => '心率來自你的運動紀錄。記錄你做的每個動作，然後點「完成」。';
+
+  @override
+  String get workoutCalisthenicsSheetDone => '完成';
+
+  @override
+  String get effortMostlyLight => '大多是輕度強度';
+
+  @override
+  String get effortMostlyModerate => '大多是中等強度';
+
+  @override
+  String get effortMostlyVigorous => '大多是高強度';
+
+  @override
+  String effortWorkoutsLine(int count, String duration) {
+    return '$count 次運動 · $duration';
+  }
+
+  @override
+  String effortMinutes(int minutes) {
+    return '$minutes 分鐘';
+  }
+
+  @override
+  String effortHoursMinutes(int hours, int minutes) {
+    return '$hours 小時 $minutes 分鐘';
+  }
+
+  @override
+  String get effortBandLight => '輕度';
+
+  @override
+  String get effortBandLightExample => '例如慢走或溫和瑜伽';
+
+  @override
+  String get effortBandModerate => '中等';
+
+  @override
+  String get effortBandModerateExample => '例如快走或肌力訓練';
+
+  @override
+  String get effortBandVigorous => '高強度';
+
+  @override
+  String get effortBandVigorousExample => '例如跑步或 HIIT';
+
+  @override
+  String effortComparedMore(int days) {
+    return '比前 $days 天更費力。';
+  }
+
+  @override
+  String effortComparedSimilar(int days) {
+    return '和前 $days 天差不多費力。';
+  }
+
+  @override
+  String effortComparedLess(int days) {
+    return '比前 $days 天輕鬆。';
+  }
+
+  @override
+  String effortFootnote(String metMinutes, String kcal) {
+    return '費力程度以 METs 計算：1 MET 是靜坐不動，3 METs 是它的三倍。合計：$metMinutes MET－分鐘，活動消耗 $kcal 大卡。';
+  }
+
+  @override
+  String get effortInlineLight => '輕度強度';
+
+  @override
+  String get effortInlineModerate => '中等強度';
+
+  @override
+  String get effortInlineVigorous => '高強度';
 }

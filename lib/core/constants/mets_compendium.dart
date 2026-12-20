@@ -70,6 +70,8 @@ const Map<HealthWorkoutActivityType, double> metsCompendium = {
   // Types only Health Connect (Android) reports.
   HealthWorkoutActivityType.CALISTHENICS: 3.8,
   HealthWorkoutActivityType.STRENGTH_TRAINING: 3.5,
+  // Apple Watch's "Traditional Strength Training".
+  HealthWorkoutActivityType.TRADITIONAL_STRENGTH_TRAINING: 3.5,
   HealthWorkoutActivityType.WEIGHTLIFTING: 3.5,
   HealthWorkoutActivityType.DANCING: 5.0,
   HealthWorkoutActivityType.GUIDED_BREATHING: 1.3,

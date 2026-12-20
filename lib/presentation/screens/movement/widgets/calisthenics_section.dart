@@ -15,7 +15,21 @@ import 'edit_calisthenics_sheet.dart';
 import 'set_values_editor.dart';
 
 class CalisthenicsSection extends ConsumerStatefulWidget {
-  const CalisthenicsSection({super.key});
+  const CalisthenicsSection({
+    super.key,
+    this.initialHeartRateMinBpm,
+    this.initialHeartRateMaxBpm,
+    this.inSheet = false,
+  });
+
+  /// Heart rate range from a watch workout (see
+  /// showCalisthenicsFromWorkoutSheet) — prefilled, and restored after each
+  /// logged exercise since they all came from the same workout.
+  final int? initialHeartRateMinBpm;
+  final int? initialHeartRateMaxBpm;
+
+  /// Shown open (not collapsible) inside the from-workout sheet.
+  final bool inSheet;
 
   @override
   ConsumerState<CalisthenicsSection> createState() => _CalisthenicsSectionState();
@@ -27,8 +41,10 @@ class _CalisthenicsSectionState extends ConsumerState<CalisthenicsSection> {
   ContractionMode? _contractionMode;
   SetUnit _unit = SetUnit.reps;
   List<int> _setValues = const [];
-  final _hrMinController = TextEditingController();
-  final _hrMaxController = TextEditingController();
+  late final _hrMinController =
+      TextEditingController(text: widget.initialHeartRateMinBpm?.toString() ?? '');
+  late final _hrMaxController =
+      TextEditingController(text: widget.initialHeartRateMaxBpm?.toString() ?? '');
   double _comfort = 3.0;
   MentalState? _mental;
   BodyFeeling? _body;
@@ -95,10 +111,10 @@ class _CalisthenicsSectionState extends ConsumerState<CalisthenicsSection> {
 
     return SectionCard(
       title: l10n.calisthenicsSectionTitle,
-      collapsible: true,
+      collapsible: !widget.inSheet,
       // Collapsed by default (Movement leads with Steps + Activities);
       // the summary says whether anything's inside.
-      initiallyExpanded: false,
+      initiallyExpanded: widget.inSheet,
       collapsedSummary: _countSummary(l10n, loggedSetsAsync.valueOrNull?.length),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -404,8 +420,8 @@ class _CalisthenicsSectionState extends ConsumerState<CalisthenicsSection> {
           : null;
       _issueLogged = loggedIssue;
       _logIssue = false;
-      _hrMinController.clear();
-      _hrMaxController.clear();
+      _hrMinController.text = widget.initialHeartRateMinBpm?.toString() ?? '';
+      _hrMaxController.text = widget.initialHeartRateMaxBpm?.toString() ?? '';
     });
   }
 
@@ -422,6 +438,64 @@ class _CalisthenicsSectionState extends ConsumerState<CalisthenicsSection> {
       }
     }
   }
+}
+
+/// Opened after adding a strength workout from Apple Health / Health
+/// Connect with "Also log as calisthenics" on: the usual calisthenics form,
+/// with the workout's heart rate filled in. Several exercises can be logged
+/// before Done.
+Future<void> showCalisthenicsFromWorkoutSheet(
+  BuildContext context, {
+  int? heartRateMinBpm,
+  int? heartRateMaxBpm,
+}) {
+  return showCupertinoModalPopup(
+    context: context,
+    builder: (context) {
+      final l10n = AppLocalizations.of(context);
+      return SafeArea(
+        child: Container(
+          height: MediaQuery.of(context).size.height * 0.9,
+          decoration: BoxDecoration(
+            color: ZebraColors.paper,
+            borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+          ),
+          child: Column(
+            children: [
+              Row(
+                children: [
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: Text(l10n.workoutCalisthenicsSheetTitle,
+                        style: const TextStyle(fontWeight: FontWeight.w700)),
+                  ),
+                  CupertinoButton(
+                    onPressed: () => Navigator.of(context).pop(),
+                    child: Text(l10n.workoutCalisthenicsSheetDone),
+                  ),
+                ],
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                child: Text(l10n.workoutCalisthenicsSheetCaption,
+                    style: const TextStyle(fontSize: 13)),
+              ),
+              Expanded(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                  child: CalisthenicsSection(
+                    initialHeartRateMinBpm: heartRateMinBpm,
+                    initialHeartRateMaxBpm: heartRateMaxBpm,
+                    inSheet: true,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    },
+  );
 }
 
 final _calisthenicsForDateProvider = StreamProvider.family((ref, String date) {

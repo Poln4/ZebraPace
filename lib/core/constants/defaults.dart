@@ -41,6 +41,10 @@ class SettingsKeys {
   static const locationLon = 'location_lon';
   static const lastCelebratedStripes = 'last_celebrated_stripes';
   static const healthKitAuthStatus = 'healthkit_auth_status';
+
+  /// '1' when the last strength workout added from Apple Health / Health
+  /// Connect was also logged as calisthenics — the switch remembers it.
+  static const workoutAsCalisthenics = 'workout_as_calisthenics';
   static const healthReadinessRequested = 'health_readiness_requested';
   static const healthSleepRequested = 'health_sleep_requested';
   static const healthWeightRequested = 'health_weight_requested';

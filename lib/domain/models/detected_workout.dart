@@ -32,6 +32,20 @@ class DetectedWorkout {
   /// workout metadata (confirmed by reading its iOS source; see plan notes).
   final double? metsFromMetadata;
 
+  /// Strength-style workouts (Apple Watch's Traditional / Functional
+  /// Strength Training, Core Training; Health Connect's Calisthenics,
+  /// Strength Training, Weightlifting) can also be logged as calisthenics.
+  bool get isStrength => strengthTypes.contains(activityType);
+
+  static const strengthTypes = {
+    HealthWorkoutActivityType.TRADITIONAL_STRENGTH_TRAINING,
+    HealthWorkoutActivityType.FUNCTIONAL_STRENGTH_TRAINING,
+    HealthWorkoutActivityType.STRENGTH_TRAINING,
+    HealthWorkoutActivityType.CORE_TRAINING,
+    HealthWorkoutActivityType.CALISTHENICS,
+    HealthWorkoutActivityType.WEIGHTLIFTING,
+  };
+
   int get durationMin => end.difference(start).inMinutes;
 
   String get activityLabel =>
