@@ -1,21 +1,20 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
 
 import '../../../../core/theme/zebra_theme.dart';
-import '../../../../core/utils/intl_locale.dart';
-import '../../../../data/plus/ai_generate_service.dart';
+import '../../../../data/ai/on_device_ai.dart';
 import '../../../../domain/services/weekly_summary_facts.dart';
+import '../../../../domain/services/weekly_summary_prompt.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../../providers/ai_providers.dart';
 import '../../../../providers/app_providers.dart';
-import '../../../../providers/cloud_sync_providers.dart';
-import '../../../../providers/plus_providers.dart';
 import '../../../widgets/section_card.dart';
 
-/// "Your week in words": a short AI summary of the last 7 days, written in
-/// the cloud from the facts this card shows under "What gets sent?". One
-/// free each week per account, then 1 credit (ai-generate, migration 013).
+/// "Your week in words": a short AI summary of the last 7 days, written on
+/// the iPhone by Apple's on-device model from the facts this card shows
+/// under "What does the AI read?". Free, no account, nothing sent.
+/// Hidden where the model can't run (Android, web, older iPhones).
 /// Display only: nothing reads the text back, so it can never change a
 /// goal, the caution line or a warning (business_plan.md § 3).
 class WeeklySummaryCard extends ConsumerStatefulWidget {
@@ -33,14 +32,29 @@ class _WeeklySummaryCardState extends ConsumerState<WeeklySummaryCard> {
   /// The last summary written; stays on screen if a retry fails.
   String? _text;
 
-  /// The latest outcome, for the status line.
-  AiResult? _result;
+  /// The latest failure, for the status line; null after a success.
+  OnDeviceAiFailure? _failure;
   bool _copied = false;
+
+  String get _language {
+    final code = Localizations.localeOf(context).languageCode;
+    return const {'es', 'en', 'zh'}.contains(code) ? code : 'en';
+  }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final signedIn = ref.watch(cloudUserProvider) != null;
+    final availability = ref.watch(onDeviceAiAvailabilityProvider(_language)).valueOrNull;
+    final unavailable = switch (availability) {
+      OnDeviceAiAvailability.notEnabled => l10n.weeklyUnavailableNotEnabled,
+      OnDeviceAiAvailability.notReady => l10n.weeklyUnavailableNotReady,
+      OnDeviceAiAvailability.language => l10n.weeklyUnavailableLanguage,
+      _ => null,
+    };
+    // Not offered at all where the model can't run; nothing while checking.
+    if (availability == null || availability == OnDeviceAiAvailability.unsupported) {
+      return const SizedBox.shrink();
+    }
     final text = _text;
 
     return SectionCard(
@@ -49,9 +63,8 @@ class _WeeklySummaryCardState extends ConsumerState<WeeklySummaryCard> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (!signedIn)
-            Text(l10n.weeklyNeedsAccount,
-                style: TextStyle(fontSize: 13, color: ZebraColors.secondaryText))
+          if (unavailable != null)
+            Text(unavailable, style: TextStyle(fontSize: 13, color: ZebraColors.secondaryText))
           else ...[
             if (text != null) ...[
               Container(
@@ -68,8 +81,7 @@ class _WeeklySummaryCardState extends ConsumerState<WeeklySummaryCard> {
               Row(
                 children: [
                   Expanded(
-                    child: Text(l10n.weeklyAiNote,
-                        style: TextStyle(fontSize: 11.5, color: ZebraColors.secondaryText)),
+                    child: Text(l10n.weeklyAiNote, style: TextStyle(fontSize: 11.5, color: ZebraColors.secondaryText)),
                   ),
                   CupertinoButton(
                     padding: const EdgeInsets.symmetric(horizontal: 8),
@@ -78,8 +90,7 @@ class _WeeklySummaryCardState extends ConsumerState<WeeklySummaryCard> {
                       await Clipboard.setData(ClipboardData(text: text));
                       if (mounted) setState(() => _copied = true);
                     },
-                    child: Text(_copied ? l10n.weeklyCopied : l10n.weeklyCopy,
-                        style: const TextStyle(fontSize: 13)),
+                    child: Text(_copied ? l10n.weeklyCopied : l10n.weeklyCopy, style: const TextStyle(fontSize: 13)),
                   ),
                 ],
               ),
@@ -92,8 +103,10 @@ class _WeeklySummaryCardState extends ConsumerState<WeeklySummaryCard> {
                 onPressed: _busy ? null : _write,
                 child: _busy
                     ? const CupertinoActivityIndicator()
-                    : Text(text == null ? l10n.weeklyButton : l10n.weeklyAgain,
-                        style: TextStyle(color: ZebraColors.onColor)),
+                    : Text(
+                        text == null ? l10n.weeklyButton : l10n.weeklyAgain,
+                        style: TextStyle(color: ZebraColors.onColor),
+                      ),
               ),
             ),
             if (_status(l10n) case final status?) ...[
@@ -109,8 +122,7 @@ class _WeeklySummaryCardState extends ConsumerState<WeeklySummaryCard> {
             if (_showFacts && _facts != null) ...[
               Text(l10n.weeklyWhatsSentNote, style: const TextStyle(fontSize: 12)),
               const SizedBox(height: 6),
-              Text(_facts!,
-                  style: const TextStyle(fontSize: 11.5, fontFamily: 'Menlo', height: 1.35)),
+              Text(_facts!, style: const TextStyle(fontSize: 11.5, fontFamily: 'Menlo', height: 1.35)),
             ],
           ],
         ],
@@ -118,26 +130,14 @@ class _WeeklySummaryCardState extends ConsumerState<WeeklySummaryCard> {
     );
   }
 
-  /// One line under the button: what paid for it, when the next free one
-  /// opens, or what went wrong (nothing is spent on any failure).
-  String? _status(AppLocalizations l10n) {
-    String date(DateTime d) => DateFormat.MMMEd(intlLocaleOf(context)).format(d.toLocal());
-    return switch (_result) {
-      null => null,
-      AiText(free: true, :final nextFreeAt) =>
-        nextFreeAt == null ? null : l10n.weeklyFree(date(nextFreeAt)),
-      AiText(:final balance) => l10n.weeklyPaid(balance ?? 0),
-      AiNoCredits(:final nextFreeAt) =>
-        l10n.weeklyNoCredits(nextFreeAt == null ? '' : date(nextFreeAt)),
-      AiError(:final failure) => switch (failure) {
-          AiFailure.signedOut => l10n.weeklyNeedsAccount,
-          AiFailure.offline => l10n.weeklyErrorOffline,
-          AiFailure.busy => l10n.weeklyErrorBusy,
-          AiFailure.refused => l10n.weeklyErrorRefused,
-          AiFailure.failed => l10n.weeklyErrorFailed,
-        },
-    };
-  }
+  /// One line under the button when something went wrong.
+  String? _status(AppLocalizations l10n) => switch (_failure) {
+    null => null,
+    OnDeviceAiFailure.busy => l10n.weeklyErrorBusy,
+    OnDeviceAiFailure.refused => l10n.weeklyErrorRefused,
+    OnDeviceAiFailure.language => l10n.weeklyUnavailableLanguage,
+    OnDeviceAiFailure.unsupported || OnDeviceAiFailure.failed => l10n.weeklyErrorFailed,
+  };
 
   Future<String> _buildFacts() async {
     final l10n = AppLocalizations.of(context);
@@ -148,7 +148,7 @@ class _WeeklySummaryCardState extends ConsumerState<WeeklySummaryCard> {
     final activities = await ref.read(activityRepositoryProvider).getRange(w.start, w.end);
     final calisthenics = await ref.read(calisthenicsRepositoryProvider).getRange(w.start, w.end);
     final therapies = await ref.read(therapyRepositoryProvider).getRange(w.start, w.end);
-    return WeeklySummaryFacts.build(
+    return WeeklySummaryFacts.digest(
       endKey: end,
       logs: logs,
       sorenessChecks: checks,
@@ -168,25 +168,43 @@ class _WeeklySummaryCardState extends ConsumerState<WeeklySummaryCard> {
     setState(() => _showFacts = !_showFacts);
   }
 
+  /// Writes on the phone. A small model can slip: state a number the log
+  /// doesn't have, or soften a possible crash into something vaguer. Such a
+  /// draft is thrown away and written once more, and never shown if it
+  /// slips again.
   Future<void> _write() async {
-    final language = Localizations.localeOf(context).languageCode;
+    final language = _language;
     setState(() {
       _busy = true;
       _copied = false;
     });
     final facts = await _buildFacts();
-    final result = await ref.read(aiGenerateServiceProvider).generate(
-          task: AiGenerateService.weeklyTask,
-          language: const {'es', 'en', 'zh'}.contains(language) ? language : 'en',
-          facts: facts,
-        );
+    final ai = ref.read(onDeviceAiProvider);
+    OnDeviceAiResult result = const OnDeviceAiError(OnDeviceAiFailure.failed);
+    for (var attempt = 0; attempt < 2; attempt++) {
+      result = await ai.write(
+        instructions: WeeklySummaryPrompt.instructions(language),
+        prompt: WeeklySummaryPrompt.prompt(facts),
+        language: language,
+      );
+      if (result is! OnDeviceAiText) break;
+      if (WeeklySummaryPrompt.numbersAreFromFacts(result.text, facts) &&
+          WeeklySummaryPrompt.namesCrash(result.text, facts, language)) {
+        break;
+      }
+      result = const OnDeviceAiError(OnDeviceAiFailure.refused);
+    }
     if (!mounted) return;
     setState(() {
       _facts = facts;
       _busy = false;
-      _result = result;
-      if (result is AiText) _text = result.text;
+      switch (result) {
+        case OnDeviceAiText(:final text):
+          _text = text;
+          _failure = null;
+        case OnDeviceAiError(:final failure):
+          _failure = failure;
+      }
     });
-    if (result is AiText && !result.free) ref.invalidate(aiCreditBalanceProvider);
   }
 }

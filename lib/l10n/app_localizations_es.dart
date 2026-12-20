@@ -4456,7 +4456,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get weeklyCaption =>
-      'Un resumen breve de tus últimos 7 días, escrito por IA a partir de tu registro. Nunca cambia tus metas ni tus avisos. Uno es gratis cada semana; después usa 1 crédito.';
+      'Un resumen breve de tus últimos 7 días, escrito a partir de tu registro por Apple Intelligence en tu iPhone. Nada sale de tu teléfono y nunca cambia tus metas ni tus avisos.';
 
   @override
   String get weeklyButton => 'Escribir mi semana';
@@ -4465,11 +4465,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get weeklyAgain => 'Escribirlo de nuevo';
 
   @override
-  String get weeklyWhatsSent => '¿Qué se envía?';
+  String get weeklyWhatsSent => '¿Qué lee la IA?';
 
   @override
   String get weeklyWhatsSentNote =>
-      'Solo estas líneas salen de tu teléfono, para escribir el resumen con Claude (de Anthropic). Tu nombre y tus notas nunca se incluyen. Nuestro servidor no guarda nada, y Anthropic no las usa para entrenar sus modelos.';
+      'La IA lee solo estas líneas, en tu iPhone. Tu nombre y tus notas nunca se incluyen, y nada se envía a ningún lado.';
 
   @override
   String get weeklyNeedsAccount =>
@@ -4505,14 +4505,26 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get weeklyErrorBusy =>
-      'La IA está ocupada en este momento. No se usó nada; inténtalo de nuevo en un rato.';
+      'La IA está ocupada en este momento. Inténtalo de nuevo en un rato.';
 
   @override
   String get weeklyErrorRefused =>
-      'La IA no pudo escribir este resumen. No se usó nada.';
+      'La IA no pudo escribir este resumen. Inténtalo de nuevo, u otro día.';
 
   @override
-  String get weeklyErrorFailed => 'Algo falló. No se usó nada.';
+  String get weeklyErrorFailed => 'Algo falló. Inténtalo de nuevo.';
+
+  @override
+  String get weeklyUnavailableNotEnabled =>
+      'Activa Apple Intelligence en Ajustes de iOS → Apple Intelligence y Siri para usarlo.';
+
+  @override
+  String get weeklyUnavailableNotReady =>
+      'Apple Intelligence todavía se está preparando en este iPhone. Inténtalo más tarde.';
+
+  @override
+  String get weeklyUnavailableLanguage =>
+      'Apple Intelligence todavía no escribe en este idioma.';
 
   @override
   String get settingsTabContrastTitle => 'Alto contraste';

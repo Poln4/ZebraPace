@@ -7426,7 +7426,7 @@ abstract class AppLocalizations {
   /// No description provided for @weeklyCaption.
   ///
   /// In en, this message translates to:
-  /// **'A short summary of your last 7 days, written by AI from your log. It never changes your goals or warnings. One is free each week; after that it uses 1 credit.'**
+  /// **'A short summary of your last 7 days, written from your log by Apple Intelligence on your iPhone. Nothing leaves your phone, and it never changes your goals or warnings.'**
   String get weeklyCaption;
 
   /// No description provided for @weeklyButton.
@@ -7444,13 +7444,13 @@ abstract class AppLocalizations {
   /// No description provided for @weeklyWhatsSent.
   ///
   /// In en, this message translates to:
-  /// **'What gets sent?'**
+  /// **'What does the AI read?'**
   String get weeklyWhatsSent;
 
   /// No description provided for @weeklyWhatsSentNote.
   ///
   /// In en, this message translates to:
-  /// **'Only these lines leave your phone, to write the summary with Claude (by Anthropic). Your name and notes are never included. Our server keeps nothing, and Anthropic doesn\'t use them to train its models.'**
+  /// **'The AI reads only these lines, on your iPhone. Your name and notes are never included, and nothing is sent anywhere.'**
   String get weeklyWhatsSentNote;
 
   /// No description provided for @weeklyNeedsAccount.
@@ -7504,20 +7504,38 @@ abstract class AppLocalizations {
   /// No description provided for @weeklyErrorBusy.
   ///
   /// In en, this message translates to:
-  /// **'The AI is busy right now. Nothing was used; try again in a moment.'**
+  /// **'The AI is busy right now. Try again in a moment.'**
   String get weeklyErrorBusy;
 
   /// No description provided for @weeklyErrorRefused.
   ///
   /// In en, this message translates to:
-  /// **'The AI couldn\'t write this summary. Nothing was used.'**
+  /// **'The AI couldn\'t write this summary. Try again, or another day.'**
   String get weeklyErrorRefused;
 
   /// No description provided for @weeklyErrorFailed.
   ///
   /// In en, this message translates to:
-  /// **'Something went wrong. Nothing was used.'**
+  /// **'Something went wrong. Try again.'**
   String get weeklyErrorFailed;
+
+  /// No description provided for @weeklyUnavailableNotEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on Apple Intelligence in iOS Settings → Apple Intelligence & Siri to use this.'**
+  String get weeklyUnavailableNotEnabled;
+
+  /// No description provided for @weeklyUnavailableNotReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Apple Intelligence is still getting ready on this iPhone. Try again later.'**
+  String get weeklyUnavailableNotReady;
+
+  /// No description provided for @weeklyUnavailableLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Apple Intelligence can\'t write in this language yet.'**
+  String get weeklyUnavailableLanguage;
 
   /// No description provided for @settingsTabContrastTitle.
   ///

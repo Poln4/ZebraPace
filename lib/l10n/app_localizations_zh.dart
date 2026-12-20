@@ -4160,7 +4160,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get weeklyCaption =>
-      '根據你的紀錄，由 AI 寫成最近 7 天的簡短摘要。它不會改變你的目標或提醒。每週一次免費，之後每次使用 1 點點數。';
+      '由 iPhone 上的 Apple Intelligence 根據你的紀錄，寫成最近 7 天的簡短摘要。資料不會離開手機，也不會改變你的目標或提醒。';
 
   @override
   String get weeklyButton => '寫出我的一週';
@@ -4169,11 +4169,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get weeklyAgain => '重新寫一次';
 
   @override
-  String get weeklyWhatsSent => '會傳送什麼？';
+  String get weeklyWhatsSent => 'AI 會讀取什麼？';
 
   @override
   String get weeklyWhatsSentNote =>
-      '只有這幾行會離開你的手機，用來透過 Claude（Anthropic 開發）寫出摘要。絕不包含你的名字和筆記。我們的伺服器不保存任何內容，Anthropic 也不會用它們來訓練模型。';
+      'AI 只在你的 iPhone 上讀取這幾行。絕不包含你的名字和筆記，也不會傳送到任何地方。';
 
   @override
   String get weeklyNeedsAccount => '請在「雲端同步」登入後使用。你的紀錄仍留在手機上。';
@@ -4206,13 +4206,24 @@ class AppLocalizationsZh extends AppLocalizations {
   String get weeklyErrorOffline => '無法連線。沒有使用任何額度。';
 
   @override
-  String get weeklyErrorBusy => 'AI 目前忙碌中。沒有使用任何額度，請稍後再試。';
+  String get weeklyErrorBusy => 'AI 目前忙碌中，請稍後再試。';
 
   @override
-  String get weeklyErrorRefused => 'AI 無法寫出這份摘要。沒有使用任何額度。';
+  String get weeklyErrorRefused => 'AI 無法寫出這份摘要。請再試一次，或改天再試。';
 
   @override
-  String get weeklyErrorFailed => '發生問題。沒有使用任何額度。';
+  String get weeklyErrorFailed => '發生問題，請再試一次。';
+
+  @override
+  String get weeklyUnavailableNotEnabled =>
+      '請在 iOS「設定」→「Apple Intelligence 與 Siri」開啟 Apple Intelligence 後使用。';
+
+  @override
+  String get weeklyUnavailableNotReady =>
+      '這支 iPhone 上的 Apple Intelligence 仍在準備中，請稍後再試。';
+
+  @override
+  String get weeklyUnavailableLanguage => 'Apple Intelligence 目前還不支援這個語言。';
 
   @override
   String get settingsTabContrastTitle => '高對比';

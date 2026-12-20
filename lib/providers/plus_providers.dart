@@ -116,7 +116,8 @@ final consumablePackagesProvider =
   return ref.watch(revenueCatServiceProvider).consumablePackages();
 });
 
-/// Cloud AI (ai-generate Edge Function): the weekly summary today.
+/// Cloud AI (ai-generate Edge Function). No screen uses it yet: the weekly
+/// summary runs on the phone (ai_providers.dart). Kept for a cloud option.
 final aiGenerateServiceProvider = Provider<AiGenerateService>(
   (ref) => AiGenerateService(ref.watch(supabaseClientProvider)),
 );

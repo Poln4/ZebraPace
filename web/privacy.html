@@ -82,14 +82,15 @@
   <!-- ================= ENGLISH ================= -->
   <section id="en" lang="en">
     <h1>Privacy Policy</h1>
-    <p class="meta">Effective November 20, 2026</p>
+    <p class="meta">Effective December 4, 2026</p>
 
     <div class="summary">
       <strong>The short version</strong>
       <ul>
         <li>Your health log lives on your device. We don't have a copy.</li>
-        <li>Apple Health and Health Connect data is read to pre-fill your log. It stays on your device, except a daily total you choose to share when you join a challenge. The only thing ZebraPace writes back is the body weight you type in.</li>
+        <li>Apple Health and Health Connect data is read to pre-fill your log. It stays on your device, except a daily total you choose to share when you join a challenge. The only things ZebraPace writes back are the body weight you type in and your day's water total.</li>
         <li>If you turn it on, ZebraUp on the same phone can read part of your log. Nothing leaves the phone.</li>
+        <li>On iPhones with Apple Intelligence, the AI weekly summary is written on your phone. Nothing is sent anywhere.</li>
         <li>An account is optional. If you create one, we store your email, and, if you join a challenge, the daily figures you share with that group.</li>
         <li>No ads, no analytics, no tracking, and we never sell data. Crash reports are anonymous.</li>
       </ul>
@@ -104,15 +105,16 @@
     <p>Device backups are turned off on Android, so your log isn't copied to Google Drive.</p>
 
     <h2>Apple Health and Health Connect</h2>
-    <p>If you choose to connect them, ZebraPace <strong>reads</strong> steps, workouts, active energy, heart rate, resting heart rate, heart rate variability (HRV) and sleep. On Android, Health Connect also provides each workout's distance and total calories. We use this data only to:</p>
+    <p>If you choose to connect them, ZebraPace <strong>reads</strong> steps, workouts, active energy, heart rate, resting heart rate, heart rate variability (HRV), sleep and water. On Android, Health Connect also provides each workout's distance and total calories. We use this data only to:</p>
     <ul>
       <li>pre-fill your daily step count, and last night's sleep time and sleeping heart rate,</li>
       <li>suggest workouts for you to review and add to your log,</li>
       <li>show heart-rate ranges and energy estimates in your own insights,</li>
-      <li>show your resting heart rate and HRV next to your own usual, so you can see how recovered you are.</li>
+      <li>show your resting heart rate and HRV next to your own usual, so you can see how recovered you are,</li>
+      <li>show the water other apps logged today under your hydration bar (it isn't added to your total, so nothing counts twice).</li>
     </ul>
     <p>If you turn on pacing alerts, ZebraPace also reads <strong>today's step total in the background</strong>, about every 15 minutes on Android and when iOS wakes the app, to tell you when you reach your step goal or pass your caution line. Nothing else is read in the background, nothing is written, and the total stays on your device. Turning pacing alerts off stops these background reads.</p>
-    <p>The only thing ZebraPace writes to Apple Health or Health Connect is the body weight you type into the app, so your other health apps see it too. Correcting a day's weight replaces the one ZebraPace saved for that day; readings from a scale or another app are never changed. You can turn off this permission on its own in iOS Settings → Health or in Health Connect. Data read from them stays on your device, with one exception you opt into: if you join a steps, sleep or activity challenge, that day's total is shared with the challenge group (see Challenges below). It is never sent to any third party, and never used for advertising, marketing or data brokering. ZebraPace's use of information received from Health Connect follows the <a href="https://support.google.com/googleplay/android-developer/answer/9888170">Health Connect Permissions policy</a>, including its Limited Use requirements. You can withdraw access at any time in iOS Settings → Health, or in Health Connect on Android.</p>
+    <p>ZebraPace <strong>writes</strong> only two things to Apple Health or Health Connect, so your other health apps see them too: the body weight you type into the app, and each day's water total from your hydration log (drinks are counted by how much they hydrate, so a coffee counts a little less than the same amount of water). Correcting a day's weight or changing that day's drinks replaces what ZebraPace saved for that day; readings from a scale or another app are never changed. You can turn off these permissions on their own in iOS Settings → Health or in Health Connect. Data read from them stays on your device, with one exception you opt into: if you join a steps, sleep or activity challenge, that day's total is shared with the challenge group (see Challenges below). It is never sent to any third party, and never used for advertising, marketing or data brokering. ZebraPace's use of information received from Health Connect follows the <a href="https://support.google.com/googleplay/android-developer/answer/9888170">Health Connect Permissions policy</a>, including its Limited Use requirements. You can withdraw access at any time in iOS Settings → Health, or in Health Connect on Android.</p>
 
     <h2>Optional account</h2>
     <p>You can use ZebraPace without an account. If you sign in, your email address is stored by our backend provider, <a href="https://supabase.com/privacy">Supabase</a>, so we can send you sign-in links. Your health log is <strong>not</strong> uploaded.</p>
@@ -127,6 +129,10 @@
     </ul>
     <p>The app tells you this before you join or create a challenge. Nothing else from your log is uploaded.</p>
     <p>Only members of that challenge can see these entries. Other users cannot browse challenges they haven't joined.</p>
+
+    <h2>AI weekly summary (optional)</h2>
+    <p>On an iPhone with Apple Intelligence turned on, Insights → Overview can write a short summary of your last 7 days. It's written by Apple's on-device model, on your iPhone: <strong>nothing is sent to us, to Apple or to anyone else</strong>, and no account is needed. Before you tap <strong>Write my week</strong>, “What does the AI read?” shows the exact lines the model reads: how many days you logged, your rest and flare days, your busiest and quietest days and average steps, how your body and mood felt in words, your sleep range, the names of your sessions, and whether a soreness check looked like a possible crash. Your name and notes are never included. The summary stays on the screen and isn't saved.</p>
+    <p>The summary is written by AI. It is information only and never changes your goals or warnings.</p>
 
     <h2>Weather</h2>
     <p>To compare symptoms with weather, the place name you type is sent to <a href="https://open-meteo.com/en/terms">Open-Meteo</a> to look up its coordinates. Those coordinates and a date range are then sent to fetch historical weather. No account, name or health data is sent with these requests.</p>
@@ -145,6 +151,10 @@
 
     <h2>Reminders and alerts</h2>
     <p>Reminders and pacing alerts are created on your device and shown by your phone's own notification system. No server is involved, and they never include numbers or health details, because they can appear on your lock screen. They're all off until you turn one on.</p>
+    <p>The check-in reminder has buttons to log how your body feels without opening the app. That answer is saved on your device only, like any check-in.</p>
+
+    <h2>Widget (optional)</h2>
+    <p>If you add the ZebraPace widget to your Home Screen or Lock Screen, it shows today's steps, your step goal and caution line, and a short status such as “Rest day”. To do that, ZebraPace keeps those few values in storage on your device that only its own widget can read. Nothing is uploaded. A Lock Screen widget can be seen by anyone who sees your phone, so only add it there if that's fine for you. Removing the widget stops it showing.</p>
 
     <h2>Sharing with ZebraUp (optional)</h2>
     <p>ZebraUp is another app by the same developer. If you turn on <strong>Settings → ZebraUp → Share with ZebraUp</strong>, ZebraPace keeps a copy of your last 30 days of steps, Rest and Flare days, soreness checks that looked like a crash/PEM pattern, resting heart rate, HRV and logged activity minutes where ZebraUp on the same phone can read it. On iPhone this is a shared folder only our two apps can open; on Android, ZebraPace checks that the app asking is ZebraUp, signed by us, and refuses every other app. Nothing is uploaded, and ZebraUp cannot change your ZebraPace data. Turning sharing off deletes the shared copy. What ZebraUp does with this data is covered by ZebraUp's own privacy policy.</p>
@@ -175,14 +185,15 @@
   <!-- ================= ESPAÑOL ================= -->
   <section id="es" lang="es">
     <h1>Política de privacidad</h1>
-    <p class="meta">Vigente desde el 20 de noviembre de 2026</p>
+    <p class="meta">Vigente desde el 4 de diciembre de 2026</p>
 
     <div class="summary">
       <strong>En resumen</strong>
       <ul>
         <li>Tu registro de salud vive en tu dispositivo. Nosotros no tenemos una copia.</li>
-        <li>Los datos de Apple Salud y Health Connect se leen para prellenar tu registro. Se quedan en tu dispositivo, salvo un total diario que eliges compartir al unirte a un reto. Lo único que ZebraPace escribe de vuelta es el peso que ingresas.</li>
+        <li>Los datos de Apple Salud y Health Connect se leen para prellenar tu registro. Se quedan en tu dispositivo, salvo un total diario que eliges compartir al unirte a un reto. Lo único que ZebraPace escribe de vuelta es el peso que ingresas y el total de agua del día.</li>
         <li>Si lo activas, ZebraUp en el mismo teléfono puede leer parte de tu registro. Nada sale del teléfono.</li>
+        <li>En iPhones con Apple Intelligence, el resumen semanal con IA se escribe en tu teléfono. No se envía nada a ningún lado.</li>
         <li>La cuenta es opcional. Si creas una, guardamos tu email y, si te unes a un reto, las cifras diarias que compartes con ese grupo.</li>
         <li>Sin anuncios, sin analítica, sin rastreo, y nunca vendemos datos. Los reportes de errores son anónimos.</li>
       </ul>
@@ -197,15 +208,16 @@
     <p>En Android, las copias de seguridad del dispositivo están desactivadas, así que tu registro no se copia a Google Drive.</p>
 
     <h2>Apple Salud y Health Connect</h2>
-    <p>Si decides conectarlos, ZebraPace <strong>lee</strong> pasos, entrenamientos, energía activa, frecuencia cardíaca, frecuencia cardíaca en reposo, variabilidad de la frecuencia cardíaca (VFC) y sueño. En Android, Health Connect también entrega la distancia y las calorías totales de cada entrenamiento. Usamos estos datos solo para:</p>
+    <p>Si decides conectarlos, ZebraPace <strong>lee</strong> pasos, entrenamientos, energía activa, frecuencia cardíaca, frecuencia cardíaca en reposo, variabilidad de la frecuencia cardíaca (VFC), sueño y agua. En Android, Health Connect también entrega la distancia y las calorías totales de cada entrenamiento. Usamos estos datos solo para:</p>
     <ul>
       <li>prellenar tus pasos del día, y las horas de sueño y la frecuencia cardíaca de anoche,</li>
       <li>sugerirte entrenamientos para que los revises y los agregues a tu registro,</li>
       <li>mostrar rangos de frecuencia cardíaca y estimaciones de energía en tus propios análisis,</li>
-      <li>mostrar tu frecuencia cardíaca en reposo y tu VFC junto a tus valores habituales, para que veas qué tan recuperado/a estás.</li>
+      <li>mostrar tu frecuencia cardíaca en reposo y tu VFC junto a tus valores habituales, para que veas qué tan recuperado/a estás,</li>
+      <li>mostrar bajo tu barra de hidratación el agua que otras apps registraron hoy (no se suma a tu total, así nada cuenta dos veces).</li>
     </ul>
     <p>Si activas las alertas de ritmo, ZebraPace también lee <strong>el total de pasos de hoy en segundo plano</strong>, cerca de cada 15 minutos en Android y cuando iOS activa la app, para avisarte cuando llegas a tu meta de pasos o pasas tu línea de precaución. No se lee nada más en segundo plano, no se escribe nada y el total se queda en tu dispositivo. Al desactivar las alertas de ritmo, estas lecturas se detienen.</p>
-    <p>Lo único que ZebraPace escribe en Apple Salud o Health Connect es el peso que ingresas en la app, para que tus otras apps de salud también lo vean. Si corriges el peso de un día, se reemplaza el que ZebraPace guardó ese día; nunca cambia lo que registró una báscula u otra app. Puedes desactivar solo este permiso en Ajustes de iOS → Salud o en Health Connect. Los datos que lee se quedan en tu dispositivo, con una excepción que tú eliges: si te unes a un reto de pasos, sueño o actividad, el total del día se comparte con el grupo del reto (ver Retos más abajo). Nunca se envían a terceros, y nunca se usan para publicidad, marketing ni venta de datos. El uso que hace ZebraPace de la información de Health Connect cumple la <a href="https://support.google.com/googleplay/android-developer/answer/9888170">política de permisos de Health Connect</a>, incluidos sus requisitos de uso limitado. Puedes retirar el acceso cuando quieras en Ajustes de iOS → Salud, o en Health Connect en Android.</p>
+    <p>ZebraPace <strong>escribe</strong> solo dos cosas en Apple Salud o Health Connect, para que tus otras apps de salud también las vean: el peso que ingresas en la app y el total de agua de cada día según tu registro de hidratación (cada bebida cuenta según cuánto hidrata, así que un café cuenta un poco menos que la misma cantidad de agua). Si corriges el peso de un día o cambias las bebidas de ese día, se reemplaza lo que ZebraPace guardó ese día; nunca cambia lo que registró una báscula u otra app. Puedes desactivar estos permisos por separado en Ajustes de iOS → Salud o en Health Connect. Los datos que lee se quedan en tu dispositivo, con una excepción que tú eliges: si te unes a un reto de pasos, sueño o actividad, el total del día se comparte con el grupo del reto (ver Retos más abajo). Nunca se envían a terceros, y nunca se usan para publicidad, marketing ni venta de datos. El uso que hace ZebraPace de la información de Health Connect cumple la <a href="https://support.google.com/googleplay/android-developer/answer/9888170">política de permisos de Health Connect</a>, incluidos sus requisitos de uso limitado. Puedes retirar el acceso cuando quieras en Ajustes de iOS → Salud, o en Health Connect en Android.</p>
 
     <h2>Cuenta opcional</h2>
     <p>Puedes usar ZebraPace sin cuenta. Si inicias sesión, tu email queda guardado en nuestro proveedor de backend, <a href="https://supabase.com/privacy">Supabase</a>, para poder enviarte enlaces de acceso. Tu registro de salud <strong>no</strong> se sube.</p>
@@ -220,6 +232,10 @@
     </ul>
     <p>La app te lo explica antes de que te unas o crees un reto. Nada más de tu registro se sube.</p>
     <p>Solo los miembros de ese reto pueden ver estos datos. Nadie puede explorar retos a los que no se ha unido.</p>
+
+    <h2>Resumen semanal con IA (opcional)</h2>
+    <p>En un iPhone con Apple Intelligence activado, Estadísticas → Resumen puede escribir un resumen corto de tus últimos 7 días. Lo escribe el modelo de Apple que funciona dentro de tu iPhone: <strong>no se envía nada a nosotros, a Apple ni a nadie más</strong>, y no necesitas cuenta. Antes de tocar <strong>Escribir mi semana</strong>, «¿Qué lee la IA?» muestra exactamente las líneas que lee el modelo: cuántos días registraste, tus días de descanso y de crisis, tus días con más y menos pasos y tu promedio, cómo se sintieron tu cuerpo y tu ánimo en palabras, el rango de tu sueño, los nombres de tus sesiones y si una revisión de dolor muscular pareció una posible crisis. Nunca se incluyen tu nombre ni tus notas. El resumen queda en la pantalla y no se guarda.</p>
+    <p>El resumen lo escribe una IA. Es solo información y nunca cambia tus metas ni tus avisos.</p>
 
     <h2>Clima</h2>
     <p>Para comparar tus síntomas con el clima, el nombre del lugar que escribes se envía a <a href="https://open-meteo.com/en/terms">Open-Meteo</a> para obtener sus coordenadas. Luego esas coordenadas y un rango de fechas se envían para obtener el clima histórico. Estas solicitudes no incluyen tu cuenta, tu nombre ni datos de salud.</p>
@@ -238,6 +254,10 @@
 
     <h2>Recordatorios y alertas</h2>
     <p>Los recordatorios y las alertas de ritmo se crean en tu dispositivo y los muestra el sistema de notificaciones de tu teléfono. No pasan por ningún servidor, y nunca incluyen números ni detalles de salud, porque pueden aparecer en la pantalla bloqueada. Todos vienen desactivados hasta que actives uno.</p>
+    <p>El recordatorio de registro tiene botones para anotar cómo se siente tu cuerpo sin abrir la app. Esa respuesta se guarda solo en tu dispositivo, como cualquier registro.</p>
+
+    <h2>Widget (opcional)</h2>
+    <p>Si agregas el widget de ZebraPace a tu pantalla de inicio o a la pantalla bloqueada, muestra los pasos de hoy, tu meta y tu línea de precaución, y un estado corto como «Día de descanso». Para eso, ZebraPace guarda esos pocos valores en un espacio de tu dispositivo que solo su propio widget puede leer. No se sube nada. Un widget en la pantalla bloqueada lo puede ver cualquiera que vea tu teléfono, así que agrégalo ahí solo si te parece bien. Al quitar el widget, deja de mostrarse.</p>
 
     <h2>Compartir con ZebraUp (opcional)</h2>
     <p>ZebraUp es otra app de la misma desarrolladora. Si activas <strong>Ajustes → ZebraUp → Compartir con ZebraUp</strong>, ZebraPace deja una copia de tus últimos 30 días de pasos, días de Descanso y de Brote, revisiones de dolor que parecían un patrón de crisis/PEM, frecuencia cardíaca en reposo, VFC y minutos de actividad registrados donde ZebraUp, en el mismo teléfono, puede leerla. En iPhone es una carpeta compartida que solo nuestras dos apps pueden abrir; en Android, ZebraPace comprueba que quien la pide es ZebraUp firmada por nosotros y rechaza a cualquier otra app. No se sube nada a internet, y ZebraUp no puede cambiar tus datos de ZebraPace. Al desactivar la opción se borra la copia compartida. Lo que ZebraUp hace con estos datos está en su propia política de privacidad.</p>
@@ -268,14 +288,15 @@
   <!-- ================= 中文（繁體） ================= -->
   <section id="zh" lang="zh-Hant">
     <h1>隱私權政策</h1>
-    <p class="meta">自 2026 年 11 月 20 日起生效</p>
+    <p class="meta">自 2026 年 12 月 4 日起生效</p>
 
     <div class="summary">
       <strong>重點摘要</strong>
       <ul>
         <li>你的健康紀錄存放在你的裝置上，我們沒有任何副本。</li>
-        <li>來自 Apple 健康與 Health Connect 的資料會被讀取，用來預先填入你的紀錄。這些資料留在你的裝置上，唯一的例外是你加入挑戰時選擇分享的每日總數。ZebraPace 唯一寫回的資料是你輸入的體重。</li>
+        <li>來自 Apple 健康與 Health Connect 的資料會被讀取，用來預先填入你的紀錄。這些資料留在你的裝置上，唯一的例外是你加入挑戰時選擇分享的每日總數。ZebraPace 只會寫回你輸入的體重，以及當天的飲水總量。</li>
         <li>如果你開啟分享，同一支手機上的 ZebraUp 可以讀取部分紀錄，資料不會離開手機。</li>
+        <li>在支援 Apple Intelligence 的 iPhone 上，AI 每週摘要會直接在你的手機上撰寫，不會傳送到任何地方。</li>
         <li>帳號是選用的。如果你建立帳號，我們會儲存你的電子郵件；如果你加入挑戰，也會儲存你與該群組分享的每日數字。</li>
         <li>沒有廣告、沒有分析工具、沒有追蹤，我們也絕不販售資料。當機回報是匿名的。</li>
       </ul>
@@ -290,15 +311,16 @@
     <p>在 Android 上，裝置備份功能已關閉，你的紀錄不會被複製到 Google 雲端硬碟。</p>
 
     <h2>Apple 健康與 Health Connect</h2>
-    <p>如果你選擇連接，ZebraPace 會<strong>讀取</strong>步數、體能訓練、活動能量、心率、靜止心率、心率變異度（HRV）與睡眠。在 Android 上，Health Connect 也會提供每次訓練的距離與總消耗熱量。我們只將這些資料用於：</p>
+    <p>如果你選擇連接，ZebraPace 會<strong>讀取</strong>步數、體能訓練、活動能量、心率、靜止心率、心率變異度（HRV）、睡眠與飲水。在 Android 上，Health Connect 也會提供每次訓練的距離與總消耗熱量。我們只將這些資料用於：</p>
     <ul>
       <li>預先填入你每天的步數，以及昨晚的睡眠時間與睡眠心率；</li>
       <li>建議體能訓練，讓你檢視後加入紀錄；</li>
       <li>在你自己的分析中顯示心率範圍與能量估算；</li>
-      <li>將你的靜止心率與 HRV 和你平常的數值並列顯示，讓你看出自己的恢復狀況。</li>
+      <li>將你的靜止心率與 HRV 和你平常的數值並列顯示，讓你看出自己的恢復狀況；</li>
+      <li>在你的飲水進度條下方顯示其他 App 今天紀錄的飲水量（不會加進你的總量，所以不會重複計算）。</li>
     </ul>
     <p>如果你開啟步調警示，ZebraPace 也會<strong>在背景讀取今天的步數總和</strong>（Android 大約每 15 分鐘一次，iOS 則在系統喚醒 App 時），在你達到步數目標或超過警戒線時通知你。背景中不會讀取其他資料，也不會寫入任何資料，步數總和會留在你的裝置上。關閉步調警示後，背景讀取就會停止。</p>
-    <p>ZebraPace 唯一寫入 Apple 健康或 Health Connect 的資料，是你在 App 中輸入的體重，讓你的其他健康 App 也能看到。修正某天的體重時，會取代 ZebraPace 當天存入的那一筆；體重計或其他 App 的紀錄絕不會被更動。你可以在 iOS「設定」→「健康」或 Health Connect 中單獨關閉這項權限。讀取的資料只留在你的裝置上，只有一個由你選擇的例外：如果你加入步數、睡眠或活動挑戰，當天的總數會分享給挑戰群組（見下方「挑戰」）。這些資料絕不傳送給任何第三方，也絕不用於廣告、行銷或資料買賣。ZebraPace 對 Health Connect 資料的使用遵守 <a href="https://support.google.com/googleplay/android-developer/answer/9888170">Health Connect 權限政策</a>，包括其有限使用規定。你可以隨時在 iOS「設定」→「健康」或 Android 的 Health Connect 中撤銷存取權。</p>
+    <p>ZebraPace 只會<strong>寫入</strong>兩種資料到 Apple 健康或 Health Connect，讓你的其他健康 App 也能看到：你在 App 中輸入的體重，以及根據你的飲水紀錄算出的每日飲水總量（每種飲料依補水程度計算，所以一杯咖啡算得比同量的水少一點）。修正某天的體重或更改當天的飲料時，會取代 ZebraPace 當天存入的資料；體重計或其他 App 的紀錄絕不會被更動。你可以在 iOS「設定」→「健康」或 Health Connect 中分別關閉這些權限。讀取的資料只留在你的裝置上，只有一個由你選擇的例外：如果你加入步數、睡眠或活動挑戰，當天的總數會分享給挑戰群組（見下方「挑戰」）。這些資料絕不傳送給任何第三方，也絕不用於廣告、行銷或資料買賣。ZebraPace 對 Health Connect 資料的使用遵守 <a href="https://support.google.com/googleplay/android-developer/answer/9888170">Health Connect 權限政策</a>，包括其有限使用規定。你可以隨時在 iOS「設定」→「健康」或 Android 的 Health Connect 中撤銷存取權。</p>
 
     <h2>選用帳號</h2>
     <p>你不需要帳號也能使用 ZebraPace。如果你登入，你的電子郵件會儲存在我們的後端服務供應商 <a href="https://supabase.com/privacy">Supabase</a>，以便寄送登入連結給你。你的健康紀錄<strong>不會</strong>被上傳。</p>
@@ -313,6 +335,10 @@
     </ul>
     <p>在你加入或建立挑戰之前，App 會先說明這些內容。你紀錄中的其他資料都不會被上傳。</p>
     <p>只有該挑戰的成員能看到這些資料，其他使用者無法瀏覽他們沒有加入的挑戰。</p>
+
+    <h2>AI 每週摘要（選用）</h2>
+    <p>在開啟 Apple Intelligence 的 iPhone 上，「洞察」→「概覽」可以為你最近 7 天寫一段簡短摘要。摘要由 Apple 在你 iPhone 上執行的模型撰寫：<strong>不會傳送任何資料給我們、Apple 或任何人</strong>，也不需要帳號。點選<strong>寫出我的一週</strong>之前，「AI 會讀取什麼？」會列出模型讀取的確切內容：你紀錄了幾天、休息日與發作日、步數最多與最少的日子和平均步數、以文字描述的身體與心情感受、睡眠範圍、活動名稱，以及是否有痠痛檢查看起來像可能的崩潰。絕不包含你的名字或筆記。摘要只顯示在畫面上，不會被儲存。</p>
+    <p>摘要由 AI 撰寫，僅供參考，絕不會更改你的目標或警示。</p>
 
     <h2>天氣</h2>
     <p>為了比較症狀與天氣，你輸入的地名會傳送給 <a href="https://open-meteo.com/en/terms">Open-Meteo</a> 以查詢座標，接著再傳送座標與日期範圍以取得歷史天氣。這些請求不包含你的帳號、姓名或健康資料。</p>
@@ -331,6 +357,10 @@
 
     <h2>提醒與警示</h2>
     <p>提醒與步調警示都在你的裝置上產生，由手機本身的通知系統顯示，不經過任何伺服器。因為可能出現在鎖定畫面上，通知不會包含數字或健康細節。全部預設關閉，直到你開啟其中一項。</p>
+    <p>紀錄提醒上有按鈕，不必開啟 App 就能記下身體感受。這個回答和其他紀錄一樣，只儲存在你的裝置上。</p>
+
+    <h2>小工具（選用）</h2>
+    <p>如果你把 ZebraPace 小工具加到主畫面或鎖定畫面，它會顯示今天的步數、你的步數目標與警戒線，以及簡短狀態（例如「休息日」）。為此，ZebraPace 會把這幾個數值存放在你裝置上只有它自己的小工具能讀取的空間，不會上傳任何資料。鎖定畫面上的小工具任何看到你手機的人都看得到，所以請只在你覺得沒關係時才加到那裡。移除小工具後就不會再顯示。</p>
 
     <h2>與 ZebraUp 分享（選用）</h2>
     <p>ZebraUp 是同一位開發者的另一個 App。如果你開啟「<strong>設定 → ZebraUp → 與 ZebraUp 分享</strong>」，ZebraPace 會把你最近 30 天的步數、休息日與發作日、較符合崩潰／PEM 模式的痠痛檢查、靜止心率、HRV 和已紀錄的活動分鐘數存成一份副本，讓同一支手機上的 ZebraUp 讀取。在 iPhone 上，這是只有我們兩個 App 能開啟的共用資料夾；在 Android 上，ZebraPace 會確認提出請求的是由我們簽署的 ZebraUp，並拒絕其他所有 App。資料不會上傳，ZebraUp 也無法更改你的 ZebraPace 資料。關閉分享後，共用副本會被刪除。ZebraUp 如何使用這些資料，請見 ZebraUp 自己的隱私權政策。</p>

@@ -98,4 +98,61 @@ void main() {
       expect((AiGenerateService.parse(200, {'text': '  '}) as AiError).failure, AiFailure.failed);
     });
   });
+
+  group('digest for the on-device model', () {
+    // The sample week also used to try the real model (2026-12-04).
+    const logs = [
+      DailyLog(id: '1', date: '2026-11-28', steps: 3120, bodyFeeling: BodyFeeling.manageable,
+          mentalState: MentalState.good, sleepHours: 7.5, restingHeartRate: 64),
+      DailyLog(id: '2', date: '2026-11-29', isRestDay: true, steps: 980, bodyFeeling: BodyFeeling.achy,
+          mentalState: MentalState.okay, sleepHours: 9),
+      DailyLog(id: '3', date: '2026-11-30', steps: 4410, bodyFeeling: BodyFeeling.manageable,
+          mentalState: MentalState.okay, sleepHours: 6.5, restingHeartRate: 66),
+      DailyLog(id: '4', date: '2026-12-01', steps: 5230, bodyFeeling: BodyFeeling.achy,
+          mentalState: MentalState.low, sleepHours: 6, restingHeartRate: 71),
+      DailyLog(id: '5', date: '2026-12-02', isFlareDay: true, steps: 640, bodyFeeling: BodyFeeling.severe,
+          mentalState: MentalState.low, sleepHours: 10),
+      DailyLog(id: '6', date: '2026-12-04', steps: 2100, bodyFeeling: BodyFeeling.manageable,
+          mentalState: MentalState.good, sleepHours: 8, restingHeartRate: 65),
+    ];
+    String digest() => WeeklySummaryFacts.digest(
+          endKey: '2026-12-04',
+          logs: logs,
+          sorenessChecks: const [
+            SorenessCheck(id: 's', date: '2026-12-02', onset: SorenessOnset.oneDayAfter,
+                spread: SorenessSpread.widespread, trend: SorenessTrend.worse,
+                verdict: 'possible_crash', verdictLabel: 'x'),
+          ],
+          activities: const [
+            Activity(id: 'a', date: '2026-11-28', activityName: 'Physio', durationMin: 45),
+            Activity(id: 'b', date: '2026-11-30', activityName: 'Walking', durationMin: 20),
+          ],
+          calisthenics: const [],
+          therapies: const [],
+          exerciseLabel: (c) => c.exercise.name,
+        );
+
+    test('counts, ranges and feelings in words; weekdays, not dates', () {
+      expect(
+        digest(),
+        'Days logged: 6 of 7.\n'
+        'Rest days: 1 (Sunday).\n'
+        'Flare days: 1 (Wednesday).\n'
+        'Steps: the busiest day was Tuesday and the quietest was Wednesday; about 2747 a day on days with steps.\n'
+        'How the body felt: mostly hard; hardest on Wednesday.\n'
+        'Mood: mostly manageable; hardest on Tuesday and Wednesday.\n'
+        'Sleep: between 6 and 10 hours a night.\n'
+        'Sessions: Physio, Walking.\n'
+        'Soreness check: looked like a possible crash on Wednesday.',
+      );
+    });
+
+    test('an empty week says only that', () {
+      expect(
+        WeeklySummaryFacts.digest(endKey: '2026-12-04', logs: const [], sorenessChecks: const [],
+            activities: const [], calisthenics: const [], therapies: const [], exerciseLabel: (c) => ''),
+        'Days logged: 0 of 7.',
+      );
+    });
+  });
 }

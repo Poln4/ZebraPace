@@ -1,4 +1,7 @@
 import Flutter
+#if canImport(FoundationModels)
+  import FoundationModels
+#endif
 import flutter_local_notifications
 import HealthKit
 import UIKit
@@ -53,6 +56,28 @@ import WidgetKit
         }
         TodayWidgetStore.save(json: json)
         result(nil)
+      }
+    }
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "OnDeviceAI") {
+      let channel = FlutterMethodChannel(
+        name: OnDeviceAI.channelName, binaryMessenger: registrar.messenger())
+      channel.setMethodCallHandler { call, result in
+        let args = call.arguments as? [String: Any] ?? [:]
+        let language = args["language"] as? String ?? "en"
+        switch call.method {
+        case "availability":
+          result(OnDeviceAI.availability(language: language))
+        case "write":
+          guard let instructions = args["instructions"] as? String,
+            let prompt = args["prompt"] as? String
+          else {
+            result(FlutterError(code: "failed", message: "bad_args", details: nil))
+            return
+          }
+          OnDeviceAI.write(instructions: instructions, prompt: prompt, result: result)
+        default:
+          result(FlutterMethodNotImplemented)
+        }
       }
     }
     if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "SharedContainer") {
@@ -327,4 +352,94 @@ enum TodayWidgetStore {
       save(json: text)
     }
   }
+}
+
+/// Apple's on-device language model (iOS 26+, Apple Intelligence devices).
+/// Used for the weekly summary: the facts and the text never leave the
+/// phone. Dart owns the instructions (weekly_summary_prompt.dart).
+enum OnDeviceAI {
+  static let channelName = "zebrapace/ai"
+
+  static func locale(for language: String) -> Locale {
+    switch language {
+    case "es": return Locale(identifier: "es-419")
+    case "zh": return Locale(identifier: "zh-Hant-TW")
+    default: return Locale(identifier: "en-US")
+    }
+  }
+
+  /// available | deviceNotEligible | notEnabled | notReady | language | unsupported
+  static func availability(language: String) -> String {
+    #if canImport(FoundationModels)
+      if #available(iOS 26.0, *) {
+        let model = SystemLanguageModel.default
+        switch model.availability {
+        case .available:
+          return model.supportsLocale(locale(for: language)) ? "available" : "language"
+        case .unavailable(.deviceNotEligible): return "deviceNotEligible"
+        case .unavailable(.appleIntelligenceNotEnabled): return "notEnabled"
+        case .unavailable(.modelNotReady): return "notReady"
+        case .unavailable: return "unsupported"
+        }
+      }
+    #endif
+    return "unsupported"
+  }
+
+  /// Answers with the text, or a FlutterError whose code is
+  /// refused | busy | language | unsupported | failed.
+  static func write(instructions: String, prompt: String, result: @escaping FlutterResult) {
+    #if canImport(FoundationModels)
+      if #available(iOS 26.0, *) {
+        Task {
+          var text: String?
+          var code = "failed"
+          do {
+            let session = LanguageModelSession(instructions: instructions)
+            let response = try await session.respond(
+              to: prompt,
+              options: GenerationOptions(temperature: 0.3, maximumResponseTokens: 600))
+            let trimmed = response.content.trimmingCharacters(in: .whitespacesAndNewlines)
+            if !trimmed.isEmpty { text = trimmed }
+          } catch {
+            code = errorCode(error)
+          }
+          let answer = text
+          let failure = code
+          await MainActor.run {
+            if let answer {
+              result(answer)
+            } else {
+              result(FlutterError(code: failure, message: nil, details: nil))
+            }
+          }
+        }
+        return
+      }
+    #endif
+    result(FlutterError(code: "unsupported", message: nil, details: nil))
+  }
+
+  #if canImport(FoundationModels)
+    @available(iOS 26.0, *)
+    static func errorCode(_ error: Error) -> String {
+      if #available(iOS 27.0, *), let e = error as? LanguageModelError {
+        switch e {
+        case .guardrailViolation, .refusal: return "refused"
+        case .rateLimited, .timeout: return "busy"
+        case .unsupportedLanguageOrLocale: return "language"
+        default: return "failed"
+        }
+      }
+      if let e = error as? LanguageModelSession.GenerationError {
+        switch e {
+        case .guardrailViolation, .refusal: return "refused"
+        case .rateLimited, .concurrentRequests: return "busy"
+        case .unsupportedLanguageOrLocale: return "language"
+        default: return "failed"
+        }
+      }
+      return "failed"
+    }
+  #endif
 }

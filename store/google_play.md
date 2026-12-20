@@ -31,9 +31,11 @@ PACE YOUR DAY
 • Rest days and flare days never drag down your averages or break a streak
 • Resting heart rate and HRV shown next to your own usual, plus a stand test and blood pressure from your cuff
 • A low-energy view that shows only the essentials
+• A home screen widget with today's steps against your goal and caution line
 
 LOG WHAT MATTERS, AS OFTEN AS YOU LIKE
 • Mood and body check-ins through the day
+• Log how your body feels straight from the check-in reminder
 • Sleep, water, protein, supplements and weight
 • Activities, calisthenics progressions with a comfort score, therapies, braces and injuries
 • A quick check to tell ordinary muscle soreness from a possible PEM crash
@@ -45,7 +47,7 @@ SEE YOUR PATTERNS
 • A PDF summary to take to your doctor or physical therapist
 
 HEALTH CONNECT (OPTIONAL)
-Connect Health Connect to fill in steps, sleep, workouts, heart rate, resting heart rate and HRV automatically. The only thing ZebraPace writes back is the weight you type in. Everything can also be entered by hand.
+Connect Health Connect to fill in steps, sleep, workouts, heart rate, resting heart rate and HRV automatically. ZebraPace writes back only the weight you type in and your daily water total. Everything can also be entered by hand.
 
 CHALLENGES WITH FRIENDS (OPTIONAL)
 Steps, sleep, activity, logging or weight challenges where each person scores against their own daily goal, so different bodies can take part fairly.
@@ -57,7 +59,7 @@ PRIVATE BY DESIGN
 • Export or delete all your data at any time
 • An account is optional and only used for challenges
 
-Available in English, Spanish and Traditional Chinese.
+Light, dark and high contrast looks. Available in English, Spanish and Traditional Chinese.
 
 ZebraPace is a self-tracking tool, not a medical device. It does not diagnose or treat any condition and does not replace your doctor, physical therapist or other care providers.
 ```
@@ -88,9 +90,11 @@ DOSIFICA TU DÍA
 • Los días de descanso y de crisis nunca bajan tus promedios ni rompen una racha
 • Frecuencia cardíaca en reposo y VFC junto a tus valores habituales, además de una prueba de pie y la presión arterial de tu manguito
 • Una vista para días de poca energía que muestra solo lo esencial
+• Un widget para la pantalla principal con tus pasos de hoy frente a tu meta y tu línea de precaución
 
 REGISTRA LO QUE IMPORTA, LAS VECES QUE QUIERAS
 • Check-ins de ánimo y cuerpo durante el día
+• Anota cómo se siente tu cuerpo directo desde el recordatorio de registro
 • Sueño, agua, proteína, suplementos y peso
 • Actividades, progresiones de calistenia con nivel de comodidad, terapias, ortesis y lesiones
 • Una revisión rápida para distinguir el dolor muscular común de una posible crisis de PEM
@@ -102,7 +106,7 @@ DESCUBRE TUS PATRONES
 • Un resumen en PDF para llevar a tu médico o kinesiólogo
 
 HEALTH CONNECT (OPCIONAL)
-Conecta Health Connect para completar automáticamente pasos, sueño, entrenamientos, frecuencia cardíaca, frecuencia cardíaca en reposo y VFC. Lo único que ZebraPace escribe de vuelta es el peso que ingresas. Todo se puede ingresar también a mano.
+Conecta Health Connect para completar automáticamente pasos, sueño, entrenamientos, frecuencia cardíaca, frecuencia cardíaca en reposo y VFC. ZebraPace solo escribe de vuelta el peso que ingresas y tu total diario de agua. Todo se puede ingresar también a mano.
 
 RETOS CON AMIGOS (OPCIONAL)
 Retos de pasos, sueño, actividad, registro o peso en los que cada persona suma puntos según su propia meta diaria, para que cuerpos distintos participen en igualdad.
@@ -114,7 +118,7 @@ PRIVADA POR DISEÑO
 • Exporta o borra todos tus datos cuando quieras
 • La cuenta es opcional y solo sirve para los retos
 
-Disponible en español, inglés y chino tradicional.
+Apariencia clara, oscura y de alto contraste. Disponible en español, inglés y chino tradicional.
 
 ZebraPace es una herramienta de autorregistro, no un dispositivo médico. No diagnostica ni trata ninguna condición y no reemplaza a tu médico, kinesiólogo ni a otros profesionales que te acompañan.
 ```
@@ -145,9 +149,11 @@ ZebraPace 幫助患有埃勒斯-當洛斯症候群（EDS/HSD）、運動後不�
 • 休息日與發作日絕不會拉低你的平均值或中斷紀錄
 • 靜止心率與心率變異度（HRV）和你平常的數值並列顯示，另有站立測試與壓脈帶血壓紀錄
 • 低能量日檢視只顯示最必要的項目
+• 主畫面小工具，顯示今天的步數與你的目標和警戒線
 
 記錄重要的事，想記幾次都可以
 • 一天中隨時記錄心情與身體狀態
+• 直接從紀錄提醒記下身體感受
 • 睡眠、飲水、蛋白質、補充品與體重
 • 活動、附舒適度評分的徒手訓練進階、治療、護具與受傷
 • 快速檢查，幫你分辨一般肌肉痠痛與可能的 PEM 崩潰
@@ -159,7 +165,7 @@ ZebraPace 幫助患有埃勒斯-當洛斯症候群（EDS/HSD）、運動後不�
 • 可帶給醫師或物理治療師的 PDF 摘要
 
 HEALTH CONNECT（選用）
-連接 Health Connect，即可自動填入步數、睡眠、體能訓練、心率、靜止心率與 HRV。ZebraPace 唯一寫回的資料是你輸入的體重。所有資料也都可以手動輸入。
+連接 Health Connect，即可自動填入步數、睡眠、體能訓練、心率、靜止心率與 HRV。ZebraPace 只會寫回你輸入的體重與每日飲水總量。所有資料也都可以手動輸入。
 
 和朋友一起挑戰（選用）
 步數、睡眠、活動、記錄或體重挑戰，每個人都是和自己的每日目標比較，讓不同的身體都能公平參與。
@@ -171,7 +177,7 @@ HEALTH CONNECT（選用）
 • 隨時匯出或刪除你的所有資料
 • 帳號是選用的，只用於挑戰
 
-提供英文、西班牙文與繁體中文版本。
+提供淺色、深色與高對比外觀。提供英文、西班牙文與繁體中文版本。
 
 ZebraPace 是自我追蹤工具，不是醫療器材。它不會診斷或治療任何疾病，也無法取代你的醫師、物理治療師或其他照護人員。
 ```
@@ -188,12 +194,12 @@ If Play asks anyway, the only thing a reviewer meets is a local password they ch
 
 ## App content → Health apps declaration (Health Connect permissions)
 
-Review language is English. One justification per permission. All are reads except WRITE_WEIGHT (added in build 6).
+Review language is English. One justification per permission. All are reads except WRITE_WEIGHT (added in build 6) and WRITE_HYDRATION (added in build 15). **For 1.1.2 (15):** replace the general description with the one below, and add READ_HYDRATION and WRITE_HYDRATION. Play rejects the release while a Health Connect permission in the manifest is undeclared.
 
 **General description of the app's health features**
 
 ```
-ZebraPace is an energy-pacing and symptom tracker for people with Ehlers-Danlos syndrome, post-exertional malaise (PEM) and dysautonomia, where doing too much on a good day can cause a crash days later. Health Connect data is read only to pre-fill the user's own log and to adjust the user's suggested daily step range. The only data written back is the body weight the user types into the app. It is stored on the device, never sold, never used for advertising, and never sent to third parties. The only exception is user-initiated: if the user joins an optional challenge with friends, that day's total (for example steps or sleep hours) and whether they met their goal are shared with that challenge group.
+ZebraPace is an energy-pacing and symptom tracker for people with Ehlers-Danlos syndrome, post-exertional malaise (PEM) and dysautonomia, where doing too much on a good day can cause a crash days later. Health Connect data is read only to pre-fill the user's own log and to adjust the user's suggested daily step range. The only data written back is the body weight the user types into the app and the day's water total from the user's own hydration log. It is stored on the device, never sold, never used for advertising, and never sent to third parties. The only exception is user-initiated: if the user joins an optional challenge with friends, that day's total (for example steps or sleep hours) and whether they met their goal are shared with that challenge group.
 ```
 
 **READ_STEPS**
@@ -256,6 +262,18 @@ Pre-fills last night's sleep duration, REM and deep sleep minutes, and sleeping 
 When the user types their body weight into ZebraPace, it is saved to Health Connect so their other health apps see it too. Only that weight is written. Correcting a day's weight replaces the record ZebraPace wrote for that day; records from scales or other apps are never changed or deleted.
 ```
 
+**READ_HYDRATION** (added in build 15)
+
+```
+Shows how much water the user's other apps logged today, under the hydration bar in ZebraPace, so the user sees their whole intake. It is shown as a separate line and not added to the user's ZebraPace total, so nothing is counted twice. Hydration matters for people with dysautonomia, who are often advised to drink more to ease dizziness on standing.
+```
+
+**WRITE_HYDRATION** (added in build 15)
+
+```
+When the user logs drinks in ZebraPace, the day's water total is saved to Health Connect so their other health apps see it too. Each drink counts by how much it hydrates (for example, coffee counts a little less than water). ZebraPace writes one record per day and replaces it when the user adds, edits or deletes a drink; records from other apps are never changed or deleted.
+```
+
 **READ_HEALTH_DATA_IN_BACKGROUND** (added in build 9)
 
 ```
@@ -283,6 +301,8 @@ Data types (all: Collected = yes, Shared = no, processed ephemerally = no):
 
 Not collected: the health log itself (it stays on the device) and Health Connect data other than the challenge totals above.
 
+The AI weekly summary from 1.1.2 is iPhone-only (Apple's on-device model), so nothing changes here. Water written to Health Connect stays on the device.
+
 "Shared = no": Supabase, Resend and Open-Meteo process data on our behalf (service providers), and challenge values go to the group only because the user joins it (a user-initiated transfer the user expects). Play counts neither as sharing.
 
 Deletion: tick both "in-app" and "request via URL".
@@ -295,6 +315,41 @@ Deletion: tick both "in-app" and "request via URL".
 - Target audience: **18 and over**
 - Content rating: answer the questionnaire honestly (no violence, no user-generated public content; challenge names/display names are visible only inside a private group)
 - News app: No · COVID-19 app: No · Government app: No · Financial features: None
+
+---
+
+## Release notes — 1.1.2 (15)
+
+Test and release → Closed testing → Create release → upload `build/app/outputs/bundle/release/app-release.aab` → **Release notes**. Paste the whole block; Play splits it by language tag (500 characters each; these are 301 / 328 / 118).
+
+```
+<en-US>
+New in this version:
+• Home screen widget: today's steps against your goal and caution line.
+• Log how your body feels straight from the check-in reminder.
+• Dark mode and high contrast: Settings → Appearance.
+• Water is saved to Health Connect; water other apps logged shows under your hydration bar.
+</en-US>
+<es-419>
+Novedades:
+• Widget para la pantalla principal: tus pasos de hoy frente a tu meta y tu línea de precaución.
+• Anota cómo se siente tu cuerpo desde el recordatorio de registro.
+• Modo oscuro y alto contraste: Ajustes → Apariencia.
+• El agua se guarda en Health Connect; el agua de otras apps aparece bajo tu barra de hidratación.
+</es-419>
+<zh-TW>
+本版本新增：
+• 主畫面小工具：今天的步數與你的目標和警戒線。
+• 直接從紀錄提醒記下身體感受。
+• 深色模式與高對比：設定 → 外觀。
+• 飲水量會存入 Health Connect；其他 App 紀錄的飲水量會顯示在飲水進度條下方。
+</zh-TW>
+```
+
+**Before rolling out, in App content:**
+- **Health apps declaration:** update the general description and add READ_HYDRATION and WRITE_HYDRATION (texts above). Play rejects the release otherwise.
+- **Data safety:** no changes.
+- **Privacy policy:** the page at the URL above must already describe the water writing. It's updated in `web/privacy.html` and on zebra-site (`pace/privacy/`); deploy both first.
 
 ---
 

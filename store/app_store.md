@@ -50,14 +50,15 @@ Answer honestly; Apple works out the rating from the answers.
 
 ---
 
-## Version 1.1.0 → Prepare for Submission
+## Version 1.1.2 → Prepare for Submission
 
 Shared across languages:
 
 - **Support URL:** `https://zebras.paulinavl.com/support/`
 - **Marketing URL:** `https://zebras.paulinavl.com/pace/`
 - **Copyright:** `2026 Paulina Valenzuela Lagos`
-- **Build:** 13 (1.1.0). 1.0.0 is approved and closed, so first create version 1.1.0 (App Store tab → "+" next to iOS App). Upload `build/ios/ipa/ZebraPace.ipa` with Transporter, wait for it to finish processing, then pick it here.
+- **Build:** 15 (1.1.2). 1.1.0 and 1.1.1 are closed, so first create version 1.1.2 (App Store tab → "+" next to iOS App, or rename the open 1.1.0 draft to 1.1.2). Upload the new `build/ios/ipa/ZebraPace.ipa` with Transporter, wait for it to finish processing, then pick it here. Don't upload `build/ios/ipa-1.1.1/`: that's the older build 14.
+- **What's New in This Version:** per language, under "What's New — 1.1.2" below. It covers everything since 1.0.0, because 1.1.0 and 1.1.1 never reached the App Store.
 - **Version release:** "Manually release this version", so it doesn't go live while you're asleep.
 - **Screenshots:** 6.9" iPhone (1320 × 2868) is required. One set per language if you have them; otherwise the English set is used everywhere. The iPad is not needed unless the app is marked for iPad.
 
@@ -70,9 +71,15 @@ Shared across languages:
 ```
 No account is needed. On first launch the app asks you to set a local password of your choice (at least 4 characters); it only protects data on the device and can be anything, for example 1234.
 
-Apple Health is optional: Settings → Apple Health → Connect. ZebraPace reads steps, workouts, active energy, heart rate, resting heart rate, HRV and sleep to pre-fill the log, and writes only the body weight the user types in (Vitals → Body metrics → Save). Everything works without Health too, by typing values in.
+Apple Health is optional: Settings → Apple Health → Connect. ZebraPace reads steps, workouts, active energy, heart rate, resting heart rate, HRV, sleep and water to pre-fill the log. It writes only two things: the body weight the user types in (Vitals → Body metrics → Save) and the day's water total from the hydration log (Vitals → Hydration). Water that other apps logged is shown under the hydration bar but not added, so nothing counts twice. Everything works without Health too, by typing values in.
+
+Widgets: touch and hold the Home Screen or Lock Screen → Edit → Add Widget → ZebraPace. They show today's steps against the user's own goal and caution line.
+
+Check-in reminder buttons: Settings → Reminders & alerts → turn on the quick check-in reminder. When it arrives, touch and hold it to log how the body feels (Achy / Manageable / Good) without opening the app.
 
 The optional Together tab (challenges with friends) signs in with any email address via a one-time code sent by email.
+
+AI weekly summary (Insights → Overview → "Your week in words"): runs entirely on the iPhone with Apple's on-device model (Foundation Models framework, iOS 26+, Apple Intelligence devices). Nothing is sent to any server and no account is needed. "What does the AI read?" shows the exact lines the model reads. On devices without Apple Intelligence the card is hidden; with Apple Intelligence turned off it says how to turn it on. The summary is display only and never changes goals or warnings.
 
 This version has no in-app purchases. The Zebras+ insight features are free for everyone in this version: longer ranges in Insights (6 months, 1 year, All), Insights → Patterns → "Your pattern over months", Insights → Overview → "Compare periods" and Insights → Records → "Physio report" (a two-page PDF). Settings → Zebras+ says they are free for now. They need some logged history to show results; with an empty log they say how much is needed.
 
@@ -117,6 +124,7 @@ PACE YOUR DAY
 • Rest days and flare days never drag down your averages or break a streak
 • A quick check that tells ordinary muscle soreness from a possible PEM crash, and eases today's step range when it's the second
 • A low-energy view that shows only the essentials
+• Home Screen and Lock Screen widgets with today's steps against your goal and caution line
 
 FOLLOW YOUR OWN TRAINING PLAN
 • Put your physio's routine into sessions, exercises and the small steps between them
@@ -131,6 +139,7 @@ AUTONOMIC SIGNALS
 
 LOG WHAT MATTERS, AS OFTEN AS YOU LIKE
 • Mood and body check-ins through the day
+• Log how your body feels straight from the check-in reminder
 • Sleep (including REM, deep sleep and nightmares), water, protein, supplements and weight
 • Activities, calisthenics progressions with a comfort score, therapies, braces and injuries
 
@@ -139,9 +148,10 @@ SEE YOUR PATTERNS
 • Effort (heart rate) against symptoms, and air pressure against pain
 • Monthly summaries and stripes that count every kind of day you showed up for yourself, rest included
 • A PDF summary to take to your doctor or physical therapist
+• On iPhones with Apple Intelligence: a short summary of your week in plain words, written on your iPhone
 
 APPLE HEALTH (OPTIONAL)
-Connect Apple Health to fill in steps, sleep, workouts, heart rate, resting heart rate and HRV automatically. The only thing ZebraPace writes back is the weight you type in. Everything can also be entered by hand.
+Connect Apple Health to fill in steps, sleep, workouts, heart rate, resting heart rate and HRV automatically. ZebraPace writes back only the weight you type in and your daily water total. Everything can also be entered by hand.
 
 CHALLENGES WITH FRIENDS (OPTIONAL)
 Steps, sleep, activity, logging or weight challenges where each person scores against their own daily goal, so different bodies can take part fairly.
@@ -153,7 +163,7 @@ PRIVATE BY DESIGN
 • Export or delete all your data at any time
 • An account is optional and only used for challenges
 
-Available in English, Spanish and Traditional Chinese.
+Light, dark and high contrast looks. Available in English, Spanish and Traditional Chinese.
 
 ZebraPace is a self-tracking tool, not a medical device. It does not diagnose or treat any condition and does not replace your doctor, physical therapist or other care providers.
 ```
@@ -196,6 +206,7 @@ DOSIFICA TU DÍA
 • Los días de descanso y de crisis nunca bajan tus promedios ni rompen una racha
 • Una revisión rápida que distingue el dolor muscular común de una posible crisis de PEM, y suaviza el rango de pasos del día cuando es lo segundo
 • Una vista para días de poca energía que muestra solo lo esencial
+• Widgets para la pantalla de inicio y la pantalla bloqueada con tus pasos de hoy frente a tu meta y tu línea de precaución
 
 SIGUE TU PROPIO PLAN DE ENTRENAMIENTO
 • Arma la rutina de tu kinesiólogo en sesiones, ejercicios y los pequeños pasos entre ellos
@@ -210,6 +221,7 @@ SEÑALES AUTONÓMICAS
 
 REGISTRA LO QUE IMPORTA, LAS VECES QUE QUIERAS
 • Check-ins de ánimo y cuerpo durante el día
+• Anota cómo se siente tu cuerpo directo desde el recordatorio de registro
 • Sueño (incluidos REM, sueño profundo y pesadillas), agua, proteína, suplementos y peso
 • Actividades, progresiones de calistenia con nivel de comodidad, terapias, ortesis y lesiones
 
@@ -218,9 +230,10 @@ DESCUBRE TUS PATRONES
 • Esfuerzo (frecuencia cardíaca) frente a síntomas, y presión atmosférica frente a dolor
 • Resúmenes mensuales y rayas que cuentan cada tipo de día en que te cuidaste, descanso incluido
 • Un resumen en PDF para llevar a tu médico o kinesiólogo
+• En iPhones con Apple Intelligence: un resumen breve de tu semana en palabras simples, escrito en tu iPhone
 
 APPLE SALUD (OPCIONAL)
-Conecta Apple Salud para completar automáticamente pasos, sueño, entrenamientos, frecuencia cardíaca, frecuencia cardíaca en reposo y VFC. Lo único que ZebraPace escribe de vuelta es el peso que ingresas. Todo se puede ingresar también a mano.
+Conecta Apple Salud para completar automáticamente pasos, sueño, entrenamientos, frecuencia cardíaca, frecuencia cardíaca en reposo y VFC. ZebraPace solo escribe de vuelta el peso que ingresas y tu total diario de agua. Todo se puede ingresar también a mano.
 
 RETOS CON AMIGOS (OPCIONAL)
 Retos de pasos, sueño, actividad, registro o peso en los que cada persona suma puntos según su propia meta diaria, para que cuerpos distintos participen en igualdad.
@@ -232,7 +245,7 @@ PRIVADA POR DISEÑO
 • Exporta o borra todos tus datos cuando quieras
 • La cuenta es opcional y solo sirve para los retos
 
-Disponible en español, inglés y chino tradicional.
+Apariencia clara, oscura y de alto contraste. Disponible en español, inglés y chino tradicional.
 
 ZebraPace es una herramienta de autorregistro, no un dispositivo médico. No diagnostica ni trata ninguna condición y no reemplaza a tu médico, kinesiólogo ni a otros profesionales que te acompañan.
 ```
@@ -275,6 +288,7 @@ ZebraPace 幫助患有埃勒斯-當洛斯症候群（EDS/HSD）、運動後不�
 • 休息日與發作日絕不會拉低你的平均值或中斷紀錄
 • 快速檢查，分辨一般肌肉痠痛與可能的 PEM 崩潰；若是後者，會放緩當天的步數範圍
 • 低能量日檢視只顯示最必要的項目
+• 主畫面與鎖定畫面小工具，顯示今天的步數與你的目標和警戒線
 
 跟著你自己的訓練計畫
 • 把物理治療師給你的運動整理成課程、動作，以及中間的小步驟
@@ -289,6 +303,7 @@ ZebraPace 幫助患有埃勒斯-當洛斯症候群（EDS/HSD）、運動後不�
 
 記錄重要的事，想記幾次都可以
 • 一天中隨時記錄心情與身體狀態
+• 直接從紀錄提醒記下身體感受
 • 睡眠（包括快速動眼期、深層睡眠與惡夢）、飲水、蛋白質、補充品與體重
 • 活動、附舒適度評分的徒手訓練進階、治療、護具與受傷
 
@@ -297,9 +312,10 @@ ZebraPace 幫助患有埃勒斯-當洛斯症候群（EDS/HSD）、運動後不�
 • 運動強度（心率）與症狀的關係，以及氣壓與疼痛的關係
 • 每月摘要，以及記錄你每一個照顧自己的日子（包括休息日）的條紋
 • 可帶給醫師或物理治療師的 PDF 摘要
+• 在支援 Apple Intelligence 的 iPhone 上：用簡單的文字回顧你的一週，直接在 iPhone 上撰寫
 
 Apple 健康（選用）
-連接 Apple 健康，即可自動填入步數、睡眠、體能訓練、心率、靜止心率與 HRV。ZebraPace 唯一寫回的資料是你輸入的體重。所有資料也都可以手動輸入。
+連接 Apple 健康，即可自動填入步數、睡眠、體能訓練、心率、靜止心率與 HRV。ZebraPace 只會寫回你輸入的體重與每日飲水總量。所有資料也都可以手動輸入。
 
 和朋友一起挑戰（選用）
 步數、睡眠、活動、記錄或體重挑戰，每個人都是和自己的每日目標比較，讓不同的身體都能公平參與。
@@ -311,7 +327,7 @@ Apple 健康（選用）
 • 隨時匯出或刪除你的所有資料
 • 帳號是選用的，只用於挑戰
 
-提供英文、西班牙文與繁體中文版本。
+提供淺色、深色與高對比外觀。提供英文、西班牙文與繁體中文版本。
 
 ZebraPace 是自我追蹤工具，不是醫療器材。它不會診斷或治療任何疾病，也無法取代你的醫師、物理治療師或其他照護人員。
 ```
@@ -337,7 +353,9 @@ Not collected:
 - **Location:** the place typed for weather is sent to Open-Meteo only to answer that request and isn't kept, so under Apple's definition it isn't collected. (Play's Data safety form is stricter, which is why Play lists it.)
 - **Apple Health data:** stays on the iPhone, except the challenge totals above.
 
-If Apple asks about Health data use in review: HealthKit data is never used for advertising or sold, and never stored in iCloud.
+**AI weekly summary (from 1.1.2):** nothing to declare. It runs on the iPhone with Apple's on-device model, so no data leaves the phone.
+
+If Apple asks about Health data use in review: HealthKit data is never used for advertising or sold, and never stored in iCloud. It leaves the phone only for challenge daily totals the user chooses to share. The AI weekly summary runs on the device.
 
 ---
 
@@ -346,8 +364,9 @@ If Apple asks about Health data use in review: HealthKit data is never used for 
 Accessibility labels say what the app supports in its main tasks, so only tick what you've tried on the iPhone yourself:
 
 - **Larger Text:** the app follows the iPhone's text size and has its own size setting on top. Tick it only after checking Vitals and Plan at the largest size with nothing cut off.
-- **VoiceOver, Voice Control, Sufficient Contrast, Differentiate Without Color, Reduced Motion:** not tested. Leave them unticked for now.
-- **Dark Interface:** No. The app has no dark mode.
+- **Dark Interface:** from 1.1.2, **Yes**: Settings → Appearance → Dark or Match phone. Tick it once you've looked through the main screens in dark on your own iPhone.
+- **Sufficient Contrast:** from 1.1.2 there's a high contrast mode (Settings → Appearance), which also turns on by itself with the iPhone's Increase Contrast. All text meets 7:1 in it, checked in the tests. Tick it after a look on your iPhone.
+- **VoiceOver, Voice Control, Differentiate Without Color, Reduced Motion:** not tested. Leave them unticked for now.
 - **Captions, Audio Descriptions:** don't apply (no video or audio).
 
 Leaving the section empty is allowed for now; Apple shows "not provided".
@@ -359,6 +378,98 @@ Leaving the section empty is allowed for now; Apple shows "not provided".
 In-App Events, Custom Product Pages, Product Page Optimization, Promo Codes, Game Center, Nominations: nothing to set up.
 
 In-App Purchases and Subscriptions: not in this submission. Build 12 sells nothing (Zebras+ is free for now: `PlusConstants.preview`). When the build that turns purchases on is ready, attach the Zebras+ subscriptions to that version, add the subscription terms (length, price, Terms of Use link) to the description, and say in the listing which features need Zebras+.
+
+---
+
+## What's New — 1.1.2
+
+App Store version page → "What's New in This Version", one per localization. Covers everything since 1.0.0.
+
+**English (U.S.)**
+```
+New in this version:
+• Widgets: today's steps against your goal and caution line, on your Home Screen or Lock Screen.
+• Log how your body feels straight from the check-in reminder, without opening the app.
+• Dark mode and a high contrast mode: Settings → Appearance.
+• Water is saved to Apple Health, and water other apps logged shows under your hydration bar.
+• Your week in words: on iPhones with Apple Intelligence, a short summary of your last 7 days (Insights → Overview), written on your iPhone. Nothing is sent anywhere.
+• Zebras+ insights, free for now: longer ranges (6 months, 1 year, All), your pattern over months, comparing periods, and a two-page physio report.
+• PDF summary: choose any period when exporting. Chinese now prints correctly.
+• Challenges: leave a challenge, and the creator can remove members.
+• Fixed: sign-in codes have 8 digits.
+```
+
+**Spanish (Mexico)**
+```
+Novedades:
+• Widgets: tus pasos de hoy frente a tu meta y tu línea de precaución, en la pantalla de inicio o la pantalla bloqueada.
+• Anota cómo se siente tu cuerpo directo desde el recordatorio de registro, sin abrir la app.
+• Modo oscuro y modo de alto contraste: Ajustes → Apariencia.
+• El agua se guarda en Apple Salud, y el agua que registraron otras apps aparece bajo tu barra de hidratación.
+• Tu semana en palabras: en iPhones con Apple Intelligence, un resumen breve de tus últimos 7 días (Estadísticas → Resumen), escrito en tu iPhone. No se envía nada.
+• Funciones de Zebras+, gratis por ahora: rangos más largos (6 meses, 1 año, Todo), tu patrón a lo largo de los meses, comparar períodos e informe para kinesiología de dos páginas.
+• Resumen en PDF: eliges cualquier período al exportar. El chino ahora se imprime bien.
+• Desafíos: puedes salir de uno y quien lo creó puede quitar miembros.
+• Corregido: los códigos de inicio de sesión tienen 8 dígitos.
+```
+
+**Chinese (Traditional)**
+```
+本版本新增：
+• 小工具：在主畫面或鎖定畫面查看今天的步數與你的目標和警戒線。
+• 直接從紀錄提醒記下身體感受，不必開啟 App。
+• 深色模式與高對比模式：設定 → 外觀。
+• 飲水量會存入 Apple 健康，其他 App 紀錄的飲水量會顯示在你的飲水進度條下方。
+• 用文字回顧你的一週：在支援 Apple Intelligence 的 iPhone 上，為你最近 7 天寫的簡短摘要（洞察 → 概覽），直接在 iPhone 上撰寫，不會傳送任何資料。
+• Zebras+ 功能，目前免費：更長的範圍（6 個月、1 年、全部）、你這幾個月的模式、比較期間，以及兩頁的物理治療報告。
+• PDF 摘要：匯出時可選擇任何期間；中文現在可以正確顯示。
+• 挑戰：可以退出挑戰，建立者可以移除成員。
+• 修正：登入驗證碼為 8 位數。
+```
+
+---
+
+## TestFlight — 1.1.2 (15) → Test Information → What to Test
+
+One per localization. Only what's new since build 14.
+
+**English (U.S.)**
+```
+New in this build:
+• Widgets: touch and hold the Home Screen or Lock Screen → Edit → Add Widget → ZebraPace. They show today's steps against your goal and caution line.
+• Quick log from the reminder: with the quick check-in reminder on (Settings → Reminders & alerts), touch and hold the reminder and tap Achy, Manageable or Good. That logs how your body feels without opening the app; mental state is left empty.
+• Appearance (Settings): Light, Dark or Match phone, plus High contrast.
+• Water: with Apple Health connected, your day's water total is saved to Health (Browse → Nutrition → Water). Water other apps logged today shows under your hydration bar and isn't added to yours.
+• Your week in words (Insights → Overview): on iPhones with Apple Intelligence (iPhone 15 Pro or newer, iOS 26+), a short summary of your last 7 days written by the iPhone itself. Free, no account, nothing leaves your phone. "What does the AI read?" shows the exact lines it reads. On other iPhones the card doesn't appear.
+
+Please check: the widget updates after you open the app and through the day; the reminder buttons log the right feeling (check Vitals & Fuel afterwards); nothing is hard to read in Dark or High contrast; the water total in Health matches the app after you add, edit or delete a drink; the weekly summary sounds right for your week, names a possible crash plainly if you had one, and tells you nothing that isn't in your log. Please copy any summary that sounds wrong or odd and send it to me.
+```
+
+**Spanish (Mexico)**
+```
+Novedades de esta versión:
+• Widgets: mantén presionada la pantalla de inicio o la pantalla bloqueada → Editar → Agregar widget → ZebraPace. Muestran tus pasos de hoy frente a tu meta y tu línea de precaución.
+• Registro rápido desde el recordatorio: con el recordatorio de registro rápido activado (Ajustes → Recordatorios y alertas), mantén presionado el recordatorio y toca Adolorida, Manejable o Bien. Así anotas cómo se siente tu cuerpo sin abrir la app; el estado mental queda vacío.
+• Apariencia (Ajustes): Clara, Oscura o Como el teléfono, además de Alto contraste.
+• Agua: con Apple Salud conectado, el total de agua del día se guarda en Salud (Explorar → Nutrición → Agua). El agua que otras apps registraron hoy aparece bajo tu barra de hidratación y no se suma a la tuya.
+• Tu semana en palabras (Estadísticas → Resumen): en iPhones con Apple Intelligence (iPhone 15 Pro o más nuevo, iOS 26 o más), un resumen breve de tus últimos 7 días escrito por el propio iPhone. Gratis, sin cuenta, nada sale de tu teléfono. «¿Qué lee la IA?» muestra exactamente las líneas que lee. En otros iPhone la tarjeta no aparece.
+
+Por favor revisa: que el widget se actualice al abrir la app y durante el día; que los botones del recordatorio anoten la sensación correcta (revisa Vitales y energía después); que nada cueste leerse en Oscura o Alto contraste; que el total de agua en Salud coincida con la app después de agregar, editar o borrar una bebida; que el resumen semanal suene fiel a tu semana, nombre con claridad una posible crisis si la tuviste y no diga nada que no esté en tu registro. Si algún resumen suena raro o equivocado, cópialo y envíamelo.
+```
+
+**Chinese (Traditional)**
+```
+本版本新增：
+• 小工具：在主畫面或鎖定畫面長按 → 編輯 → 加入小工具 → ZebraPace。顯示今天的步數與你的目標和警戒線。
+• 從提醒快速紀錄：開啟快速紀錄提醒（設定 → 提醒與警示）後，長按提醒並點選「痠痛」、「可承受」或「良好」，不必開啟 App 就能記下身體感受；心理狀態會留空。
+• 外觀（設定）：淺色、深色或跟隨手機，另有高對比。
+• 飲水：連接 Apple 健康後，當天的飲水總量會存入健康（瀏覽 → 營養 → 水）。其他 App 今天紀錄的飲水量會顯示在你的飲水進度條下方，不會加進你的總量。
+• 用文字回顧你的一週（洞察 → 概覽）：在支援 Apple Intelligence 的 iPhone（iPhone 15 Pro 或更新機型，iOS 26 以上）上，由 iPhone 本身為你最近 7 天寫的簡短摘要。免費、不需帳號，資料不會離開手機。「AI 會讀取什麼？」會列出它讀取的確切內容。其他 iPhone 不會顯示這張卡片。
+
+請幫忙確認：打開 App 後與一天當中小工具是否會更新；提醒上的按鈕是否記下正確的感受（之後到「生理數據與營養」查看）；深色或高對比下是否有難以閱讀的地方；新增、編輯或刪除飲品後，健康中的飲水總量是否與 App 一致；每週摘要是否符合你的一週、如果有可能的崩潰是否清楚說明，且沒有提到紀錄裡沒有的內容。如果摘要聽起來奇怪或有錯，請複製下來傳給我。
+```
+
+**App Privacy for 1.1.2:** no changes needed. Update the privacy policy page before submitting: it now covers the water writing, the on-device weekly summary and the widget.
 
 ---
 

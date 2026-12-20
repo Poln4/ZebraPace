@@ -4,49 +4,47 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:zebrapace_app/data/ai/on_device_ai.dart';
 import 'package:zebrapace_app/data/db/app_database.dart';
-import 'package:zebrapace_app/data/plus/ai_generate_service.dart';
 import 'package:zebrapace_app/l10n/app_localizations.dart';
 import 'package:zebrapace_app/presentation/screens/insights/widgets/weekly_summary_card.dart';
+import 'package:zebrapace_app/providers/ai_providers.dart';
 import 'package:zebrapace_app/providers/app_providers.dart';
-import 'package:zebrapace_app/providers/cloud_sync_providers.dart';
-import 'package:zebrapace_app/providers/plus_providers.dart';
 
-/// Records what would be sent and answers with a canned result.
-class _FakeAi implements AiGenerateService {
-  _FakeAi(this.answer);
+/// Records what the model would be given and answers in turn.
+class _FakeAi extends OnDeviceAi {
+  _FakeAi(this.status, this.answers) : super(isIOS: true);
 
-  final AiResult answer;
-  final sent = <Map<String, String>>[];
+  final OnDeviceAiAvailability status;
+  final List<OnDeviceAiResult> answers;
+  final calls = <Map<String, String>>[];
 
   @override
-  Future<AiResult> generate({required String task, required String language, required String facts}) async {
-    sent.add({'task': task, 'language': language, 'facts': facts});
-    return answer;
+  Future<OnDeviceAiAvailability> availability(String language) async => status;
+
+  @override
+  Future<OnDeviceAiResult> write({
+    required String instructions,
+    required String prompt,
+    required String language,
+  }) async {
+    calls.add({'instructions': instructions, 'prompt': prompt, 'language': language});
+    return answers[(calls.length - 1).clamp(0, answers.length - 1)];
   }
-
-  @override
-  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
-const _user = User(
-  id: 'u1',
-  appMetadata: {},
-  userMetadata: {},
-  aud: 'authenticated',
-  createdAt: '2026-12-01T00:00:00Z',
-);
-
-Future<_FakeAi> _pump(WidgetTester tester, {required bool signedIn, required AiResult answer}) async {
-  final ai = _FakeAi(answer);
+Future<_FakeAi> _pump(
+  WidgetTester tester, {
+  OnDeviceAiAvailability status = OnDeviceAiAvailability.available,
+  List<OnDeviceAiResult> answers = const [OnDeviceAiError(OnDeviceAiFailure.failed)],
+}) async {
+  final ai = _FakeAi(status, answers);
   final db = AppDatabase(NativeDatabase.memory());
   addTearDown(db.close);
   await tester.pumpWidget(ProviderScope(
     overrides: [
       appDatabaseProvider.overrideWithValue(db),
-      cloudUserProvider.overrideWithValue(signedIn ? _user : null),
-      aiGenerateServiceProvider.overrideWithValue(ai),
+      onDeviceAiProvider.overrideWithValue(ai),
       selectedDateProvider.overrideWith((ref) => '2026-12-03'),
     ],
     child: CupertinoApp(
@@ -68,41 +66,45 @@ Future<_FakeAi> _pump(WidgetTester tester, {required bool signedIn, required AiR
 void main() {
   setUpAll(() => initializeDateFormatting('en'));
 
-  testWidgets('signed out: explains why, no button', (tester) async {
-    await _pump(tester, signedIn: false, answer: const AiError(AiFailure.failed));
-    expect(find.textContaining('Sign in under Cloud sync'), findsOneWidget);
+  testWidgets('not offered where the model can\'t run (Android, web, older iPhones)', (tester) async {
+    await _pump(tester, status: OnDeviceAiAvailability.unsupported);
+    expect(find.text('✍️ Your week in words'), findsNothing);
+  });
+
+  testWidgets('Apple Intelligence off: says how to turn it on, no button', (tester) async {
+    await _pump(tester, status: OnDeviceAiAvailability.notEnabled);
+    expect(find.textContaining('Turn on Apple Intelligence'), findsOneWidget);
     expect(find.text('Write my week'), findsNothing);
   });
 
-  testWidgets('writes the week: sends facts only, shows the text and the free note', (tester) async {
-    final ai = await _pump(tester,
-        signedIn: true,
-        answer: AiText(text: 'You rested two days.', free: true, nextFreeAt: DateTime.utc(2026, 12, 7)));
+  testWidgets('writes the week on the phone from the facts, with the shared rules', (tester) async {
+    final ai = await _pump(tester, answers: const [OnDeviceAiText('You rested two days.')]);
     await tester.tap(find.text('Write my week'));
     await tester.pumpAndSettle();
 
-    expect(ai.sent, hasLength(1));
-    expect(ai.sent.single['task'], 'zebrapace_weekly');
-    expect(ai.sent.single['language'], 'en');
-    expect(ai.sent.single['facts'], startsWith('Week: 2026-11-27 to 2026-12-03'));
+    expect(ai.calls, hasLength(1));
+    expect(ai.calls.single['language'], 'en');
+    expect(ai.calls.single['prompt'], contains('Days logged: 0 of 7.'));
+    expect(ai.calls.single['instructions'], contains('Never suggest doing more'));
     expect(find.text('You rested two days.'), findsOneWidget);
-    expect(find.textContaining('Free this week. Next free summary:'), findsOneWidget);
     expect(find.text('Write it again'), findsOneWidget);
   });
 
-  testWidgets('no credits left: says when the next free one opens', (tester) async {
-    await _pump(tester, signedIn: true, answer: AiNoCredits(nextFreeAt: DateTime.utc(2026, 12, 7)));
+  testWidgets('a draft with a made-up number is written again, then never shown', (tester) async {
+    final ai = await _pump(tester, answers: const [OnDeviceAiText('You walked 12345 steps.')]);
     await tester.tap(find.text('Write my week'));
     await tester.pumpAndSettle();
-    expect(find.textContaining("This week's free summary is used"), findsOneWidget);
+    expect(ai.calls, hasLength(2));
+    expect(find.textContaining('12345'), findsNothing);
+    expect(find.textContaining("couldn't write this summary"), findsOneWidget);
   });
 
-  testWidgets('"What gets sent?" shows the exact lines before anything is sent', (tester) async {
-    final ai = await _pump(tester, signedIn: true, answer: const AiError(AiFailure.failed));
-    await tester.tap(find.text('What gets sent?'));
+  testWidgets('"What does the AI read?" shows the exact lines, before anything is written', (tester) async {
+    final ai = await _pump(tester);
+    await tester.tap(find.text('What does the AI read?'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('Week: 2026-11-27 to 2026-12-03'), findsOneWidget);
-    expect(find.textContaining('Our server keeps nothing'), findsOneWidget);
-    expect(ai.sent, isEmpty);
+    expect(find.textContaining('Days logged: 0 of 7.'), findsOneWidget);
+    expect(find.textContaining('nothing is sent anywhere'), findsOneWidget);
+    expect(ai.calls, isEmpty);
   });
 }
