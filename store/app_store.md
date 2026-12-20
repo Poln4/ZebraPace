@@ -57,7 +57,7 @@ Shared across languages:
 - **Support URL:** `https://zebras.paulinavl.com/support/`
 - **Marketing URL:** `https://zebras.paulinavl.com/pace/`
 - **Copyright:** `2026 Paulina Valenzuela Lagos`
-- **Build:** 15 (1.1.2). 1.1.0 and 1.1.1 are closed, so first create version 1.1.2 (App Store tab → "+" next to iOS App, or rename the open 1.1.0 draft to 1.1.2). Upload the new `build/ios/ipa/ZebraPace.ipa` with Transporter, wait for it to finish processing, then pick it here. Don't upload `build/ios/ipa-1.1.1/`: that's the older build 14.
+- **Build:** 17 (1.1.2). 1.1.0 and 1.1.1 are closed, so first create version 1.1.2 (App Store tab → "+" next to iOS App, or rename the open 1.1.0 draft to 1.1.2). Upload the new `build/ios/ipa/ZebraPace.ipa` with Transporter, wait for it to finish processing, then pick it here. Don't upload `build/ios/ipa-1.1.1/`: that's the older build 14. If builds 15 or 16 are already uploaded, pick 17 instead.
 - **What's New in This Version:** per language, under "What's New — 1.1.2" below. It covers everything since 1.0.0, because 1.1.0 and 1.1.1 never reached the App Store.
 - **Version release:** "Manually release this version", so it doesn't go live while you're asleep.
 - **Screenshots:** 6.9" iPhone (1320 × 2868) is required. One set per language if you have them; otherwise the English set is used everywhere. The iPad is not needed unless the app is marked for iPad.
@@ -393,6 +393,8 @@ New in this version:
 • Dark mode and a high contrast mode: Settings → Appearance.
 • Water is saved to Apple Health, and water other apps logged shows under your hydration bar.
 • Your week in words: on iPhones with Apple Intelligence, a short summary of your last 7 days (Insights → Overview), written on your iPhone. Nothing is sent anywhere.
+• Strength workouts from your Apple Watch can also be logged as calisthenics, with the heart rate filled in.
+• Insights shows how hard your workouts were in plain words: light, moderate or vigorous, compared with the period before.
 • Zebras+ insights, free for now: longer ranges (6 months, 1 year, All), your pattern over months, comparing periods, and a two-page physio report.
 • PDF summary: choose any period when exporting. Chinese now prints correctly.
 • Challenges: leave a challenge, and the creator can remove members.
@@ -407,6 +409,8 @@ Novedades:
 • Modo oscuro y modo de alto contraste: Ajustes → Apariencia.
 • El agua se guarda en Apple Salud, y el agua que registraron otras apps aparece bajo tu barra de hidratación.
 • Tu semana en palabras: en iPhones con Apple Intelligence, un resumen breve de tus últimos 7 días (Estadísticas → Resumen), escrito en tu iPhone. No se envía nada.
+• Los entrenamientos de fuerza del Apple Watch también se pueden registrar como calistenia, con el pulso ya anotado.
+• Estadísticas muestra qué tan intensos fueron tus entrenamientos en palabras simples: ligero, moderado o intenso, comparado con el período anterior.
 • Funciones de Zebras+, gratis por ahora: rangos más largos (6 meses, 1 año, Todo), tu patrón a lo largo de los meses, comparar períodos e informe para kinesiología de dos páginas.
 • Resumen en PDF: eliges cualquier período al exportar. El chino ahora se imprime bien.
 • Desafíos: puedes salir de uno y quien lo creó puede quitar miembros.
@@ -421,10 +425,45 @@ Novedades:
 • 深色模式與高對比模式：設定 → 外觀。
 • 飲水量會存入 Apple 健康，其他 App 紀錄的飲水量會顯示在你的飲水進度條下方。
 • 用文字回顧你的一週：在支援 Apple Intelligence 的 iPhone 上，為你最近 7 天寫的簡短摘要（洞察 → 概覽），直接在 iPhone 上撰寫，不會傳送任何資料。
+• Apple Watch 的肌力訓練也可以記錄為徒手訓練，心率會自動填入。
+• 洞察用簡單的文字說明你的運動有多費力：輕度、中等或高強度，並與前一段期間比較。
 • Zebras+ 功能，目前免費：更長的範圍（6 個月、1 年、全部）、你這幾個月的模式、比較期間，以及兩頁的物理治療報告。
 • PDF 摘要：匯出時可選擇任何期間；中文現在可以正確顯示。
 • 挑戰：可以退出挑戰，建立者可以移除成員。
 • 修正：登入驗證碼為 8 位數。
+```
+
+---
+
+## TestFlight — 1.1.2 (17) → Test Information → What to Test
+
+Only what's new since build 15 (build 16 has the same features; 17 only adds an Android fix). If build 15 never reached testers, paste the build 15 text below and add these lines to it.
+
+**English (U.S.)**
+```
+New in this build:
+• Strength workouts as calisthenics: when an Apple Watch strength workout shows up in Movement, turn on "Also log as calisthenics" and tap Add. The workout is added as usual, then the calisthenics form opens with the workout's heart rate filled in. Log each exercise, then tap Done. The switch remembers your choice.
+• Workout effort (Insights → Overview): the old "Energy & METs" card now says how hard your workouts were: mostly light, moderate or vigorous, minutes at each level with everyday examples, and whether it was more or less than the period before.
+
+Please check: the calisthenics form opens with the right heart rate and saves each exercise; the effort card's words match how the workouts felt to you.
+```
+
+**Spanish (Mexico)**
+```
+Novedades de esta versión:
+• Entrenamientos de fuerza como calistenia: cuando aparezca un entrenamiento de fuerza del Apple Watch en Movimiento, activa «Registrar también como calistenia» y toca Agregar. El entrenamiento se agrega como siempre y luego se abre el formulario de calistenia con el pulso del entrenamiento ya anotado. Registra cada ejercicio y toca Listo. El interruptor recuerda tu elección.
+• Esfuerzo de los entrenamientos (Estadísticas → Resumen): la antigua tarjeta «Energía y METs» ahora dice qué tan intensos fueron tus entrenamientos: mayormente ligero, moderado o intenso, los minutos en cada nivel con ejemplos cotidianos, y si fue más o menos que el período anterior.
+
+Por favor revisa: que el formulario de calistenia se abra con el pulso correcto y guarde cada ejercicio; que las palabras de la tarjeta de esfuerzo coincidan con cómo sentiste los entrenamientos.
+```
+
+**Chinese (Traditional)**
+```
+本版本新增：
+• 肌力訓練記錄為徒手訓練：當 Apple Watch 的肌力訓練出現在「活動」中時，開啟「同時記錄為徒手訓練」並點「加入」。運動會照常加入，接著開啟徒手訓練表單，並自動填入這次運動的心率。記錄每個動作後點「完成」。開關會記住你的選擇。
+• 運動費力程度（洞察 → 概覽）：原本的「能量消耗與 METs」卡片現在會說明你的運動有多費力：大多是輕度、中等或高強度、各強度的分鐘數與日常例子，以及和前一段期間相比是多還是少。
+
+請幫忙確認：徒手訓練表單是否帶入正確的心率並儲存每個動作；費力程度卡片的描述是否符合你對這些運動的感受。
 ```
 
 ---
@@ -579,7 +618,7 @@ Submit 1.0.0 (10), then answer in App Store Connect → the rejected submission 
 Thank you for the review. Version 1.0.0 (10) adds citations for all medical and health information in ZebraPace:
 
 1. A complete list of 29 sources (peer-reviewed papers, consensus statements and the NICE guideline), each linking to the original publication: Settings (gear icon, top right) → About ZebraPace → Sources & references. It is also linked from the first welcome/disclaimer screen.
-2. A "Sources" link directly on every screen that gives health information: Movement tab: Steps (pacing envelope), "Autonomic signals", the Stand test (POTS / orthostatic hypotension criteria) and "When to stop". Vitals tab: "Soreness or Crash?" and Sleep. Plan tab: "Ready for the next step?" and the fear-of-movement ladder. Insights tab: "Energy & METs". Tapping it shows the sources for that topic and opens each one.
+2. A "Sources" link directly on every screen that gives health information: Movement tab: Steps (pacing envelope), "Autonomic signals", the Stand test (POTS / orthostatic hypotension criteria) and "When to stop". Vitals tab: "Soreness or Crash?" and Sleep. Plan tab: "Ready for the next step?" and the fear-of-movement ladder. Insights tab: "How hard your workouts were" (formerly "Energy & METs"). Tapping it shows the sources for that topic and opens each one.
 3. Every item in Insights → "Why this app works this way" now shows its sources as tappable links.
 
 The Sources page also states that ZebraPace's step goal and caution line are app defaults rather than clinical thresholds, and that the app is not a medical device and does not diagnose.

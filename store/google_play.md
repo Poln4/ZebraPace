@@ -194,7 +194,7 @@ If Play asks anyway, the only thing a reviewer meets is a local password they ch
 
 ## App content → Health apps declaration (Health Connect permissions)
 
-Review language is English. One justification per permission. All are reads except WRITE_WEIGHT (added in build 6) and WRITE_HYDRATION (added in build 15). **For 1.1.2 (15):** replace the general description with the one below, and add READ_HYDRATION and WRITE_HYDRATION. Play rejects the release while a Health Connect permission in the manifest is undeclared.
+Review language is English. One justification per permission. All are reads except WRITE_WEIGHT (added in build 6) and WRITE_HYDRATION (added in build 15). **For 1.1.2:** replace the general description with the one below, and add READ_HYDRATION and WRITE_HYDRATION. Play rejects the release while a Health Connect permission in the manifest is undeclared.
 
 **General description of the app's health features**
 
@@ -318,9 +318,9 @@ Deletion: tick both "in-app" and "request via URL".
 
 ---
 
-## Release notes — 1.1.2 (15)
+## Release notes — 1.1.2 (17)
 
-Test and release → Closed testing → Create release → upload `build/app/outputs/bundle/release/app-release.aab` → **Release notes**. Paste the whole block; Play splits it by language tag (500 characters each; these are 301 / 328 / 118).
+Test and release → Closed testing → Create release → upload `build/app/outputs/bundle/release/app-release.aab` → **Release notes**. Paste the whole block; Play splits it by language tag (500 characters each; these are 463 / 490 / 177).
 
 ```
 <en-US>
@@ -329,13 +329,19 @@ New in this version:
 • Log how your body feels straight from the check-in reminder.
 • Dark mode and high contrast: Settings → Appearance.
 • Water is saved to Health Connect; water other apps logged shows under your hydration bar.
+• Strength workouts can also be logged as calisthenics.
+• Insights says how hard your workouts were, in plain words.
+• Fixed: the app closed right after opening.
 </en-US>
 <es-419>
 Novedades:
-• Widget para la pantalla principal: tus pasos de hoy frente a tu meta y tu línea de precaución.
+• Widget de inicio: tus pasos de hoy frente a tu meta y tu línea de precaución.
 • Anota cómo se siente tu cuerpo desde el recordatorio de registro.
 • Modo oscuro y alto contraste: Ajustes → Apariencia.
 • El agua se guarda en Health Connect; el agua de otras apps aparece bajo tu barra de hidratación.
+• Los entrenamientos de fuerza también se pueden registrar como calistenia.
+• Estadísticas explica la intensidad de tus entrenamientos.
+• Corregido: la app se cerraba al abrirla.
 </es-419>
 <zh-TW>
 本版本新增：
@@ -343,6 +349,9 @@ Novedades:
 • 直接從紀錄提醒記下身體感受。
 • 深色模式與高對比：設定 → 外觀。
 • 飲水量會存入 Health Connect；其他 App 紀錄的飲水量會顯示在飲水進度條下方。
+• 肌力訓練也可以記錄為徒手訓練。
+• 洞察用簡單的文字說明運動有多費力。
+• 修正：App 開啟後立即關閉的問題。
 </zh-TW>
 ```
 
